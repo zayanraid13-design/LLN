@@ -3,6 +3,7 @@ import { state, wheelSize, wheelCtx, themeColors, colorFor, idxOf, theoShort, co
 import { getColorblindMode, getPalette } from '../settings.js';
 import { drawBackdrop, drawGroundShadow } from './shared.js';
 import { t } from '../i18n.js';
+import { coinFaceAt } from '../anim-math.js';
 function drawCoinFace(ctx, faceIdx, Rc, pal){
   const e = Rc * 0.34;
   const shape = (dy, col) => {
@@ -55,7 +56,7 @@ function drawCoin(now){
   drawGroundShadow(ctx, cx, groundY, Rc * 0.9 * shScale, shScale);
 
   const c = Math.cos(th), s = Math.sin(th);
-  const faceIdx = ((Math.floor(th / Math.PI + 1e-6) % 2) + 2) % 2;
+  const faceIdx = coinFaceAt(th);
   const sq = Math.max(Math.abs(c), 0.035);
   const edgeH = T * Math.abs(s);
   const isBiased = !state.hideCard && state.variables.length === 2 && ((state.activePreset && state.activePreset.key === 'biased') || state.variables[0].weight !== state.variables[1].weight);

@@ -1,4 +1,5 @@
-import { TAU, DICE_TILT, clamp, nf, reduced, MAX_CUSTOM } from './util.js';
+import { TAU, clamp, nf, reduced, MAX_CUSTOM } from './util.js';
+import { planStageSpin, diceRestAngle } from './anim-math.js';
 import { makeRng } from './rng.js';
 import { bandBounds } from './stats.js';
 import {
@@ -129,42 +130,15 @@ export function startOutcomes(outcomes, btn, onDone, pendingToken, nextRngA = nu
   const batch = outcomes.length;
   const winner = outcomes[batch - 1];
   const kind = state.stage.kind;
-  let from = state.wheelAngle, to = from, lamp = 0;
-
-  if (kind === 'coin'){
-    const face = state.stage.coin[winner];
-    const cur = Math.round(from / Math.PI);
-    from = cur * Math.PI;
-    let H = reduced ? 2 : (batch >= 1000 ? 16 : batch >= 100 ? 14 : batch >= 10 ? 12 : 9);
-    const need = ((face - (cur % 2)) % 2 + 2) % 2;
-    if (H % 2 !== need) H++;
-    to = from + H * Math.PI;
-  } else if (kind === 'dice'){
-    const revs = reduced ? 0 : (batch >= 1000 ? 8 : batch >= 100 ? 6 : batch >= 10 ? 5 : 4);
-    const k2 = Math.ceil((from + revs * TAU - DICE_TILT) / TAU);
-    to = DICE_TILT + k2 * TAU;
-  } else if (kind === 'traffic'){
-    lamp = state.stage.lamp[winner];
-    let S = reduced ? 4 : (batch >= 1000 ? 26 : batch >= 100 ? 20 : batch >= 10 ? 16 : 11);
-    while (S % 3 !== lamp) S++;
-    from = 0; to = S;
-  } else {
-    const segs = computeSegments();
-    const seg = segs.find(s => s.idx === winner);
-    const phi = seg.start + (seg.end - seg.start) * (0.18 + 0.64 * Math.random());
-    const revs = reduced ? 0 : (batch >= 1000 ? 9 : batch >= 100 ? 7 : batch >= 10 ? 6 : 4);
-    const base = -phi;
-    const k2 = Math.ceil((state.wheelAngle + revs * TAU - base) / TAU);
-    to = base + k2 * TAU;
-  }
+  const from = state.wheelAngle;
+  /* Pure plan from the precomputed winner and the current angle: no RNG call, no change to the outcomes. */
+  const plan = planStageSpin(state.stage, from, winner, batch, reduced, kind === 'wheel' ? computeSegments() : null);
+  const to = plan.to, finalAngle = plan.finalAngle, lamp = plan.lamp || 0;
   if (state.skipAll){
     applyOutcomes(outcomes, 0, batch);
     if (pendingToken) ApiSync.commitSpin(pendingToken); /* skipAll never reaches finishSpin(): commit the server spin here */
     if (!state.history.length || state.history[state.history.length - 1].n !== state.total) pushHistory();
-    if (kind === 'coin') state.wheelAngle = state.stage.coin[winner] * Math.PI;
-    else if (kind === 'dice') state.wheelAngle = DICE_TILT;
-    else if (kind === 'traffic') state.wheelAngle = lamp;
-    else state.wheelAngle = ((to % TAU) + TAU) % TAU;
+    state.wheelAngle = finalAngle; /* same resting angle as the animated landing */
     const wv = state.variables[winner];
     state.lastWinner = { id: wv.id, name: wv.name || 'Var', n: state.total };
     state.pulse = 1; state.chartPulse = 1.2; state.wobble = 0.6;
@@ -179,7 +153,7 @@ export function startOutcomes(outcomes, btn, onDone, pendingToken, nextRngA = nu
   }
   const dur = reduced ? 260 : (batch >= 1000 ? 2600 : batch >= 100 ? 2000 : batch >= 10 ? 1500 : 2100);
   state.anim = {
-    t0: performance.now(), dur, from, to, outcomes, applied: 0, batch, winner,
+    t0: performance.now(), dur, from, to, finalAngle, face: plan.face, outcomes, applied: 0, batch, winner,
     kind, e: 0, lamp,
     btn: btn && btn !== els.spinBtn ? btn : null,
     onDone: onDone || null,
@@ -319,9 +293,7 @@ export function stopStream(){
 }
 
 export function finishSpin(a){
-  if (a.kind === 'dice') state.wheelAngle = DICE_TILT;
-  else if (a.kind === 'traffic') state.wheelAngle = a.lamp;
-  else state.wheelAngle = ((a.to % TAU) + TAU) % TAU;
+  state.wheelAngle = a.finalAngle; /* resting angle computed from the outcome; equal to a.to modulo TAU */
   state.anim = null;
   state.spinning = false;
   if (a.pendingToken){ const tk = a.pendingToken; a.pendingToken = null; ApiSync.commitSpin(tk); } /* server stats mutate only now that the animation is done */
@@ -389,7 +361,7 @@ export function loop(now){
       state.lastWinner = { id: wv.id, name: wv.name || 'Var', n: state.total };
       const kind = state.stage.kind;
       if (kind === 'coin') state.wheelAngle = state.stage.coin[w] * Math.PI;
-      else if (kind === 'dice') state.wheelAngle = DICE_TILT;
+      else if (kind === 'dice') state.wheelAngle = diceRestAngle(state.stage.face[w]);
       else if (kind === 'traffic') state.wheelAngle = state.stage.lamp[w];
       state.pulse = 0.6; state.chartPulse = 0.6;
       els.spinProgress.textContent = t('pg.streamingTotal', { total: nf.format(state.total) });

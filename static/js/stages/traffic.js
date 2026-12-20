@@ -3,6 +3,7 @@ import { state, wheelSize, wheelCtx, themeColors, colorFor, idxOf, theoShort, co
 import { getColorblindMode, getPalette } from '../settings.js';
 import { drawBackdrop, drawGroundShadow } from './shared.js';
 import { trafficGeom } from './shared.js';
+import { trafficLampAt } from '../anim-math.js';
 function drawTraffic(now, dt){
   const sz = wheelSize, ctx = wheelCtx;
   const cx = sz.w / 2, cy = sz.h / 2, R = Math.min(sz.w, sz.h) / 2 - 16;
@@ -21,7 +22,7 @@ function drawTraffic(now, dt){
   const spinning = !!a && a.kind === 'traffic';
   let active = -1;
   if (spinning){
-    active = Math.floor(state.wheelAngle + 1e-6) % 3;
+    active = trafficLampAt(state.wheelAngle);
   } else {
     const li = state.lastWinner ? idxOf(state.lastWinner.id) : -1;
     if (li >= 0) active = state.stage.lamp[li];

@@ -1,5 +1,6 @@
 /* LLN render.js - rendering and view updates for the simulator. */
-import { $$, DICE_TILT, nf, esc, MAX_VARS, RENDER_CAP, rgba, mix, isDyscalculia, fmtNum, fmtDec, fmtPct, fmtPctNum, fmtCountOutOf, fmtNaturalPct, naturalPctParts, isoText, numIso } from './util.js';
+import { $$, nf, esc, MAX_VARS, RENDER_CAP, rgba, mix, isDyscalculia, fmtNum, fmtDec, fmtPct, fmtPctNum, fmtCountOutOf, fmtNaturalPct, naturalPctParts, isoText, numIso } from './util.js';
+import { diceRestAngle } from './anim-math.js';
 import { bandBounds } from './stats.js';
 import { series, colorFor, LOADED_DIE_ICO, BIASED_COIN_ICO, MYSTERY_COIN_ICO, state, untilState, batchState, stateHooks, totalWeight, idxOf, selIdx, varWindow, CONV_MODE_TITLE, GAP_PILL_TITLE, currentMean, meanStats, varValue, theoShort, detectStage, STAGE_META, actionMeta, els, quickBtns, convSize, convHover, displayVarName, displayVarColor, displayVarBorder } from './state.js';
 export { displayVarName, displayVarColor };
@@ -103,7 +104,7 @@ export function updateStage(){
     const lw = state.lastWinner;
     const li = lw ? idxOf(lw.id) : -1;
     if (k === 'coin') state.wheelAngle = (li >= 0 ? state.stage.coin[li] : 0) * Math.PI;
-    else if (k === 'dice') state.wheelAngle = DICE_TILT;
+    else if (k === 'dice') state.wheelAngle = diceRestAngle(li >= 0 ? state.stage.face[li] : 1);
     else if (k === 'traffic') state.wheelAngle = li >= 0 ? state.stage.lamp[li] : 0;
   }
   $$('.var-row', els.varList).forEach(row => {
