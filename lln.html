@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<!-- lln.html : Law of Large Numbers guide (5 tabs). Served at /lln, /lln.html, /explain and /explain.html by web_app.py (the Home page lives at / and /index.html); requires HTTP(S) (web_app.py or static server) for ES modules -->
+<html lang="en" data-theme="dark" data-motion="hub">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="lln.documentTitle">Law of Large Numbers: Probability Simulator Guide</title>
+<meta name="description" content="Plain-English, guided-lesson, mathematical and real-life explanations of the Law of Large Numbers, 95% sampling bands and the gambler's fallacy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
+<script src="static/js/explainer-init.js"></script>
+<link rel="stylesheet" href="static/base.css">
+<link rel="stylesheet" href="static/explainer.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html" aria-label="Back to Home: Probability Simulator" title="Back to Home" data-i18n-aria="pg.homeAria" data-i18n-title="pg.homeTitle">
+      <svg class="logo" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-logo"/></svg>
+      <div>
+        <h1 class="brand-title" data-i18n="brand.title">Probability Simulator</h1>
+        <p class="subtitle" data-i18n="lln.subtitle">Law of large numbers guide</p>
+      </div>
+    </a>
+    <div class="spacer"></div>
+    <div class="top-controls">
+      <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle"><span data-i18n="nav.home">Home</span></a>
+      <a class="nav-link" id="topPlaygroundBtn" href="./playground.html" data-go-playground title="Open Playground (press M)" data-i18n="nav.playground" data-i18n-title="nav.playgroundTitle">LLN Playground →</a>
+      <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself (press T)" data-i18n-title="pg.testTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
+      <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2 data-i18n="lln.hero.title">Law of Large Numbers: why sample averages converge</h2>
+    <p class="lead" data-i18n-html="lln.hero.lead">
+      A fair coin is 50/50, yet 4 flips can give 75% or 100% Heads. The <strong>Law of Large Numbers (LLN)</strong> explains why small samples vary widely and why large samples converge to theoretical probability.
+    </p>
+    <div class="hero-actions">
+      <div class="mode-tabs" role="tablist" aria-label="Explanation depth" data-i18n-aria="lln.tabsAria">
+        <button type="button" class="mode-tab" id="tabPlain" role="tab" aria-selected="true" aria-controls="panelPlain" data-i18n="lln.tab.plain">Plain English (No Maths)</button>
+        <button type="button" class="mode-tab" id="tabLearn" role="tab" aria-selected="false" aria-controls="panelLearn" data-i18n="lln.tab.learn">Learn</button>
+        <button type="button" class="mode-tab" id="tabMaths" role="tab" aria-selected="false" aria-controls="panelMaths" data-i18n="lln.tab.maths">Maths &amp; Theory</button>
+        <button type="button" class="mode-tab" id="tabExamples" role="tab" aria-selected="false" aria-controls="panelExamples" data-i18n="lln.tab.examples">Real Life Examples</button>
+        <button type="button" class="mode-tab" id="tabTeachers" role="tab" aria-selected="false" aria-controls="panelTeachers" data-i18n="lln.tab.teachers">For Teachers</button>
+      </div>
+      <button type="button" class="cta-btn" id="goPlaygroundBtn" data-go-playground>
+        <span data-i18n="lln.goPlayground">Go to LLN playground</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 1: PLAIN ENGLISH (NO MATHS) ===================== -->
+  <section id="panelPlain" class="grid" role="tabpanel" aria-labelledby="tabPlain">
+    <p class="panel-intro" data-i18n-html="lln.plain.intro"><strong>No maths needed.</strong> Six plain-English ideas explain almost everything you see in the simulator: small samples are noisy, big samples settle down, bands show normal luck, intervals work forward or backward, many bands create outliers, and the wheel never remembers its past.</p>
+
+    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.plain.card1">
+      <span class="card-tag">1 · Small samples</span>
+      <h3>Why small samples jump around</h3>
+      <p>After only 4 flips, <strong>every flip has huge leverage</strong>: one extra Heads moves the share by 25 percentage points. After 4,000 flips, one extra Heads moves it by 0.025 points.</p>
+      <p>That is why a fair coin or die looks “streaky” or “unfair” at the start. Nothing is broken; there are just too few results for luck to average out.</p>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Pick <a class="pg-link" href="./playground.html?preset=coin&amp;spin=1" data-go-playground><strong>Fair coin</strong> and press <strong>Quick spin ×1</strong></a> a few times. Watch the line zigzag far above and below 50%.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.plain.card2">
+      <span class="card-tag">2 · Convergence</span>
+      <h3>The law dilutes luck; it does not repay it</h3>
+      <p>Say your first 10 flips give 8 Heads (80%). If the next 990 flips split exactly 50/50, you finish with 503 Heads in 1,000 flips: <strong>50.3%</strong>.</p>
+      <p>The early surplus of 3 Heads was never “made up”. It was simply <strong>diluted</strong> by a flood of new, independent flips.</p>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Press <a class="pg-link" href="./playground.html?stream=1&amp;scale=log" data-go-playground><strong>▶ Live stream</strong> with <strong>Log X</strong></a> (or <a class="pg-link" href="./playground.html?spin=5000&amp;scale=log" data-go-playground><strong>Spin ×5,000</strong> with <strong>Log X</strong></a>). The jagged start flattens onto the dashed theory line.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.plain.card3">
+      <span class="card-tag">3 · The 95% band</span>
+      <h3>What the shaded band shows</h3>
+      <p>The band marks where the experimental share <span class="mono">p̂</span> should land about 95% of the time, <strong>if the wheel is fair</strong> to its weights. It is wide for small <strong>n</strong> and narrows as <strong>n</strong> grows.</p>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <caption>Fair coin: where the Heads share should land</caption>
+          <thead><tr><th scope="col" class="num">Flips n</th><th scope="col">95% band for Heads</th></tr></thead>
+          <tbody>
+            <tr><td class="num">10</td><td>20% to 80%</td></tr>
+            <tr><td class="num">100</td><td>40.2% to 59.8%</td></tr>
+            <tr><td class="num">1,000</td><td>46.9% to 53.1%</td></tr>
+            <tr><td class="num">10,000</td><td>49.0% to 51.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout ok">
+        <span class="lbl">Green vs. amber</span>
+        In the results table a share inside its band glows <strong style="color:var(--success)">green</strong>; one outside glows <strong style="color:var(--warning)">amber</strong>. An occasional amber row is expected.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--violet)" data-i18n-html="lln.plain.card4">
+      <span class="card-tag">4 · Two kinds of interval</span>
+      <h3>Sampling band vs. confidence interval</h3>
+      <p>The simulator <strong>knows</strong> the true probability <span class="mono">P</span>, so it draws the band <em>forward</em> from <span class="mono">P</span> to predict where <span class="mono">p̂</span> should land.</p>
+      <p>A <strong>confidence interval</strong> works <em>backward</em>. In real life <span class="mono">P</span> is unknown, so you build an interval around the observed <span class="mono">p̂</span> to guess where <span class="mono">P</span> might be.</p>
+      <p>For example, polling 1,000 people and finding 52% support puts a <strong>confidence interval</strong> around 52% (roughly 48.9% to 55.1%). On the simulator’s fair coin, <span class="mono">P</span> = 50% is known, so the <strong>sampling band</strong> sits around 50% (46.9% to 53.1%).</p>
+      <div class="callout info">
+        <span class="lbl">Rule of thumb</span>
+        Known probability, predicting the data: <strong>sampling band</strong>. Unknown probability, estimating it from data: <strong>confidence interval</strong>.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.plain.card5">
+      <span class="card-tag">5 · Many bands at once</span>
+      <h3>Why the bands are not all 95% together</h3>
+      <p>Each category has <strong>its own</strong> band, with up to about a 5% chance of landing outside it. That 95% does <strong>not</strong> apply to all categories at the same time.</p>
+      <p>With 6 fair-die faces, treating the bands as independent gives 1 − 0.95<sup>6</sup> ≈ 26.5%, so at least one amber row in roughly 1 in 4 runs (~26%). This is an <strong>illustrative independence approximation</strong>, not an exact figure: the actual probability depends on the sample size <strong>n</strong>, how the bands are constructed, and the constraint that all 6 shares must sum to 100%. With 20 equal categories, if the bands were independent, the chance of at least one outlier would be about 1 − 0.95<sup>20</sup> ≈ <strong>64%</strong>. The exact figures differ, but the point stands.</p>
+      <div class="callout warn">
+        <span class="lbl">Not a sign of a broken wheel</span>
+        One amber row among many categories is routine. Many amber rows that stay amber as n grows would be the real warning sign.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--coral)" data-i18n-html="lln.plain.card6">
+      <span class="card-tag">6 · Common traps</span>
+      <h3>The Gambler’s Fallacy and other myths</h3>
+      <p>Three common misconceptions mistake short-term noise for a broken wheel or a “repayment” debt:</p>
+      <ul class="trap-list">
+        <li><strong>“Tails is due!” (Gambler’s Fallacy).</strong> After 6 Heads in a row, a fair coin has no memory. The next flip is still 50/50. The wheel never “compensates” on the next spin.</li>
+        <li><strong>“It should even out after 20 spins.”</strong> The law is a long-run statement. Short runs routinely miss theory by 10 to 20 points without anything being rigged.</li>
+        <li><strong>“Counts must stay close.”</strong> Percentages converge, yet raw count gaps can keep growing. Keep three measures apart: the <strong>count deviation</strong> (Heads − expected Heads), the <strong>Heads–Tails gap</strong> (Heads − Tails, which is twice the count deviation for a fair coin) and the <strong>percentage-point deviation</strong> (observed % − 50%). A Heads–Tails gap of 50 flips is 0.5% of 10,000 flips but would be 50% of 100.</li>
+      </ul>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Run <a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;mode=gap" data-go-playground><strong>Fair coin</strong> with <strong>▶ Live stream</strong>, switch on <strong>Gap (pp)</strong></a>, and watch the percentage gap shrink toward 0 while the raw Heads−Tails count gap keeps drifting.
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== TAB 2: LEARN (GUIDED LESSONS) ===================== -->
+  <section id="panelLearn" class="grid" role="tabpanel" aria-labelledby="tabLearn" hidden>
+    <p class="panel-intro" data-i18n-html="lln.learn.intro"><strong>Six short lessons, each with a worked example.</strong> Take them in order and run the “Try it” step in the playground as you go. The examples use the built-in presets: <strong>Fair coin</strong>, <strong>Biased Coin</strong> (weights 80 : 20), <strong>Loaded die</strong> and <strong>Long shot</strong> (weights 99 : 1).</p>
+
+    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.learn.card1">
+      <span class="card-tag">Lesson 1 · Two kinds of probability</span>
+      <h3>Theoretical vs. experimental</h3>
+      <p><strong>Theoretical</strong> probability is what the weights say. <strong>Experimental</strong> probability is what you actually counted.</p>
+      <div class="math-block">
+        <span class="math-line"><span class="m-dim">Theory:</span> <var>P</var>(Heads) = weight ÷ total weight = 80 ÷ (80 + 20) = <span class="m-key">0.80</span></span>
+        <span class="math-line"><span class="m-dim">Experiment:</span> <var>p̂</var> = count ÷ <var>n</var> = 6 ÷ 10 = <span class="m-alt">0.60</span></span>
+      </div>
+      <figure class="svg-diagram">
+        <svg width="480" height="176" viewBox="0 0 480 176" role="img" aria-labelledby="d1-title d1-desc">
+          <title id="d1-title">Theory versus a 10-spin experiment for the Biased Coin</title>
+          <desc id="d1-desc">Theory gives Heads 80% and Tails 20%. An example run of 10 spins gave Heads 60% and Tails 40%.</desc>
+          <line class="sv-axis" x1="130" y1="8" x2="130" y2="152"/>
+          <line class="sv-grid" x1="280" y1="8" x2="280" y2="152"/>
+          <line class="sv-grid" x1="430" y1="8" x2="430" y2="152"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="130" y="12">Theory (weights 80 : 20)</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="124" y="33">Heads</text>
+          <rect class="sv-bar gold" x="130" y="18" width="240" height="20" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="376" y="33">80%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="124" y="59">Tails</text>
+          <rect class="sv-bar gold" x="130" y="44" width="60" height="20" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="196" y="59">20%</text>
+          <text class="sv-text sv-text-sm sv-text-muted" x="130" y="93">Example experiment (10 spins)</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="124" y="115">Heads</text>
+          <rect class="sv-bar" x="130" y="100" width="180" height="20" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="316" y="115">60%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="124" y="141">Tails</text>
+          <rect class="sv-bar" x="130" y="126" width="120" height="20" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="256" y="141">40%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="130" y="170">0%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="280" y="170">50%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="430" y="170">100%</text>
+        </svg>
+        <figcaption><strong>Illustrative run:</strong> 10 spins that happened to give 6 Heads. Theory says 80%, this small sample says 60%.</figcaption>
+      </figure>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Pick <a class="pg-link" href="./playground.html?preset=biased&amp;spin=10" data-go-playground><strong>Biased Coin</strong>, press <strong>Quick spin ×10</strong></a>, and compare the experimental share with the theory share. Then pick <a class="pg-link" href="./playground.html?preset=loaded" data-go-playground><strong>Loaded die</strong></a>: Face 6 has weight 5 out of 10, so its theoretical probability is 50%.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.learn.card2">
+      <span class="card-tag">Lesson 2 · Random variation</span>
+      <h3>Same experiment, different results</h3>
+      <p>Repeat the same experiment and the counts change. That spread is normal, not a fault.</p>
+      <p>Take <strong>Long shot</strong> (weights 99 : 1, so <var>P</var>(Hit) = 1%). In 1,000 spins you <em>expect</em> 10 Hits.</p>
+      <ol class="steps">
+        <li><strong><a class="pg-link" href="./playground.html?preset=longshot&amp;spin=1000" data-go-playground>Run 1,000 spins and count the Hits.</a></strong>The total changes every run, for example 7, then 13, then 9.</li>
+        <li><strong>Reset and repeat a few times.</strong>Each run is an independent draw from the same wheel.</li>
+        <li><strong>Compare with the band.</strong>About 95% of runs should land between 4 and 17 Hits (0.4% to 1.7%).</li>
+      </ol>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <caption>Example 1,000-spin runs of Long shot (band: 0.4% to 1.7%)</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col" class="num">Hits</th><th scope="col" class="num">Share <var>p̂</var></th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Run A</th><td class="num">7</td><td class="num">0.7%</td><td class="good">Inside 95% band</td></tr>
+            <tr><th scope="row">Run B</th><td class="num">13</td><td class="num">1.3%</td><td class="good">Inside 95% band</td></tr>
+            <tr><th scope="row">Run C</th><td class="num">19</td><td class="num">1.9%</td><td class="warn">Amber (rare ~1-in-20 luck)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Open <a class="pg-link" href="./playground.html?preset=longshot&amp;batch=10,1000" data-go-playground><strong>Batch Comparison</strong> on Long shot</a> and run 10 batches of 1,000 spins. Every batch is a separate run, and the hit rates scatter around 1%.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.learn.card3">
+      <span class="card-tag">Lesson 3 · Expected value &amp; spread</span>
+      <h3>Expected count and typical wobble</h3>
+      <p>Over <var>n</var> spins, a category with probability <var>p</var> should appear about <var>n</var>·<var>p</var> times, give or take a typical wobble called the <strong>standard deviation (SD)</strong>.</p>
+      <div class="math-block">
+        <span class="math-line"><span class="m-dim">Expected count</span> = <var>n</var> · <var>p</var></span>
+        <span class="math-line"><span class="m-dim">Spread (SD)</span> = <span class="math-sqrt">√<span class="math-radicand"><var>n</var> · <var>p</var> · (1 − <var>p</var>)</span></span></span>
+        <span class="math-line"><span class="m-dim">Biased Coin, n = 100:</span> 100 × 0.8 = <span class="m-key">80</span> Heads, SD = √(100 × 0.8 × 0.2) = <span class="m-key">4</span></span>
+      </div>
+      <p>About 95% of runs land within 2 SDs of 80, which is <strong>72 to 88 Heads</strong>. Relative to the mean, the wobble is 4 ÷ 80 = 5% at <var>n</var> = 100, but only 40 ÷ 8,000 = 0.5% at <var>n</var> = 10,000.</p>
+      <figure class="svg-diagram">
+        <svg width="480" height="140" viewBox="0 0 480 140" role="img" aria-labelledby="d3-title d3-desc">
+          <title id="d3-title">Typical error of the Heads share for a fair coin</title>
+          <desc id="d3-desc">One standard deviation is 5.0 percentage points at 100 flips, 2.5 at 400, 1.25 at 1,600 and 0.5 at 10,000.</desc>
+          <line class="sv-axis" x1="100" y1="6" x2="100" y2="130"/>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="94" y="29">n = 100</text>
+          <rect class="sv-bar magenta" x="100" y="14" width="250" height="22" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="356" y="29">5.0 pp</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="94" y="59">n = 400</text>
+          <rect class="sv-bar magenta" x="100" y="44" width="125" height="22" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="231" y="59">2.5 pp</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="94" y="89">n = 1,600</text>
+          <rect class="sv-bar magenta" x="100" y="74" width="62.5" height="22" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="168" y="89">1.25 pp</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="94" y="119">n = 10,000</text>
+          <rect class="sv-bar magenta" x="100" y="104" width="25" height="22" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="131" y="119">0.5 pp</text>
+        </svg>
+        <figcaption><strong>Fair coin:</strong> the typical error (1 SD) of the Heads share shrinks like 1/√<var>n</var>. Four times the spins halves it.</figcaption>
+      </figure>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        On <a class="pg-link" href="./playground.html?preset=biased&amp;spin=100" data-go-playground><strong>Biased Coin</strong>, press <strong>Quick spin ×100</strong></a>, then <strong>Reset counts</strong>, and repeat. The Heads count hovers around 80, usually within ±8.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.learn.card4">
+      <span class="card-tag">Lesson 4 · Convergence over n</span>
+      <h3>Why the line settles down</h3>
+      <p>The experimental share <var>p̂</var><sub>n</sub> wobbles by roughly 1/√<var>n</var>. The wobble shrinks steadily but never reaches zero, so the picture is a funnel narrowing around theory.</p>
+      <figure class="svg-diagram">
+        <svg width="560" height="204" viewBox="0 0 560 204" role="img" aria-labelledby="d4-title d4-desc">
+          <title id="d4-title">The 95% sampling band narrows as n grows</title>
+          <desc id="d4-desc">For a fair coin the band is 0% to 100% at n = 4, 20% to 80% at n = 10, 40.2% to 59.8% at n = 100 and 46.9% to 53.1% at n = 1,000. An illustrative run starts far from 50% and settles inside the band.</desc>
+          <line class="sv-axis" x1="50" y1="170" x2="530" y2="170"/>
+          <polygon class="sv-band" points="50,20 129.7,50 209.3,68 269.6,74.2 329.8,80.3 390.1,84.6 450.4,87.7 530,90.4 530,99.6 450.4,102.4 390.1,105.4 329.8,109.7 269.6,115.8 209.3,122 129.7,140 50,170"/>
+          <polyline class="sv-line thin sv-stroke-cyan" points="50,20 129.7,50 209.3,68 269.6,74.2 329.8,80.3 390.1,84.6 450.4,87.7 530,90.4"/>
+          <polyline class="sv-line thin sv-stroke-cyan" points="50,170 129.7,140 209.3,122 269.6,115.8 329.8,109.7 390.1,105.4 450.4,102.4 530,99.6"/>
+          <line class="sv-line thin sv-stroke-gold sv-dash" x1="50" y1="95" x2="530" y2="95"/>
+          <polyline class="sv-line sv-stroke-magenta" points="50,57.5 129.7,80 209.3,104 269.6,89 329.8,99.5 390.1,92.8 450.4,95.8 530,94.3"/>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-end" x="44" y="24">100%</text>
+          <text class="sv-text sv-text-sm sv-text-gold sv-anchor-end" x="44" y="99">50%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-end" x="44" y="174">0%</text>
+          <text class="sv-text sv-text-sm sv-text-cyan sv-anchor-end" x="535" y="22">shaded: 95% sampling band (p = 0.5)</text>
+          <text class="sv-text sv-text-sm sv-text-magenta sv-anchor-end" x="535" y="37">line: one illustrative run</text>
+          <line class="sv-axis" x1="50" y1="170" x2="50" y2="175"/>
+          <line class="sv-axis" x1="129.7" y1="170" x2="129.7" y2="175"/>
+          <line class="sv-axis" x1="329.8" y1="170" x2="329.8" y2="175"/>
+          <line class="sv-axis" x1="530" y1="170" x2="530" y2="175"/>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="50" y="187">4</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="129.7" y="187">10</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="329.8" y="187">100</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="530" y="187">1,000</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="290" y="201">number of spins n (log scale)</text>
+        </svg>
+        <figcaption>The band edges are the simulator’s exact band for a fair coin. The magenta run is hand-drawn to show the idea; it is not simulator output.</figcaption>
+      </figure>
+      <p>Doubling <var>n</var> shrinks the funnel by only about 30% (÷ √2). Ten times the precision needs 100 times the spins.</p>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Press <a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;scale=log" data-go-playground><strong>▶ Live stream</strong> on <strong>Fair coin</strong></a>. Turn on <a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;scale=log" data-go-playground><strong>Log X</strong></a> to stretch the noisy start, <a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;mode=gap" data-go-playground><strong>Gap (pp)</strong></a> to plot distance from theory instead of the share, and <a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;overlay=1" data-go-playground><strong>Overlay all</strong></a> to compare every outcome (needs 2 or more variables).
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--violet)" data-i18n-html="lln.learn.card5">
+      <span class="card-tag">Lesson 5 · Reading the 95% sampling band</span>
+      <h3>Two rules, one band</h3>
+      <ol class="steps">
+        <li><strong>Compute <var>n</var> · min(<var>P</var>, 1 − <var>P</var>).</strong>For Biased Coin at <var>n</var> = 100 this is 100 × 0.2 = 20.</li>
+        <li><strong>Below 25: the band is exact.</strong>It comes from the binomial distribution and can be lopsided. Biased Coin, <var>n</var> = 100: 72% to 88%.</li>
+        <li><strong>25 or more: <var>P</var> ± 1.96 × SE.</strong>Biased Coin, <var>n</var> = 1,000 (1,000 × 0.2 = 200): 80% ± 2.48 points, so 77.5% to 82.5%.</li>
+        <li><strong>Check the colours.</strong>In the results table, a share inside its band is green; outside it is amber.</li>
+      </ol>
+      <figure class="svg-diagram">
+        <svg width="600" height="170" viewBox="0 0 600 170" role="img" aria-labelledby="d5-title d5-desc">
+          <title id="d5-title">Biased Coin 95% band at three sample sizes</title>
+          <desc id="d5-desc">With P = 80%, the band is 72% to 88% at n = 100 (exact), 77.5% to 82.5% at n = 1,000 and 79.2% to 80.8% at n = 10,000.</desc>
+          <line class="sv-line thin sv-stroke-gold sv-dash" x1="320" y1="16" x2="320" y2="130"/>
+          <text class="sv-text sv-text-sm sv-text-gold" x="326" y="12">P = 80%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="112" y="34">n = 100 · exact</text>
+          <rect class="sv-bar gold" x="160" y="23" width="320" height="14" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="488" y="34">72% to 88%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="112" y="66">n = 1,000</text>
+          <rect class="sv-bar" x="270.4" y="55" width="99.2" height="14" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="378" y="66">77.5% to 82.5%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="112" y="98">n = 10,000</text>
+          <rect class="sv-bar" x="304.3" y="87" width="31.4" height="14" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="344" y="98">79.2% to 80.8%</text>
+          <line class="sv-axis" x1="120" y1="130" x2="520" y2="130"/>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="120" y="146">70%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="220" y="146">75%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="320" y="146">80%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="420" y="146">85%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="520" y="146">90%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="320" y="164">Heads share (Biased Coin)</text>
+        </svg>
+        <figcaption>Gold = exact band, cyan = ±1.96 SE band. Each step in <var>n</var> narrows the band.</figcaption>
+      </figure>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        On <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=1000" data-go-playground><strong>Long shot</strong></a> the band at <var>n</var> = 1,000 is exact and slightly lopsided: 0.4% to 1.7%. In <a class="pg-link" href="./playground.html?preset=longshot&amp;until=band" data-go-playground><strong>Simulate until</strong>, choose <strong>All in 95% band</strong></a> to run until every share sits inside its band.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--coral)" data-i18n-html="lln.learn.card6">
+      <span class="card-tag">Lesson 6 · Independence &amp; misconceptions</span>
+      <h3>The wheel has no memory</h3>
+      <p>Every spin is independent, so past results never change the odds of the next one.</p>
+      <div class="math-block">
+        <span class="math-line"><var>P</var>(next = Heads | last 6 were Heads) = <span class="m-key">0.5</span></span>
+        <span class="math-line"><var>P</var>(6 Heads in a row from a fixed start) = (1/2)<sup>6</sup> = 1/64 ≈ <span class="m-alt">1.6%</span></span>
+      </div>
+      <p>Long runs do happen, but they never make the opposite outcome “due”.</p>
+      <h4>Counts vs. percentages</h4>
+      <p>On a fair coin the typical gap between Heads and the expected count (1 SD) is about 5 flips at <var>n</var> = 100 (5% of <var>n</var>) and about 50 flips at <var>n</var> = 10,000 (0.5% of <var>n</var>). The <strong>count</strong> gap grows while the <strong>percentage</strong> gap shrinks.</p>
+      <div class="callout warn">
+        <span class="lbl">Try it in the playground</span>
+        Run <a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;mode=gap" data-go-playground><strong>Fair coin</strong> with <strong>▶ Live stream</strong> and press <strong>Gap (pp)</strong></a>: the percentage gap shrinks even though counts drift apart. On <a class="pg-link" href="./playground.html?preset=loaded" data-go-playground><strong>Loaded die</strong></a>, a run of spins with no Face 6 does not make a 6 more likely next time.
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== TAB 3: MATHS & THEORY ===================== -->
+  <section id="panelMaths" class="grid" role="tabpanel" aria-labelledby="tabMaths" hidden>
+    <p class="panel-intro" data-i18n-html="lln.maths.intro"><strong>The formal version.</strong> Definitions, the derivation of the standard error, the exact formulas behind the simulator’s 95% band (they match <span class="mono">bandBounds()</span> in <span class="mono">stats.js</span> and <span class="mono">calculate_confidence_band()</span> in <span class="mono">engine.py</span>), and the precise statements of the Weak and Strong Laws.</p>
+
+    <article class="card card-wide" style="--accent:var(--gold)" data-i18n-html="lln.maths.card1">
+      <span class="card-tag">1 · Definitions</span>
+      <h3>The model behind every spin</h3>
+      <p>Category <var>i</var> has weight <var>w</var><sub><var>i</var></sub> and probability <var>p</var><sub><var>i</var></sub>. Fix one category and write <var>p</var> = <var>p</var><sub><var>i</var></sub>. On spin <var>t</var> let <var>X</var><sub><var>t</var></sub> = 1 if the spin lands on that category and 0 otherwise. The spins are independent and identically distributed, so each <var>X</var><sub><var>t</var></sub> is Bernoulli(<var>p</var>).</p>
+      <div class="math-block">
+        <span class="math-line"><var>p</var><sub><var>i</var></sub> = <span class="math-frac"><span class="m-top"><var>w</var><sub><var>i</var></sub></span><span class="m-bot">Σ<sub><var>j</var></sub> <var>w</var><sub><var>j</var></sub></span></span> <span class="math-note">theoretical probability</span></span>
+        <span class="math-line"><var>S</var><sub><var>n</var></sub> = <var>X</var><sub>1</sub> + ⋯ + <var>X</var><sub><var>n</var></sub> ~ Binomial(<var>n</var>, <var>p</var>) <span class="math-note">count after n spins</span></span>
+        <span class="math-line"><var>p̂</var><sub><var>n</var></sub> = <var>S</var><sub><var>n</var></sub> / <var>n</var> <span class="math-note">experimental share</span></span>
+        <span class="math-line">E[<var>X</var><sub><var>t</var></sub>] = 1·<var>p</var> + 0·(1 − <var>p</var>) = <span class="m-key"><var>p</var></span></span>
+        <span class="math-line">Var(<var>X</var><sub><var>t</var></sub>) = E[<var>X</var><sub><var>t</var></sub><sup>2</sup>] − (E[<var>X</var><sub><var>t</var></sub>])<sup>2</sup> = <var>p</var> − <var>p</var><sup>2</sup> = <span class="m-key"><var>p</var>(1 − <var>p</var>)</span></span>
+      </div>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--cyan)" data-i18n-html="lln.maths.card2">
+      <span class="card-tag">2 · Derivation</span>
+      <h3>Why Var(<var>p̂</var><sub>n</sub>) = <var>p</var>(1 − <var>p</var>)/<var>n</var> and SE = √(<var>p</var>(1 − <var>p</var>)/<var>n</var>)</h3>
+      <ol class="steps">
+        <li><strong>The mean is exactly <var>p</var> (unbiased).</strong>
+          <div class="math-block"><span class="math-line">E[<var>p̂</var><sub><var>n</var></sub>] = (1/<var>n</var>) Σ E[<var>X</var><sub><var>t</var></sub>] = (1/<var>n</var>)(<var>n</var><var>p</var>) = <var>p</var></span></div></li>
+        <li><strong>Dividing by <var>n</var> divides the variance by <var>n</var><sup>2</sup>.</strong>
+          <div class="math-block"><span class="math-line">Var(<var>p̂</var><sub><var>n</var></sub>) = Var(<var>S</var><sub><var>n</var></sub> / <var>n</var>) = Var(<var>S</var><sub><var>n</var></sub>) / <var>n</var><sup>2</sup></span></div></li>
+        <li><strong>Independence makes the variances add.</strong>
+          <div class="math-block"><span class="math-line">Var(<var>S</var><sub><var>n</var></sub>) = Σ Var(<var>X</var><sub><var>t</var></sub>) = <var>n</var> · <var>p</var>(1 − <var>p</var>)</span></div></li>
+        <li><strong>Combine.</strong>
+          <div class="math-block"><span class="math-line">Var(<var>p̂</var><sub><var>n</var></sub>) = <span class="math-frac"><span class="m-top"><var>n</var> · <var>p</var>(1 − <var>p</var>)</span><span class="m-bot"><var>n</var><sup>2</sup></span></span> = <span class="m-key"><span class="math-frac"><span class="m-top"><var>p</var>(1 − <var>p</var>)</span><span class="m-bot"><var>n</var></span></span></span></span></div></li>
+        <li><strong>Take the square root to get the standard error.</strong>
+          <div class="math-block"><span class="math-line">SE(<var>p̂</var><sub><var>n</var></sub>) = <span class="m-key"><span class="math-sqrt">√<span class="math-radicand"><span class="math-frac"><span class="m-top"><var>p</var>(1 − <var>p</var>)</span><span class="m-bot"><var>n</var></span></span></span></span></span></span></div></li>
+      </ol>
+      <div class="callout info">
+        <span class="lbl">Worked examples</span>
+        Fair coin, <var>n</var> = 4: SE = √(0.25/4) = 0.25 (25 percentage points). Biased Coin (<var>p</var> = 0.8): <var>n</var> = 100 gives SE = √(0.16/100) = 0.04; <var>n</var> = 10,000 gives 0.004. Since <var>p</var>(1 − <var>p</var>) ≤ 1/4, always SE ≤ 1/(2√<var>n</var>).
+      </div>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--magenta)" data-i18n-html="lln.maths.card3">
+      <span class="card-tag">3 · The 95% sampling band</span>
+      <h3>Exact binomial for small counts, ±1.96·SE otherwise</h3>
+      <p>For a category with known probability <var>p</var> after <var>n</var> spins, the simulator draws an interval <span class="mono">[lo, hi]</span> around <var>p</var> in which <var>p̂</var><sub><var>n</var></sub> should land about 95% of the time. Which formula it uses depends on the expected count of the rarer outcome.</p>
+      <div class="math-block">
+        <span class="math-line"><span class="math-label">Regime test</span><var>n</var> · min(<var>p</var>, 1 − <var>p</var>) &lt; 25 → exact binomial; otherwise → normal</span>
+        <span class="math-line"><span class="math-label">Exact (with q = min(p, 1 − p) and F the Binomial(n, q) CDF)</span><var>k</var><sub>lo</sub> = min{<var>k</var> : <var>F</var>(<var>k</var>) ≥ 0.025},  <var>k</var><sub>hi</sub> = min{<var>k</var> : <var>F</var>(<var>k</var>) ≥ 0.975}</span>
+        <span class="math-line">Band = [<var>k</var><sub>lo</sub>/<var>n</var>, <var>k</var><sub>hi</sub>/<var>n</var>] for <var>p</var> ≤ 0.5; mirrored to [(<var>n</var> − <var>k</var><sub>hi</sub>)/<var>n</var>, (<var>n</var> − <var>k</var><sub>lo</sub>)/<var>n</var>] for <var>p</var> &gt; 0.5</span>
+        <span class="math-line"><span class="math-label">Normal</span>Band = [max(0, <var>p</var> − 1.96·SE), min(1, <var>p</var> + 1.96·SE)],  SE = √(<var>p</var>(1 − <var>p</var>)/<var>n</var>)</span>
+        <span class="math-line"><span class="math-label">Edge cases</span><var>n</var> ≤ 0 → [0, 1];  <var>p</var> ≤ 0 → [0, 0];  <var>p</var> ≥ 1 → [1, 1]</span>
+      </div>
+      <p>The exact band is asymmetric and has coverage strictly above 95%: P(<var>k</var><sub>lo</sub> ≤ <var>S</var> ≤ <var>k</var><sub>hi</sub>) &gt; (1 − 0.025) − 0.025 = 0.95, because the binomial is discrete, so the exact binomial band guarantees coverage <strong>&gt; 95%</strong>. The normal-approximation band <var>p</var> ± 1.96·SE has only <em>nominal</em> 95% coverage: its actual coverage can be slightly below or above 95%. In the normal regime the half-width 1.96·SE shrinks like 1/√<var>n</var>, so halving it takes <strong>4×</strong> the spins and cutting it by 10 takes <strong>100×</strong>.</p>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <caption>Worked examples (values from the simulator’s own formulas)</caption>
+          <thead><tr><th scope="col">Preset (<var>p</var>)</th><th scope="col" class="num"><var>n</var></th><th scope="col" class="num"><var>n</var>·min(<var>p</var>, 1 − <var>p</var>)</th><th scope="col">Regime</th><th scope="col">Band for <var>p̂</var></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Biased Coin (0.8)</th><td class="num">100</td><td class="num">20</td><td>exact</td><td>72% to 88%</td></tr>
+            <tr><th scope="row">Biased Coin (0.8)</th><td class="num">1,000</td><td class="num">200</td><td>normal</td><td>77.5% to 82.5%</td></tr>
+            <tr><th scope="row">Long shot (0.01)</th><td class="num">1,000</td><td class="num">10</td><td>exact</td><td>0.4% to 1.7%</td></tr>
+            <tr><th scope="row">Long shot (0.01)</th><td class="num">10,000</td><td class="num">100</td><td>normal</td><td>0.805% to 1.195%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--violet)" data-i18n-html="lln.maths.card4">
+      <span class="card-tag">4 · Sampling band vs. confidence interval</span>
+      <h3>Forward from <var>P</var>, or backward from <var>p̂</var></h3>
+      <figure class="svg-diagram">
+        <svg width="560" height="170" viewBox="0 0 560 170" role="img" aria-labelledby="m1-title m1-desc">
+          <title id="m1-title">Sampling band versus confidence interval</title>
+          <desc id="m1-desc">Top row: the true probability P is known and the band shows where the observed share lands. Bottom row: only the observed share is known and the interval shows where P might be.</desc>
+          <text class="sv-text sv-text-sm sv-text-strong" x="10" y="56">Sampling band</text>
+          <text class="sv-text sv-text-sm sv-text-muted" x="10" y="71">forward: from known P</text>
+          <rect class="sv-band" x="190" y="45" width="130" height="30" rx="4"/>
+          <line class="sv-line thin sv-stroke-gold" x1="255" y1="40" x2="255" y2="80"/>
+          <text class="sv-text sv-text-sm sv-text-gold sv-anchor-mid" x="255" y="34">P (known)</text>
+          <circle class="sv-dot sv-fill-magenta" cx="280" cy="60" r="5"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="330" y="57">p̂ lands in the band<tspan x="330" dy="13">~95% of the time</tspan></text>
+          <text class="sv-text sv-text-sm sv-text-strong" x="10" y="126">Confidence interval</text>
+          <text class="sv-text sv-text-sm sv-text-muted" x="10" y="141">backward: from observed p̂</text>
+          <rect class="sv-band magenta" x="240" y="115" width="130" height="30" rx="4"/>
+          <circle class="sv-dot sv-fill-magenta" cx="305" cy="130" r="5"/>
+          <text class="sv-text sv-text-sm sv-text-magenta sv-anchor-mid" x="305" y="108">p̂ (observed)</text>
+          <circle class="sv-fill-none sv-stroke-gold" stroke-width="2" cx="255" cy="130" r="5"/>
+          <text class="sv-text sv-text-sm sv-text-gold sv-anchor-mid" x="255" y="162">P (unknown)</text>
+          <text class="sv-text sv-text-sm sv-text-muted" x="380" y="127">catches P in ~95%<tspan x="380" dy="13">of repeated samples</tspan></text>
+        </svg>
+        <figcaption>Same symbols, opposite logic. By default the simulator draws the top row around <var>P</var>; toggle <strong>95% CI</strong> in the playground to draw the bottom row around <var>p̂</var>.</figcaption>
+      </figure>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <caption>Side by side</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Sampling band</th><th scope="col">Confidence interval</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Known</th><td><var>P</var> (the true probability)</td><td>only the data, <var>p̂</var><sub>n</sub></td></tr>
+            <tr><th scope="row">Statement</th><td>P(<var>p̂</var><sub>n</sub> ∈ Band | <var>P</var>, <var>n</var>) &gt; 0.95 in the exact binomial regime, and ≈ 0.95 (nominal) in the normal-approximation regime</td><td>The procedure captures the fixed, unknown <var>P</var> in about 95% of repeated samples</td></tr>
+            <tr><th scope="row">Random object</th><td>the observed share <var>p̂</var><sub>n</sub></td><td>the interval itself (<var>P</var> is fixed)</td></tr>
+            <tr><th scope="row">Typical form</th><td><var>P</var> ± 1.96·√(<var>P</var>(1 − <var>P</var>)/<var>n</var>), or exact binomial</td><td><var>p̂</var> ± 1.96·√(<var>p̂</var>(1 − <var>p̂</var>)/<var>n</var>) (the Wald interval)</td></tr>
+            <tr><th scope="row">In the simulator</th><td>drawn as the shaded band</td><td>drawn as an optional shaded band around <var>p̂</var></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.maths.card5">
+      <span class="card-tag">5 · Many categories</span>
+      <h3>Why 95% is not simultaneous</h3>
+      <p>Let <var>A</var><sub><var>i</var></sub> be the event that <var>p̂</var><sub><var>i</var></sub> falls outside its own band, so P(<var>A</var><sub><var>i</var></sub>) &lt; 0.05 in the exact binomial regime and P(<var>A</var><sub><var>i</var></sub>) ≈ 0.05 in the normal approximation, for each of <var>K</var> categories.</p>
+      <div class="math-block">
+        <span class="math-line"><span class="math-label">Union bound</span>P(all inside) ≥ 1 − 0.05·<var>K</var> <span class="math-note">(useless once K ≥ 20)</span></span>
+        <span class="math-line"><span class="math-label">If independent</span>P(all inside) = 0.95<sup><var>K</var></sup></span>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead><tr><th scope="col" class="num"><var>K</var></th><th scope="col" class="num">0.95<sup><var>K</var></sup></th><th scope="col" class="num">≥ 1 outside</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">0.950</td><td class="num">5.0%</td></tr>
+            <tr><td class="num">6</td><td class="num">0.735</td><td class="num">26.5%</td></tr>
+            <tr><td class="num">10</td><td class="num">0.599</td><td class="num">40.1%</td></tr>
+            <tr><td class="num">20</td><td class="num">0.358</td><td class="num">64.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The shares sum to 1, so they are negatively dependent and the exact figures differ. A genuinely simultaneous 95% guarantee needs wider bands, for example <strong>Bonferroni</strong> at level 0.05/<var>K</var> per band (for <var>K</var> = 20 that replaces 1.96 with about 3.02). The simulator draws only the marginal bands.</p>
+    </article>
+
+    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.maths.card6">
+      <span class="card-tag">6 · Weak vs. Strong LLN</span>
+      <h3>Two precise statements</h3>
+      <p><strong>Assumptions:</strong> <var>X</var><sub>1</sub>, <var>X</var><sub>2</sub>, … independent, identically distributed, with mean <var>p</var> and finite variance <var>p</var>(1 − <var>p</var>). The simulator draws from one fixed weighted wheel, so this holds.</p>
+      <div class="math-block">
+        <span class="math-line"><span class="math-label">Weak</span>∀ε &gt; 0: lim<sub><var>n</var>→∞</sub> P(|<var>p̂</var><sub><var>n</var></sub> − <var>p</var>| &gt; ε) = 0</span>
+        <span class="math-line"><span class="math-label">Strong</span>P( lim<sub><var>n</var>→∞</sub> <var>p̂</var><sub><var>n</var></sub> = <var>p</var> ) = 1</span>
+      </div>
+      <h4>Chebyshev proof of the Weak Law</h4>
+      <div class="math-block"><span class="math-line">P(|<var>p̂</var><sub><var>n</var></sub> − <var>p</var>| ≥ ε) ≤ Var(<var>p̂</var><sub><var>n</var></sub>)/ε<sup>2</sup> = <var>p</var>(1 − <var>p</var>)/(<var>n</var>ε<sup>2</sup>) ≤ 1/(4<var>n</var>ε<sup>2</sup>) → 0</span></div>
+      <p>Example: <var>p</var> = 0.5, ε = 0.05, <var>n</var> = 1,000 gives a bound of 0.25/(1,000 × 0.0025) = 0.10. The true probability is about 0.002 (normal approximation), so Chebyshev is valid but loose.</p>
+      <div class="callout info">
+        <span class="lbl">The difference</span>
+        <strong>Weak:</strong> for each large <var>n</var>, being far from <var>p</var> is unlikely. <strong>Strong:</strong> with probability 1, one whole run of spins eventually stays within every ε of <var>p</var> (almost-sure convergence). For i.i.d. variables Kolmogorov’s theorem needs only a finite mean.
+      </div>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--coral)" data-i18n-html="lln.maths.card7">
+      <span class="card-tag">7 · Independence & the Gambler’s Fallacy</span>
+      <h3>Ratio convergence is not count convergence</h3>
+      <div class="math-block">
+        <span class="math-line"><span class="math-label">Independence</span>P(<var>X</var><sub><var>n</var>+1</sub> = 1 | <var>X</var><sub>1</sub>, …, <var>X</var><sub><var>n</var></sub>) = P(<var>X</var><sub><var>n</var>+1</sub> = 1) = <var>p</var></span>
+        <span class="math-line"><span class="math-label">The ratio converges</span><var>S</var><sub><var>n</var></sub> / <var>n</var> → <var>p</var>,  SD(<var>p̂</var><sub><var>n</var></sub> − <var>p</var>) = √(<var>p</var>(1 − <var>p</var>)/<var>n</var>) → 0</span>
+        <span class="math-line"><span class="math-label">The count gap does not</span>SD(<var>S</var><sub><var>n</var></sub> − <var>np</var>) = √(<var>np</var>(1 − <var>p</var>)) → ∞</span>
+        <span class="math-line"><span class="math-label">Count deviation</span><var>S</var><sub><var>n</var></sub> − <var>np</var>; for a fair coin its 1-SD size is √<var>n</var> / 2 = 5, 50, 500 for <var>n</var> = 100, 10,000, 1,000,000</span>
+        <span class="math-line"><span class="math-label">Heads–Tails gap</span><var>H</var> − <var>T</var> = 2(<var>S</var><sub><var>n</var></sub> − <var>n</var>/2); for a fair coin SD = √<var>n</var> = 10, 100, 1,000</span>
+        <span class="math-line"><span class="math-label">Percentage-point deviation</span><var>p̂</var><sub><var>n</var></sub> − <var>p</var>, with SD = √(<var>p</var>(1 − <var>p</var>)/<var>n</var>)</span>
+      </div>
+      <p>The <strong>Gambler’s Fallacy</strong> confuses the two: it expects the <em>difference</em> <var>S</var><sub><var>n</var></sub> − <var>np</var> to be pulled back to 0, when only the <em>ratio</em> is guaranteed to converge. Past surpluses are not repaid; they are diluted.</p>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <caption>Fair coin: typical (1 SD) size of each quantity</caption>
+          <thead><tr><th scope="col" class="num"><var>n</var></th><th scope="col" class="num">count deviation |<var>S</var><sub><var>n</var></sub> − <var>np</var>| (flips)</th><th scope="col" class="num">Heads–Tails gap |<var>H</var> − <var>T</var>| (flips)</th><th scope="col" class="num">percentage-point deviation |<var>p̂</var><sub><var>n</var></sub> − <var>p</var>|</th></tr></thead>
+          <tbody>
+            <tr><td class="num">100</td><td class="num">5</td><td class="num">10</td><td class="num">5%</td></tr>
+            <tr><td class="num">10,000</td><td class="num">50</td><td class="num">100</td><td class="num">0.5%</td></tr>
+            <tr><td class="num">1,000,000</td><td class="num">500</td><td class="num">1,000</td><td class="num">0.05%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="svg-diagram">
+        <svg width="560" height="204" viewBox="0 0 560 204" role="img" aria-labelledby="m2-title m2-desc">
+          <title id="m2-title">Count gap grows while the share error shrinks</title>
+          <desc id="m2-desc">On log-log axes for a fair coin, the typical count gap rises as the square root of n while the typical error of the share falls as one over the square root of n. They cross at n = 100.</desc>
+          <line class="sv-axis" x1="50" y1="170" x2="530" y2="170"/>
+          <line class="sv-line sv-stroke-magenta" x1="50" y1="110.7" x2="530" y2="23.5"/>
+          <line class="sv-line sv-stroke-cyan" x1="50" y1="75.9" x2="530" y2="163.1"/>
+          <circle class="sv-dot sv-fill-gold" cx="146" cy="93.3" r="4"/>
+          <text class="sv-text sv-text-sm sv-text-magenta" x="60" y="128">count gap |Sₙ − np| (flips) grows like √n</text>
+          <text class="sv-text sv-text-sm sv-text-cyan sv-anchor-end" x="525" y="146">share error |p̂ₙ − p| (points) shrinks like 1/√n</text>
+          <text class="sv-text sv-text-sm sv-text-gold" x="154" y="88">equal at n = 100 (5 and 5%)</text>
+          <line class="sv-axis" x1="50" y1="170" x2="50" y2="175"/>
+          <line class="sv-axis" x1="146" y1="170" x2="146" y2="175"/>
+          <line class="sv-axis" x1="242" y1="170" x2="242" y2="175"/>
+          <line class="sv-axis" x1="338" y1="170" x2="338" y2="175"/>
+          <line class="sv-axis" x1="434" y1="170" x2="434" y2="175"/>
+          <line class="sv-axis" x1="530" y1="170" x2="530" y2="175"/>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="50" y="187">10</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="146" y="187">100</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="242" y="187">1,000</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="338" y="187">10,000</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="434" y="187">100,000</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="530" y="187">1,000,000</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="290" y="201">n (log scale; vertical axis also log)</text>
+        </svg>
+        <figcaption>Two different quantities: the count gap keeps widening while the percentage error keeps tightening.</figcaption>
+      </figure>
+      <div class="callout warn">
+        <span class="lbl">Worked example</span>
+        A fair coin shows 60 Heads in 100 flips (a surplus of +10). The next 100 flips are expected to give 50 Heads, so the surplus stays about +10 in expectation (no repayment) while the <em>expected</em> share falls to 110/200 = 55%. After 900 more flips the expected count is 510 Heads (60 + 450), giving an expected share of 510/1,000 = 51%.
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== TAB 4: REAL LIFE EXAMPLES ===================== -->
+  <section id="panelExamples" class="grid" role="tabpanel" aria-labelledby="tabExamples" hidden>
+    <p class="panel-intro" data-i18n-html="lln.examples.intro"><strong>Where the Law of Large Numbers powers real decisions.</strong> Portfolios, insurance pools, Monte Carlo risk engines, and online A/B tests all rely on averaging many independent trials, and break down in predictable ways when sample sizes are too small or outcomes become correlated.</p>
+
+    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.examples.card1">
+      <span class="card-tag">1 · Finance &amp; portfolio diversification</span>
+      <h3>Why diversifying shrinks idiosyncratic risk</h3>
+      <p>Averaging across <var>n</var> independent equal-volatility bets or trades keeps the expected return <var>μ</var> intact while cutting asset-specific (idiosyncratic) volatility by 1/√<var>n</var>.</p>
+      <div class="formula">SD(<var>R̄</var><sub><var>n</var></sub>) = <var>σ</var> / √<var>n</var> &nbsp;(for <var>n</var> independent assets, each with volatility <var>σ</var>)</div>
+      <div class="formula">SD(<var>R̄</var><sub><var>n</var></sub>) = <var>σ</var> · √(<var>ρ</var> + (1 − <var>ρ</var>) / <var>n</var>) &nbsp;(equal volatility <var>σ</var> and equal pairwise correlation <var>ρ</var>; as <var>n</var> grows this floors at √<var>ρ</var> · <var>σ</var>)</div>
+      <p><strong>Worked spread example:</strong> Suppose single positions average <var>μ</var> = 8% per year with volatility <var>σ</var> = 30%. Assuming approximately normal returns (± 1.96·SD alone does not guarantee 95% without a distributional assumption), holding 1 position leaves a ~95% return spread of 8% ± 58.8% (−50.8% to +66.8%). Equal-weighting <var>n</var> = 25 independent positions drops portfolio SD to 30% / √25 = <strong>6%</strong> (spread −3.8% to +19.8%, under the same normality assumption); <var>n</var> = 100 cuts it to <strong>3%</strong>.</p>
+      <figure class="svg-diagram">
+        <svg width="480" height="156" viewBox="0 0 480 156" role="img" aria-labelledby="ex1-title ex1-desc">
+          <title id="ex1-title">Portfolio volatility shrinks as 1 over square root of n</title>
+          <desc id="ex1-desc">Idiosyncratic portfolio volatility drops from 30% at 1 position to 15% at 4, 6% at 25, and 3% at 100, approaching a dashed systemic risk floor when assets correlate.</desc>
+          <line class="sv-axis" x1="94" y1="8" x2="94" y2="128"/>
+          <line class="sv-grid" x1="194" y1="8" x2="194" y2="128"/>
+          <line class="sv-grid" x1="294" y1="8" x2="294" y2="128"/>
+          <line class="sv-grid" x1="394" y1="8" x2="394" y2="128"/>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="88" y="28">n = 1</text>
+          <rect class="sv-bar gold" x="94" y="14" width="300" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="400" y="27">30% SD</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="88" y="56">n = 4</text>
+          <rect class="sv-bar gold" x="94" y="42" width="150" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="250" y="55">15% SD</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="88" y="84">n = 25</text>
+          <rect class="sv-bar" x="94" y="70" width="60" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="160" y="83">6% SD</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="88" y="112">n = 100</text>
+          <rect class="sv-bar" x="94" y="98" width="30" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="130" y="111">3% SD</text>
+          <line class="sv-line thin sv-stroke-magenta sv-dash" x1="214" y1="8" x2="214" y2="128"/>
+          <text class="sv-text sv-text-sm sv-text-magenta" x="220" y="122">systemic crash floor (if ρ &gt; 0)</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="94" y="146">0%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="194" y="146">10%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="294" y="146">20%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="394" y="146">30%</text>
+        </svg>
+        <figcaption><strong>Idiosyncratic noise washes out; market crashes do not.</strong> Independent bets cancel out at 1/√<var>n</var>, whereas correlated sell-offs hit a non-zero floor.</figcaption>
+      </figure>
+      <div class="callout warn">
+        <span class="lbl">When systemic crashes break independence</span>
+        During a market panic or liquidity crunch, pairwise correlations jump toward +1. Once returns move together (<var>ρ</var> &gt; 0), portfolio volatility floors near √<var>ρ</var> · <var>σ</var> no matter how many tickers you hold.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.examples.card2">
+      <span class="card-tag">2 · Insurance &amp; actuarial science</span>
+      <h3>Risk pooling across thousands of policies</h3>
+      <p>One driver faces an all-or-nothing crash, but an insurer pools <var>n</var> independent policies, pricing premiums from the expected claim E[<var>L</var>] = <var>p</var> · <var>C</var> while uncertainty per policy shrinks as <var>σ</var> / √<var>n</var>.</p>
+      <div class="formula">E[<var>L̄</var><sub><var>n</var></sub>] = <var>p</var> · <var>C</var>, &nbsp;SD(<var>L̄</var><sub><var>n</var></sub>) = √(<var>p</var>(1 − <var>p</var>)) · <var>C</var> / √<var>n</var></div>
+      <p><strong>Worked 1% rare-claim example:</strong> Suppose a £10,000 claim hits with <var>p</var> = 1% (E[<var>L</var>] = £100). At <var>n</var> = 100 policies (<var>n</var>·<var>p</var> = 1 &lt; 25), the exact 95% band spans <strong>0.0% to 3.0%</strong> (£0 to £300 per policy), too volatile to rely on the expected claim rate alone without capital reserves, reinsurance, and expense/severity margins. At <var>n</var> = 10,000 policies (<var>n</var>·<var>p</var> = 100), the band narrows to <strong>0.805% to 1.195%</strong> (£80.50 to £119.50).</p>
+      <figure class="svg-diagram">
+        <svg width="480" height="156" viewBox="0 0 480 156" role="img" aria-labelledby="ex2-title ex2-desc">
+          <title id="ex2-title">95% sampling band for a 1% rare claim across policy counts</title>
+          <desc id="ex2-desc">Around P = 1%, the 95% band is 0% to 3% at n = 100 (exact), 0.4% to 1.7% at n = 1,000 (exact), and 0.805% to 1.195% at n = 10,000 (normal).</desc>
+          <line class="sv-line thin sv-stroke-gold sv-dash" x1="205" y1="16" x2="205" y2="122"/>
+          <text class="sv-text sv-text-sm sv-text-gold" x="211" y="14">P = 1.0%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="114" y="37">n = 100 · exact</text>
+          <rect class="sv-bar gold" x="120" y="26" width="255" height="14" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="383" y="37">0.0% to 3.0%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="114" y="69">n = 1,000 · exact</text>
+          <rect class="sv-bar gold" x="154" y="58" width="110.5" height="14" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="272" y="69">0.4% to 1.7%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="114" y="101">n = 10,000</text>
+          <rect class="sv-bar" x="188.4" y="90" width="33.2" height="14" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="229" y="101">0.805% to 1.195%</text>
+          <line class="sv-axis" x1="120" y1="122" x2="460" y2="122"/>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="120" y="138">0%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="205" y="138">1%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="290" y="138">2%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="375" y="138">3%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="460" y="138">4%</text>
+        </svg>
+        <figcaption><strong>Pooling rare claims:</strong> small pools have lopsided exact bands; large pools lock tightly onto the 1% claim rate. Catastrophes (storms, pandemics) break independence and still require capital reserves.</figcaption>
+      </figure>
+      <div class="callout">
+        <span class="lbl">Try it in the playground</span>
+        Load the <a class="pg-link" href="./playground.html?preset=longshot" data-go-playground><strong>Long shot</strong> (1% rare event)</a> preset. <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=100" data-go-playground>Spin ×100</a> to see 0%–3% swings, then <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=10000" data-go-playground>spin ×10,000</a> to watch the Hit share settle inside 0.805%–1.195%.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.examples.card3">
+      <span class="card-tag">3 · Risk analysis &amp; Monte Carlo simulation</span>
+      <h3>Why 10× accuracy requires 100× simulations</h3>
+      <p>To estimate a rare tail probability <var>p</var> (such as a 1% Value-at-Risk breach or system outage), Monte Carlo engines run <var>n</var> independent scenarios and count how often the tail event happens. A “1% Value-at-Risk breach” is a <strong>breach-probability</strong> problem: each scenario either breaches a given threshold or not (a Bernoulli event), so the breach share estimates <var>p</var>. Estimating the VaR threshold itself is a different, quantile-estimation problem.</p>
+      <div class="formula">SE(<var>p̂</var><sub><var>n</var></sub>) = √(<var>p</var>(1 − <var>p</var>) / <var>n</var>) &nbsp;⇒&nbsp; 10× precision needs 100× <var>n</var></div>
+      <p><strong>Simulation budget example:</strong> For <var>p</var> = 1%, <var>n</var> = 1,000 runs give a 95% band of <strong>0.4% to 1.7%</strong> (roughly ±0.65 percentage points). Cutting that margin by 10× (to ±0.065 pp) requires <strong>100×</strong> the compute (about <var>n</var> = 90,000 runs).</p>
+      <figure class="svg-diagram">
+        <svg width="480" height="156" viewBox="0 0 480 156" role="img" aria-labelledby="ex3-title ex3-desc">
+          <title id="ex3-title">10x tighter Monte Carlo error requires 100x more simulations</title>
+          <desc id="ex3-desc">For p = 1%, the 95% band margin drops from 0.70 percentage points at n = 1,000 to 0.195 pp at n = 10,000, 0.062 pp at n = 100,000, and 0.0195 pp at n = 1,000,000.</desc>
+          <line class="sv-axis" x1="108" y1="8" x2="108" y2="128"/>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="102" y="28">n = 1,000</text>
+          <rect class="sv-bar magenta" x="108" y="14" width="280" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="394" y="27">±0.70 pp</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="102" y="56">n = 10,000</text>
+          <rect class="sv-bar magenta" x="108" y="42" width="78" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="192" y="55">±0.195 pp</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="102" y="84">n = 100,000</text>
+          <rect class="sv-bar" x="108" y="70" width="24.7" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="139" y="83">±0.062 pp (10× tighter)</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="102" y="112">n = 1,000,000</text>
+          <rect class="sv-bar" x="108" y="98" width="7.8" height="18" rx="3"/>
+          <text class="sv-text sv-text-sm sv-text-strong" x="122" y="111">±0.0195 pp</text>
+          <text class="sv-text sv-text-sm sv-text-muted" x="108" y="146">95% band max margin around p = 1% (shrinks as 1/√n)</text>
+        </svg>
+        <figcaption><strong>Diminishing returns in 1/√<var>n</var>:</strong> jumping from 1,000 to 100,000 trials (100× work) shrinks the error margin by ~10×.</figcaption>
+      </figure>
+      <div class="callout info">
+        <span class="lbl">Try it in the playground</span>
+        Use <a class="pg-link" href="./playground.html?preset=longshot&amp;batch=20,1000" data-go-playground><strong>Batch Comparison</strong> on <strong>Long shot</strong> (20 × 1,000)</a> to compare 20 independent runs side by side, then try <a class="pg-link" href="./playground.html?preset=longshot&amp;until=band" data-go-playground><strong>Simulate until</strong></a> (e.g. <em>All in 95% band</em>) to watch how many trials convergence takes.
+      </div>
+    </article>
+
+    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.examples.card4">
+      <span class="card-tag">4 · Statistics &amp; A/B testing</span>
+      <h3>Early peeking traps vs. high-volume convergence</h3>
+      <p>Checking an A/B test after <var>n</var> = 50 visitors invites false winners: around a true 10% conversion rate (<var>n</var>·<var>p</var> = 5 &lt; 25), the 95% sampling band spans <strong>2.0% to 18.0%</strong>. Stopping whenever a noisy line looks ahead turns ordinary luck into fake lifts: repeated peeking inflates false positives under a fixed-horizon test (valid sequential-testing methods do exist for early stopping).</p>
+      <div class="formula">High-volume event rate: <var>p̂</var><sub><var>n</var></sub> → <var>p</var>, &nbsp;SE(<var>p̂</var><sub><var>n</var></sub>) ∝ 1/√<var>n</var></div>
+      <p>High-volume platforms cannot predict any single visitor’s outcome, but over many independent trials the observed rate converges onto the true rate (e.g., at <var>n</var> = 50,000 per variant, true rates of 10% vs. 12% have 95% bands of <strong>9.74%–10.26%</strong> vs. <strong>11.72%–12.29%</strong>). The same logic applies to other high-volume event rates such as conversion, SLA or defect rates.</p>
+      <p>Checking whether two individual 95% sampling bands overlap is not a formal two-sample test of a difference in rates. That test works on the difference <var>p̂</var><sub>B</sub> − <var>p̂</var><sub>A</sub> and its own uncertainty.</p>
+      <figure class="svg-diagram">
+        <svg width="516" height="156" viewBox="0 0 516 156" role="img" aria-labelledby="ex4-title ex4-desc">
+          <title id="ex4-title">Early A/B test noise versus high-volume separation</title>
+          <desc id="ex4-desc">At n = 50, 10% and 12% variants have overlapping 95% bands from 2% to 18% and 4% to 22%. At n = 50,000, the bands tighten to 9.74%–10.26% and 11.72%–12.29% with clear separation.</desc>
+          <text class="sv-text sv-text-sm sv-text-muted" x="116" y="16">n = 50 (early peek: heavy overlap)</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="110" y="38">A (10%)</text>
+          <rect class="sv-bar gold" x="139.1" y="27" width="232.7" height="13" rx="3"/>
+          <circle class="sv-dot sv-fill-ink" cx="255.5" cy="33.5" r="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="378" y="38">2%–18%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="110" y="59">B (12%)</text>
+          <rect class="sv-bar magenta" x="168.2" y="48" width="261.8" height="13" rx="3"/>
+          <circle class="sv-dot sv-fill-ink" cx="284.5" cy="54.5" r="3"/>
+          <text class="sv-text sv-text-sm sv-text-muted" x="436" y="59">4%–22%</text>
+          <text class="sv-text sv-text-sm sv-text-muted" x="116" y="85">n = 50,000 (high volume: clean separation)</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="110" y="105">A (10%)</text>
+          <rect class="sv-bar" x="251.7" y="95" width="7.6" height="12" rx="2"/>
+          <text class="sv-text sv-text-sm sv-text-cyan" x="266" y="105">9.74%–10.26%</text>
+          <text class="sv-text sv-text-sm sv-anchor-end" x="110" y="124">B (12%)</text>
+          <rect class="sv-bar" x="280.4" y="114" width="8.3" height="12" rx="2"/>
+          <text class="sv-text sv-text-sm sv-text-cyan" x="295" y="124">11.72%–12.29%</text>
+          <line class="sv-axis" x1="110" y1="136" x2="460" y2="136"/>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="110" y="151">0%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="255.5" y="151">10%</text>
+          <text class="sv-text sv-text-sm sv-text-muted sv-anchor-mid" x="400.9" y="151">20%</text>
+        </svg>
+        <figcaption><strong>Fix <var>n</var> before looking:</strong> small samples overlap wildly; large volumes lock onto the true rate.</figcaption>
+      </figure>
+      <div class="callout ok">
+        <span class="lbl">Rule for experiments &amp; event rates</span>
+        Lock in your target sample size <var>n</var> upfront (or use a valid sequential-testing method) instead of stopping at the first green spike, and remember that an event rate is a volume law, never a guarantee for any single visitor or event.
+      </div>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--violet)" data-i18n-html="lln.examples.card5">
+      <span class="card-tag">5 · Summary across domains</span>
+      <h3>When the Law of Large Numbers holds, and when it breaks</h3>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <caption>Four real-world uses of the Law of Large Numbers</caption>
+          <thead>
+            <tr>
+              <th scope="col">Domain</th>
+              <th scope="col">What averages out</th>
+              <th scope="col">Spread scale</th>
+              <th scope="col">Main limitation or failure mode</th>
+              <th scope="col">Test in playground</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Finance</th>
+              <td>Portfolio return <var>R̄</var><sub><var>n</var></sub> → <var>μ</var></td>
+              <td><var>σ</var> / √<var>n</var></td>
+              <td>Market-wide crashes (<var>ρ</var> → +1)</td>
+              <td>Run <a class="pg-link" href="./playground.html?stream=1&amp;scale=log" data-go-playground><strong>Live stream</strong> with <strong>Log X</strong></a></td>
+            </tr>
+            <tr>
+              <th scope="row">Insurance</th>
+              <td>Claim rate <var>p̂</var><sub><var>n</var></sub> → <var>p</var></td>
+              <td>√(<var>p</var>(1 − <var>p</var>)/<var>n</var>)</td>
+              <td>Storms, earthquakes, pandemics</td>
+              <td>Use <strong>Long shot</strong> at <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=100" data-go-playground>100</a> vs. <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=10000" data-go-playground>10,000</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Monte Carlo</th>
+              <td>Tail probability <var>p̂</var><sub><var>n</var></sub> → <var>p</var></td>
+              <td>10× error cut = 100× <var>n</var></td>
+              <td>Under-sampling rare tail events</td>
+              <td><a class="pg-link" href="./playground.html?preset=longshot&amp;batch=20,1000" data-go-playground><strong>Batch Comparison</strong></a> &amp; <a class="pg-link" href="./playground.html?preset=longshot&amp;until=band" data-go-playground><strong>Simulate until</strong></a></td>
+            </tr>
+            <tr>
+              <th scope="row">A/B testing</th>
+              <td>Conversion or high-volume event rate <var>p̂</var><sub><var>n</var></sub> → <var>p</var></td>
+              <td>√(<var>p</var>(1 − <var>p</var>)/<var>n</var>)</td>
+              <td>Peeking early at small <var>n</var></td>
+              <td>Compare <a class="pg-link" href="./playground.html?preset=biased&amp;spin=50" data-go-playground>×50</a> vs. <a class="pg-link" href="./playground.html?preset=biased&amp;spin=50000" data-go-playground>×50,000</a> on <strong>Biased Coin</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== TAB 5: FOR TEACHERS (KS3 / GCSE / A-Level sub-tabs) ===================== -->
+  <section id="panelTeachers" class="grid" role="tabpanel" aria-labelledby="tabTeachers" hidden>
+    <div class="sub-tabs card-wide" role="tablist" aria-label="Key stage" data-i18n-aria="lln.teachers.subAria">
+      <button type="button" class="sub-tab" id="subtabKs3" role="tab" aria-selected="true" aria-controls="subpanelKs3" data-i18n="lln.teachers.ks3">KS3 (Years 7–9)</button>
+      <button type="button" class="sub-tab" id="subtabGcse" role="tab" aria-selected="false" aria-controls="subpanelGcse" data-i18n="lln.teachers.gcse">GCSE (Years 10–11)</button>
+      <button type="button" class="sub-tab" id="subtabAlevel" role="tab" aria-selected="false" aria-controls="subpanelAlevel" data-i18n="lln.teachers.alevel">A-Level (Years 12–13)</button>
+    </div>
+
+    <!-- ---------- KS3 ---------- -->
+    <div id="subpanelKs3" class="grid sub-panel" role="tabpanel" aria-labelledby="subtabKs3">
+      <p class="panel-intro" data-i18n-html="lln.teachers.ks3.intro"><strong>Key Stage 3 (Years 7–9).</strong> A hands-on lesson on why a few flips can mislead, and why many flips tell the truth.</p>
+
+      <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.ks3.card1">
+        <span class="card-tag">KS3 · Curriculum focus</span>
+        <h3>Experimental vs. theoretical probability</h3>
+        <p><strong>Theoretical</strong> probability comes from counting equally likely outcomes. <strong>Experimental</strong> probability comes from what actually happened in a set of trials.</p>
+        <div class="formula">Theoretical: <var>P</var>(Heads) = 1 ÷ 2 = 0.5</div>
+        <div class="formula">Experimental: relative frequency = Heads ÷ flips = 12 ÷ 20 = 0.6</div>
+        <p>The big idea for pupils: an experiment gives a noisy estimate of the theory, and the estimate improves as the number of trials grows.</p>
+      </article>
+
+      <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.ks3.card2">
+        <span class="card-tag">KS3 · Classroom activity</span>
+        <h3>The “Unfair Coin” Detective</h3>
+        <p>Can pupils tell a rigged coin from a fair one? Compare <strong>Fair coin</strong> with <strong>Biased Coin</strong> (weights 80 : 20) at two very different sample sizes.</p>
+        <ol class="steps">
+          <li><strong>Set up the mystery coin.</strong>Load <a class="pg-link" href="./playground.html?preset=coin" data-go-playground><strong>Fair coin</strong></a> or <a class="pg-link" href="./playground.html?preset=biased" data-go-playground><strong>Biased Coin</strong></a>. To make it a blind test, press <a class="pg-link" href="./playground.html?preset=biased&amp;varhide=1" data-go-playground><strong>Hide</strong> on the Variables card</a> so pupils cannot see the weights.</li>
+          <li><strong><a class="pg-link" href="./playground.html?preset=biased&amp;spin=20" data-go-playground>Flip 20 times.</a></strong>Press <kbd>5</kbd>, type 20, then press <kbd>S</kbd>. Pupils record the Heads share for each coin. Theory says about 10 Heads for the fair coin and about 16 for the biased one.</li>
+          <li><strong>Discuss.</strong>A genuinely fair coin can give anywhere from about 6 to 14 Heads in 20 flips (30% to 70%). A single result in that range proves nothing, so 20 flips are too few to catch a cheat.</li>
+          <li><strong>Flip 1,000 times.</strong>Press <kbd>4</kbd> (<a class="pg-link" href="./playground.html?preset=biased&amp;spin=1000" data-go-playground>Quick spin ×1,000</a>) on each coin. The relative frequency settles near 50% for the fair coin and near 80% for the biased one, so the two are now easy to tell apart.</li>
+        </ol>
+        <div class="callout">
+          <span class="lbl">Try it in the playground</span>
+          Open the <a class="pg-link" href="./playground.html" data-go-playground><strong>playground</strong></a> and run the detective game on both coins.
+        </div>
+        <button type="button" class="btn" data-go-playground>Launch the playground →</button>
+      </article>
+    </div>
+
+    <!-- ---------- GCSE ---------- -->
+    <div id="subpanelGcse" class="grid sub-panel" role="tabpanel" aria-labelledby="subtabGcse" hidden>
+      <div class="sub-tabs tier-tabs card-wide" role="tablist" aria-label="GCSE tier" data-i18n-aria="lln.teachers.tierAria">
+        <button type="button" class="sub-tab" id="gcseTabFoundation" role="tab" aria-selected="true" aria-controls="gcsePanelFoundation" data-i18n="questions.level.gcse-foundation">GCSE Foundation</button>
+        <button type="button" class="sub-tab" id="gcseTabHigher" role="tab" aria-selected="false" aria-controls="gcsePanelHigher" data-i18n="questions.level.gcse-higher">GCSE Higher</button>
+      </div>
+
+      <div id="gcsePanelFoundation" class="grid sub-panel" role="tabpanel" aria-labelledby="gcseTabFoundation">
+        <p class="panel-intro" data-i18n-html="lln.teachers.gcseFoundation.intro"><strong>GCSE Foundation (Years 10–11).</strong> Relative frequency as an estimate of probability, expected outcomes, combining batches, and predicting counts in a new trial set.</p>
+        <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.gcseFoundation.card1">
+          <span class="card-tag">GCSE Foundation · Curriculum focus</span>
+          <h3>Relative frequency, expected counts &amp; combined batches</h3>
+          <p>Use relative frequency to estimate probability, calculate expected counts, and combine results from two batches.</p>
+          <div class="formula">Relative frequency = frequency ÷ total trials = <var>p̂</var></div>
+          <div class="formula">Expected count = <var>n</var> × <var>p</var>; for a new batch, predict using <var>n</var> × <var>p̂</var></div>
+          <div class="formula">Example: 6 Heads in 10 flips and 14 Heads in 20 flips combine to (6 + 14) ÷ (10 + 20) = 20 ÷ 30 ≈ 0.667</div>
+          <div class="formula">If <var>p</var> = 0.4, expect 100 × 0.4 = 40 successes; if <var>p̂</var> = 0.6, predict 50 × 0.6 = 30 in a new batch of 50</div>
+        </article>
+        <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.gcseFoundation.card2">
+          <span class="card-tag">GCSE Foundation · Classroom activity</span>
+          <h3>10-Classmate Batch Comparison</h3>
+          <p>Let each of 10 trials stand for one classmate running the same experiment, then compare small and large samples side by side.</p>
+          <ol class="steps">
+            <li><strong><a class="pg-link" href="./playground.html?preset=coin&amp;batch=10,20" data-go-playground>Load Fair coin and open Batch Comparison.</a></strong>Set <strong>Trials</strong> to 10 (one per classmate) and <strong>Spins / trial</strong> to 20, then press <strong>Run Batch</strong> (<kbd>B</kbd>).</li>
+            <li><strong>Record the scatter.</strong>The 10 relative frequencies jump around: a fair coin can give anywhere from about 30% to 70% Heads in 20 flips.</li>
+            <li><strong>Repeat at large <var>n</var>.</strong>Set <strong>Spins / trial</strong> to <a class="pg-link" href="./playground.html?preset=coin&amp;batch=10,1000" data-go-playground>1,000</a>, then <a class="pg-link" href="./playground.html?preset=coin&amp;batch=10,10000" data-go-playground>10,000</a>, and run the batch again.</li>
+            <li><strong>Conclude.</strong>Which sample size would pupils trust to estimate the probability, and why?</li>
+          </ol>
+          <p>Practise these ideas in <a href="./questions.html">Test Yourself</a>.</p>
+          <button type="button" class="btn" data-go-playground>Launch the playground →</button>
+        </article>
+      </div>
+
+      <div id="gcsePanelHigher" class="grid sub-panel" role="tabpanel" aria-labelledby="gcseTabHigher" hidden>
+        <p class="panel-intro" data-i18n-html="lln.teachers.gcseHigher.intro"><strong>GCSE Higher (Years 10–11).</strong> Weighted (non-uniform) probabilities, why larger samples reduce random variation, count gaps vs. relative-frequency gaps, and independent streaks.</p>
+        <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.gcseHigher.card1">
+          <span class="card-tag">GCSE Higher · Curriculum focus</span>
+          <h3>Weighted probability, sample reliability &amp; independence</h3>
+          <p>Use weights to find probabilities, predict counts, compare sample gaps, and reason about independent outcomes.</p>
+          <div class="formula">P(A) = w<sub>A</sub> ÷ total weight; expected count = <var>n</var> × P(A)</div>
+          <div class="formula">Example: weights 1, 2, 3 give P(the weight-2 outcome) = 2 ÷ 6 = ⅓; in 60 trials expect 60 × ⅓ = 20</div>
+          <p>Larger samples are more reliable because random variation tends to be smaller relative to the sample. Count gaps can grow while relative-frequency gaps shrink: a gap of 10 out of 100 is 0.10, while 30 out of 1,000 is only 0.03.</p>
+          <div class="formula">P(next A | streak of A) = P(A), while P(k in a row) = P(A)<sup>k</sup></div>
+          <p>For a fair coin, the next Heads probability after a streak remains ½; five Heads in a row has probability (½)<sup>5</sup> = 1/32.</p>
+        </article>
+        <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.gcseHigher.card2">
+          <span class="card-tag">GCSE Higher · Classroom activity</span>
+          <h3>Loaded Die, Gap Mode &amp; Streak Detective</h3>
+          <ol class="steps">
+            <li><strong><a class="pg-link" href="./playground.html?preset=loaded&amp;spin=100" data-go-playground>Load the weighted die for 100 spins.</a></strong>Compare observed outcomes with their probabilities from the weights.</li>
+            <li><strong><a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;mode=gap" data-go-playground>Open the coin stream in Gap Mode.</a></strong>Watch the relative-frequency gap shrink while the count gap continues to vary.</li>
+            <li><strong>Inspect streaks in Insights.</strong>Check the streak display, then compare the next-trial probability with the probability of a whole run.</li>
+          </ol>
+          <button type="button" class="btn" data-go-playground>Launch the playground →</button>
+        </article>
+      </div>
+    </div>
+
+    <!-- ---------- A-LEVEL ---------- -->
+    <div id="subpanelAlevel" class="grid sub-panel" role="tabpanel" aria-labelledby="subtabAlevel" hidden>
+      <p class="panel-intro" data-i18n-html="lln.teachers.alevel.intro"><strong>A-Level (Years 12–13).</strong> The binomial model behind the sampling band, the 1/√<var>n</var> law, and a link to hypothesis testing.</p>
+
+      <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.alevel.card1">
+        <span class="card-tag">A-Level · Curriculum focus</span>
+        <h3>Binomial sampling bands &amp; 1/√<var>n</var> convergence</h3>
+        <p>The count of Heads is Binomial(<var>n</var>, <var>p</var>), so the share <var>p̂</var> has a standard error that shrinks like 1/√<var>n</var>. The simulator picks its band by a regime test.</p>
+        <div class="math-block">
+          <span class="math-line"><span class="math-label">Standard error</span>SE = <span class="math-sqrt">√<span class="math-radicand"><var>p</var>(1 − <var>p</var>) / <var>n</var></span></span> ∝ 1/√<var>n</var></span>
+          <span class="math-line"><span class="math-label">Normal regime</span><var>n</var> · min(<var>p</var>, 1 − <var>p</var>) ≥ 25 → <var>p</var> ± 1.96 · SE</span>
+          <span class="math-line"><span class="math-label">Otherwise</span>exact binomial band (asymmetric, coverage above 95%)</span>
+        </div>
+        <p>Four times the spins halves the band width. For a fair coin the switch from exact to normal happens at <var>n</var> = 50, because 50 × 0.5 = 25.</p>
+      </article>
+
+      <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.teachers.alevel.card2">
+        <span class="card-tag">A-Level · Hypothesis testing</span>
+        <h3>The band as a decision rule</h3>
+        <p>Test <var>H</var><sub>0</sub>: <var>p</var> = 0.5 for a coin that gave 15 Heads in 20 flips, using the exact binomial distribution.</p>
+        <div class="formula">P(<var>X</var> ≥ 15) ≈ 0.021, two-tailed <var>p</var>-value ≈ 0.041 &lt; 0.05</div>
+        <p>So <var>H</var><sub>0</sub> is rejected at the 5% level. This is the same verdict as the observed share 75% falling outside the simulator’s exact 95% band for <var>n</var> = 20 (30% to 70%, that is 6 to 14 Heads).</p>
+        <div class="callout warn">
+          <span class="lbl">Discussion</span>
+          Because the binomial is discrete, the true significance level of this rule is about 4.1%, a little under 5%.
+        </div>
+      </article>
+
+      <article class="card card-wide" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.alevel.card3">
+        <span class="card-tag">A-Level · Classroom activity</span>
+        <h3>95% Sampling Band &amp; Regime Transition</h3>
+        <p>Students inspect the band, find the regime switch, and test the 1/√<var>n</var> law with the playground’s own controls.</p>
+        <ol class="steps">
+          <li><strong>Watch the band narrow.</strong><a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;scale=log" data-go-playground>Load <strong>Fair coin</strong>, press <strong>▶ Live stream</strong> and switch on <strong>Log X</strong></a>. Read the 95% band at <var>n</var> = 100, 400 and 1,600: each 4× step in <var>n</var> halves its width.</li>
+          <li><strong>Find the regime transition.</strong>Compare the <strong>95% Band (Exp. %)</strong> column in the Results table just below and just above <var>n</var> = 50 (use <a class="pg-link" href="./playground.html?preset=coin&amp;spin=10" data-go-playground><strong>Quick spin ×10</strong></a>). Below 50 the band is the exact binomial band; from 50 it is <var>p</var> ± 1.96 · SE.</li>
+          <li><strong>Measure the gap.</strong><a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;mode=gap" data-go-playground>Switch on <strong>Gap (pp)</strong></a> to plot the distance from theory in percentage points, which falls like 1/√<var>n</var>.</li>
+          <li><strong>Simulate until all are inside.</strong><a class="pg-link" href="./playground.html?preset=die&amp;until=band" data-go-playground>On <strong>Fair die</strong>, set <strong>Simulate until</strong> to <strong>All in 95% band</strong></a> and press <kbd>U</kbd>. Repeat a few times and compare how many spins each run needs.</li>
+          <li><strong>Sample Mean on a fair die.</strong><a class="pg-link" href="./playground.html?preset=die&amp;mean=1&amp;spin=1000" data-go-playground>Still on <strong>Fair die</strong>, press <strong>Sample Mean</strong></a>. The running mean <var>x̄</var><sub><var>n</var></sub> converges to <var>E</var>[<var>X</var>] = 3.5 inside the band 3.5 ± 1.96 · <var>σ</var>/√<var>n</var>, with <var>σ</var> = √(35/12) ≈ 1.71.</li>
+        </ol>
+        <div class="callout">
+          <span class="lbl">Try it in the playground</span>
+          Open the <a class="pg-link" href="./playground.html" data-go-playground><strong>playground</strong></a> and ask students to predict each band width before reading it off the chart.
+        </div>
+        <button type="button" class="btn" data-go-playground>Launch the playground →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="footer-cta">
+    <div>
+      <h3 data-i18n="lln.footer.title">Test the Law of Large Numbers</h3>
+      <p data-i18n="lln.footer.text">Spin weighted wheels, flip coins, stream trials, or compare up to 50 batches side by side.</p>
+    </div>
+    <button type="button" class="cta-btn" id="goPlaygroundBtnBottom" data-go-playground>
+      <span data-i18n="lln.goPlayground">Go to LLN playground</span>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </section>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div><script type="module" src="static/js/settings.js"></script>
+<script type="module" src="static/js/explainer.js"></script>
+<script type="module" src="static/js/ui-motion.js"></script>
+<script defer src="static/js/file-guard.js"></script>
+</body>
+</html>

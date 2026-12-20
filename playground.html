@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!-- playground.html -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="pg.documentTitle">Probability Simulator: Law of Large Numbers Dashboard</title>
+<meta name="description" content="Spin a weighted probability wheel and watch experimental frequencies converge to theory: the law of large numbers, live.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
+<script src="static/js/theme-init.js"></script>
+
+
+
+<script defer src="static/js/vendor/chart.umd.min.js"></script>
+<link rel="stylesheet" href="static/base.css">
+<link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+
+
+
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html" data-i18n-aria="pg.homeAria" data-i18n-title="pg.homeTitle" aria-label="Back to Home: Probability Simulator" title="Back to Home">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-logo"/></svg>
+      <div class="titles">
+        <h1 data-i18n="brand.title">Probability Simulator</h1>
+        <p class="subtitle" data-i18n="pg.subtitle">Law of large numbers dashboard</p>
+      </div>
+    </a>
+    <div class="spacer"></div>
+    <div class="top-controls">
+      <a class="sound-btn" href="./index.html" data-i18n-title="pg.homeTitle" title="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg><span class="s-label" data-i18n="nav.home">Home</span></a>
+      <a class="sound-btn" id="guideLink" href="./lln.html" data-i18n-title="pg.guideTitle" title="Open the Law of Large Numbers guide (press I)" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="s-label" data-i18n="pg.guide">LLN Guide</span></a>
+      <a class="sound-btn" id="testYourselfBtn" href="./questions.html" data-i18n-title="pg.testTitle" title="Test yourself (press T)" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span class="s-label" data-i18n="nav.test">Test Yourself</span></a>
+      <button type="button" class="sound-btn" id="helpBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="help.button" data-i18n-title="help.buttonTitle" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (press ?)"><span class="mono">?</span><span class="s-label" data-i18n="help.keysLabel">Keys</span></button>
+      <button type="button" class="sound-btn" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle" aria-label="Settings" title="Settings (press #)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span class="s-label" data-i18n="nav.settings">Settings</span></button>
+      <button type="button" class="sound-btn" id="shareBtn" data-i18n-aria="pg.shareAria" data-i18n-title="pg.shareTitle" aria-label="Share configuration link" title="Copy shareable link for this wheel and seed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-share"/></svg><span class="s-label" data-i18n="pg.share">Share</span></button>
+    </div>
+  </div>
+</header>
+
+<noscript><div class="ns" data-i18n="pg.noscript">This simulator needs JavaScript to spin, chart and export. Please enable it.</div></noscript>
+
+<main class="app">
+  <aside class="sidebar">
+
+    <!-- PRESETS -->
+    <section class="card" id="presetsCard" style="--accent:var(--gold);--d:.05s">
+      <div class="card-head">
+
+        <span class="card-title" data-i18n="pg.presets">Presets</span>
+        <div class="spacer"></div>
+        <button type="button" class="btn ghost var-toggle" id="mysteryBtn" data-lock data-i18n-title="pg.setMysteryTitle" title="Pick a random built-in or custom preset and hide chances"><span data-i18n="pg.setMystery">Set Mystery</span></button>
+        <button type="button" class="btn ghost var-toggle" id="hideCardBtn" data-lock aria-pressed="false" data-i18n-title="pg.hideCardTitle" title="Hide preset name and variable weights/chances" data-i18n="pg.hideCard">Hide card</button>
+      </div>
+      <div class="card-body">
+        <div class="mystery-banner" id="presetsMysteryBanner" hidden data-i18n-html="pg.blindBanner"><b>Blind test active</b><span>Preset identity and chances are hidden. Click <b>Show card</b> to reveal.</span></div>
+        <div id="quizBox" hidden>
+          <div class="quiz-head">
+            <span class="quiz-title" data-i18n="pg.quizTitle">Blind-test questions</span>
+            <button type="button" class="btn ghost var-toggle" id="quizToggle" aria-expanded="true" aria-controls="quizBody" data-i18n="pg.hideQuestions">Hide questions</button>
+          </div>
+          <div id="quizBody">
+            <p class="quiz-disclaimer" id="quizDisclaimer" hidden data-i18n="pg.quizDisclaimer">Common aliases and minor typos are accepted for built-in presets.</p>
+            <div id="quizBiasBlock">
+              <div class="quiz-q" data-i18n="pg.quizBiased">Is this preset biased?</div>
+              <div class="quiz-btns">
+                <button type="button" class="btn" id="quizBiasYes" data-i18n="common.yes">Yes</button>
+                <button type="button" class="btn" id="quizBiasNo" data-i18n="common.no">No</button>
+              </div>
+              <div class="quiz-feedback" id="quizBiasFeedback" role="status" aria-live="polite"></div>
+            </div>
+            <div id="quizPresetBlock" hidden>
+              <div class="quiz-q" data-i18n="pg.quizWhat">What preset is this?</div>
+              <form class="quiz-input-row" id="quizPresetForm" autocomplete="off">
+                <input class="field" id="quizPresetInput" type="text" autocomplete="off" spellcheck="false" data-i18n-aria="pg.quizGuessAria" aria-label="Preset name guess">
+                <button type="submit" class="btn" id="quizPresetSubmit" data-i18n="pg.quizCheck">Check</button>
+              </form>
+              <div class="quiz-feedback" id="quizPresetFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+        <div class="cp-form" id="customPresetForm" hidden>
+          <div class="emoji-input-wrap"><input class="field" id="cpName" type="text" maxlength="24" data-i18n-placeholder="pg.cpNamePh" placeholder="Custom wheel name" autocomplete="off" spellcheck="false" data-i18n-aria="pg.cpNameAria" aria-label="Custom preset name"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
+          <div class="cp-rows" id="cpRows"></div>
+          <div class="cp-actions">
+            <button type="button" class="btn ghost" id="cpAdd" data-i18n="pg.cpAdd">+ Slice</button>
+            <button type="button" class="btn" id="cpSave" data-lock data-i18n="pg.cpSave">Save &amp; Load</button>
+            <button type="button" class="btn ghost" id="cpCancel" data-i18n="common.cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIABLES -->
+    <section class="card" id="variablesCard" style="--accent:var(--cyan);--d:.12s">
+      <div class="card-head">
+
+        <span class="card-title" data-i18n="pg.variables">Variables</span>
+        <div class="spacer"></div>
+        <span class="var-count mono" id="varCount">0 / 10,000</span>
+        <button type="button" class="btn ghost var-toggle" id="varToggle" aria-expanded="true" aria-controls="varList" data-i18n-title="pg.varToggleTitle" title="Hide or show the variable rows" data-i18n="settings.hide">Hide</button>
+      </div>
+      <div class="card-body">
+        <div class="list-head" aria-hidden="true"><span></span><span data-i18n="pg.colName">Name</span><span data-i18n="pg.colWeight">Weight</span><span data-i18n="pg.colValue">Value</span><span data-i18n="pg.colShare">Share</span><span></span></div>
+        <div class="var-list" id="varList"></div>
+        <!-- 200-variable pagers (above and below #varList, in #legendHead, in the distribution panel, above the Results table and above the Batch Comparison legend) are mounted by createVarPager() in the script -->
+        <div class="var-empty" id="varEmpty" hidden>
+          <span class="big" aria-hidden="true">🎲</span>
+          <b data-i18n="pg.noVariablesTitle">No variables</b>
+          <span data-i18n="pg.noVariablesSub">Add one below or load a preset to begin.</span>
+        </div>
+        <div class="row2">
+          <button type="button" class="btn" id="addBtn" data-lock data-i18n-title="pg.addTitle" title="Add a variable (max 10,000)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="pg.add">Add</span>
+          </button>
+          <button type="button" class="btn danger-ghost" id="clearBtn" data-lock data-i18n-title="pg.clearAllTitle" title="Remove every variable (press C)" data-i18n-html="pg.clearAll">Clear all <kbd>C</kbd></button>
+        </div>
+        <div class="row2"><button type="button" class="btn ghost" id="equalizeBtn" data-lock data-i18n-title="pg.equalizeTitle" title="Set every variable weight to 1" data-i18n="pg.equalize">Equalize</button><button type="button" class="btn ghost" id="normalizeBtn" data-lock data-i18n-title="pg.normalizeTitle" title="Scale weights so they sum to 100" data-i18n="pg.normalize">Normalize 100</button></div>
+        <div class="divider">
+          <label class="gen-label" for="genK" data-i18n="pg.genLabel">Auto-generate K equal-weight variables</label>
+          <div class="gen-row">
+            <input class="field num" id="genK" data-lock type="number" min="2" max="10000" step="1" value="4" inputmode="numeric" autocomplete="off" data-i18n-aria="pg.genAria" aria-label="Number of variables to generate">
+            <button type="button" class="btn" id="genBtn" data-lock data-i18n-title="pg.generateTitle" title="Replace variables with K equal-weight ones" data-i18n="pg.generate">Generate</button>
+          </div>
+          <p class="note gen-help" data-i18n="pg.genHelp">Creates “Var 1” to “Var K” and replaces the current variables.</p>
+        </div>
+        <p class="note" data-i18n="pg.resetNote">Adding, removing or re-weighting a variable resets all counts.</p>
+      </div>
+    </section>
+
+    <!-- SPIN -->
+    <section class="card" id="spinCard" style="--accent:var(--magenta);--d:.08s">
+      <div class="card-head">
+
+        <span class="card-title" id="spinCardTitle">Spin</span>
+      </div>
+      <div class="card-body">
+        <button type="button" class="btn spin-btn" id="spinBtn" data-lock data-i18n-title="pg.spinBtnTitleStatic" title="Spin the custom count (press S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#ico-spin"/></svg>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span id="spinLabel">Spin ×5,000</span>
+          <kbd>S</kbd>
+        </button>
+        <button type="button" class="btn ghost stream-btn" id="streamBtn" aria-pressed="false" data-i18n-title="pg.streamTitle" title="Continuously run outcomes until stopped (press P)"><span id="streamLabel" data-i18n="mc.stream">▶ Live stream</span> <kbd>P</kbd></button>
+        <div>
+          <div class="quick-label"><span id="quickLabel">Quick spin</span><span class="keys-hint" id="keysHint">1–4 SPIN · 5 EDIT · S SPIN</span></div>
+          <div class="quick-row" id="quickRow" role="group" aria-label="Quick spin amounts">
+            <button type="button" class="btn quick" data-lock data-quick="1" title="Quick spin ×1 (press 1)"><span class="qv">1</span><kbd>1</kbd></button>
+            <button type="button" class="btn quick" data-lock data-quick="10" title="Quick spin ×10 (press 2)"><span class="qv">10</span><kbd>2</kbd></button>
+            <button type="button" class="btn quick" data-lock data-quick="100" title="Quick spin ×100 (press 3)"><span class="qv">100</span><kbd>3</kbd></button>
+            <button type="button" class="btn quick" data-lock data-quick="1000" title="Quick spin ×1000 (press 4)"><span class="qv">1,000</span><kbd>4</kbd></button>
+          </div>
+      
+        </div>
+        <div class="custom-row">
+          <input class="field num" id="customN" data-lock type="number" min="1" max="100000" step="1" value="5000" inputmode="numeric" autocomplete="off" aria-label="Custom spin count (1–100,000)" title="Custom spin count (1–100,000), press 5 to edit, S to spin">
+          <button type="button" class="btn ghost quick" id="customFocus" data-lock title="Jump to the custom spin count and select it (press 5)"><span class="qv" data-i18n="pg.focusCustom">Focus custom</span><kbd>5</kbd></button>
+        </div>
+        <p class="note" id="customNote" data-i18n-html="pg.customNoteInit"><kbd>5</kbd> jumps to the custom count so you can type a value; <kbd>S</kbd> or the <b>Spin</b> button starts the spin.</p>
+        <div class="seed-row">
+          <input class="field" id="seedInput" data-lock type="text" maxlength="40" data-i18n-placeholder="pg.seedPh" placeholder="Seed (optional)" autocomplete="off" spellcheck="false" data-i18n-aria="pg.seedAria" aria-label="Random seed (optional)" data-i18n-title="pg.seedTitle" title="Seed: the same seed replays the same spin sequence">
+          <button type="button" class="dice-btn" id="diceBtn" data-lock data-i18n-title="pg.diceTitle" title="Generate a random seed: fills the field with a new random value" data-i18n-aria="pg.diceAria" aria-label="Generate a random seed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+        <p class="note" data-i18n="pg.seedNote">The seed fixes the random sequence: the same seed always replays the same outcomes, so runs are reproducible. Setting or changing it resets the counts; leave it blank for a fresh random session.</p>
+        <div class="divider">
+          <span class="gen-label" id="untilLabel" data-i18n="pg.untilLabelInit">Simulate until · Target: —</span>
+          <div class="until-row">
+            <select class="field" id="untilMode" data-lock data-i18n-aria="pg.stopCondition" aria-label="Stop condition"><option value="hits" data-i18n="pg.untilModeHits">Selected hits ×</option><option value="band" data-i18n="pg.untilModeBand">All in 95% band</option></select>
+            <input class="field num" id="untilHits" data-lock type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" data-i18n-aria="pg.targetHits" aria-label="Target hits">
+          </div>
+          <div class="until-row" style="margin-top:8px">
+            <select class="field" id="untilTarget" data-lock data-i18n-aria="pg.targetVariable" aria-label="Target variable"></select>
+            <button type="button" class="btn" id="untilBtn" data-lock title="Simulate until condition is met (max 100,000), press U"><span id="untilBtnLabel">Simulate until</span> <kbd>U</kbd></button>
+          </div>
+        </div>
+        <div class="reset-row">
+          <button type="button" class="btn ghost" id="resetBtn" data-lock data-i18n-title="pg.resetCountsTitle" title="Reset all counts (press R)" data-i18n-html="pg.resetCounts">Reset counts <kbd>R</kbd></button>
+          <button type="button" class="btn ghost" id="exportCsv" data-lock disabled data-i18n-title="pg.exportTitle" title="Spin first: nothing to export yet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-export"/></svg>
+            <span data-i18n="pg.exportCsv">Export CSV</span>
+          </button>
+          <button type="button" class="btn ghost" id="exportJson" data-lock disabled data-i18n-title="pg.exportTitle" title="Spin first: nothing to export yet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-export"/></svg>
+            <span data-i18n="pg.exportJson">Export JSON</span>
+          </button>
+        </div>
+        <p class="hint" id="spinHint" hidden></p>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="card" id="statsCard" style="--accent:var(--teal);--d:.25s">
+      <div class="card-head">
+
+        <span class="card-title" data-i18n="pg.insightsTitle">Insights</span>
+        <div class="spacer"></div>
+        <span class="pill" id="insightsStatus" data-i18n="pg.idle">Idle</span>
+      </div>
+      <div class="card-body">
+        <div class="ins-grid">
+          <div class="ins-box">
+            <span class="ins-lbl" data-i18n="pg.insInBand">In 95% band</span>
+            <span class="ins-val mono" id="insBand">—</span>
+          </div>
+          <div class="ins-box">
+            <span class="ins-lbl" data-i18n="pg.insMaxGap">Max gap</span>
+            <span class="ins-val mono" id="insMaxGap">—</span>
+            <span class="ins-sub" id="insMaxGapSub">—</span>
+          </div>
+          <div class="ins-box">
+            <span class="ins-lbl" data-i18n="pg.insCurStreak">Current streak</span>
+            <span class="ins-val" id="insCurStreak">—</span>
+          </div>
+          <div class="ins-box">
+            <span class="ins-lbl" data-i18n="pg.insBestStreak">Best streak</span>
+            <span class="ins-val" id="insBestStreak">—</span>
+          </div>
+        </div>
+        <div class="ins-recent-row">
+          <span class="ins-lbl" data-i18n="pg.insRecent">Recent</span>
+          <div class="ins-recent" id="insRecent"><span class="ins-empty">—</span></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <div class="main-col">
+    <div class="viz-row">
+
+      <!-- STAGE -->
+      <section class="card" id="wheelCard" style="--accent:var(--gold);--d:.1s">
+        <div class="card-head">
+          <span class="card-ico" id="stageIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12V3M12 12l7.8 4.5"/></svg></span>
+          <span class="card-title" id="stageTitle" data-i18n="stage.wheel">Wheel</span>
+          <div class="spacer"></div>
+          <span class="live-badge" id="liveBadge" hidden><span class="lb-dot"></span><span id="liveBadgeText" data-i18n="pg.spinningInit">SPINNING</span></span>
+          <button type="button" class="btn ghost var-toggle" id="skipBtn" disabled data-i18n-title="mc.skipTitle" title="Skip the current animation now" data-i18n="mc.skip">Skip</button>
+          <button type="button" class="btn ghost var-toggle" id="skipAllBtn" aria-pressed="false" data-i18n-title="mc.skipAllTitle" title="Automatically skip all animations (On / Off)" data-i18n="mc.skipAllOff">Skip all: Off</button>
+          <button type="button" class="btn ghost var-toggle" id="stagePngBtn" data-i18n-title="pg.stagePngTitle" title="Download stage as PNG">PNG</button>
+        </div>
+        <div class="card-body">
+          <div class="wheel-stage" id="wheelStage">
+            <canvas id="wheelCanvas" role="img" data-i18n-aria="pg.stageAria" aria-label="Probability stage"></canvas>
+          </div>
+          <div class="spin-progress mono" id="spinProgress" aria-hidden="true"></div>
+          <div class="wheel-status" id="wheelStatus" role="status" aria-live="polite"></div>
+          <div class="legend-head" id="legendHead" hidden>
+            <span class="lg-title" data-i18n="pg.legend">Legend</span>
+            <span class="var-count mono" id="legendCount"></span>
+            <button type="button" class="btn ghost var-toggle" id="legendToggle" aria-expanded="true" aria-controls="legend" data-i18n-title="pg.legendToggleTitle" title="Hide or show the variable legend" data-i18n="settings.hide">Hide</button>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="card" id="resultsCard" style="--accent:var(--blue);--d:.17s">
+        <div class="card-head">
+
+          <span class="card-title" data-i18n="pg.results">Results</span>
+          <div class="spacer"></div>
+          <span class="stat cyan"><span class="stat-label" data-i18n="pg.variables">Variables</span><span class="stat-value mono" id="statVars">0</span></span>
+          <span class="stat gold"><span class="stat-label" id="statTotalLabel">Total spins</span><span class="stat-value mono" id="statTotal">0</span></span>
+        </div>
+        <div class="card-body">
+          <div class="results-wrap">
+            <table>
+              <caption class="sr-only" data-i18n="pg.resultsCaption">Experimental results per variable</caption>
+              <thead>
+                <tr>
+                  <th data-i18n="pg.colName">Name</th>
+                  <th class="num" data-i18n="pg.colCount">Count</th>
+                  <th class="num" data-i18n="pg.colExpFrac">Experimental Fraction</th>
+                  <th class="num" data-i18n="pg.colExpPct">Experimental %</th>
+                  <th class="num" data-i18n="pg.colTheoPct">Theoretical %</th>
+                  <th class="num" data-i18n="pg.colBand">95% Band (Exp. %)</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+          <p class="footnote" data-i18n-html="pg.bandFootnote">The 95% band is a sampling band around the known theoretical probability P: at the current n, the experimental share should land inside it at least 95% of the time in the exact binomial regime, and about 95% of the time in the normal-approximation regime. When n·min(P, 1−P) &lt; 25 it is the exact two-sided binomial band (asymmetric, never under-covering); otherwise it is P ± 1.96·√(P(1−P)/n). Each variable has its own band, so with many variables a few amber rows are expected by chance. <span class="g">Green</span> values sit inside the band; <span class="w">amber</span> values sit outside. Click any row to chart it.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- CHARTS -->
+    <section class="card" id="chartsCard" style="--accent:var(--lime);--d:.24s">
+      <div class="card-head">
+
+        <span class="card-title" data-i18n="pg.charts">Charts</span>
+        <span class="pill" id="gapPill" data-i18n-title="pg.gapPillTip" title="Absolute gap between experimental and theoretical share for the selected variable">Gap —</span>
+        <div class="spacer"></div>
+        <label class="chart-select-label" for="chartVar" data-i18n="pg.chartVariableLabel">Variable</label>
+        <select class="field" id="chartVar" data-i18n-title="pg.chartVarTitle" title="Choose the variable shown in the convergence chart"></select>
+      </div>
+      <div class="card-body">
+        <div class="charts-grid">
+          <div style="min-width:0">
+            <div class="subhead"><span class="conv-dot" id="convDot"></span><span id="convTitle" data-i18n="pg.convergenceTitle">Convergence</span><div class="spacer"></div><button type="button" class="btn ghost var-toggle" id="convModeBtn" aria-pressed="false" data-i18n-title="pg.convModeTitle" title="Switch between experimental share (%) and absolute gap from theory (pp)" data-i18n="pg.gapPp">Gap (pp)</button><button type="button" class="btn ghost var-toggle" id="convCiBtn" aria-pressed="false" data-i18n="pg.convCi" data-i18n-title="pg.ciTitle" title="Overlay the 95% Wald confidence interval around the observed share p̂">95% CI</button><button type="button" class="btn ghost var-toggle" id="convMeanBtn" aria-pressed="false" data-i18n="pg.convMean" data-i18n-title="pg.meanBtnTitle" title="Plot the running sample mean x̄ₙ against E[X] using each variable's numeric Value">Sample Mean</button><button type="button" class="btn ghost var-toggle" id="convScaleBtn" aria-pressed="false" data-i18n-title="pg.scaleBtnTitle" title="Toggle X-axis between log and linear scale" data-i18n="mc.logX">Log X</button><button type="button" class="btn ghost var-toggle" id="convAllBtn" aria-pressed="false" data-i18n="pg.convAll" data-i18n-title="pg.allNeedTwoTitle" title="Overlay all outcomes (2+ variables)">Overlay all</button><button type="button" class="btn ghost var-toggle" id="convPngBtn" disabled data-i18n-title="pg.convPngTitle" title="Download convergence chart as PNG">PNG</button></div>
+            <p class="note conv-note" id="convOverlapNote" hidden data-i18n="pg.overlapNote">Note: Outcomes with identical percentage-point gaps share the same path and overlap (always exact for 2 outcomes).</p>
+            <p class="note conv-note" id="convMeanNote" hidden></p>
+            <div class="conv-stage" id="convStage">
+              <canvas id="convCanvas" role="img" data-i18n-aria="pg.convCanvasAria" aria-label="Convergence chart: experimental share versus theoretical probability"></canvas>
+            </div>
+          </div>
+          <div class="dist-panel">
+            <div class="subhead" data-i18n="pg.distTitle">Distribution: bars = experimental share · ticks = theoretical target</div>
+            <div class="dist-list" id="distList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATCH COMPARISON -->
+    <section class="card" id="batchCard" style="--accent:var(--violet);--d:.3s">
+      <div class="card-head">
+
+        <span class="card-title" data-i18n="pg.batchTitle">Batch Comparison</span>
+        <div class="spacer"></div>
+        <label class="chart-select-label" for="batchTrials" data-i18n="pg.batchTrialsLabel">Trials</label>
+        <input class="field num batch-num" id="batchTrials" type="number" min="1" max="50" step="1" value="5" inputmode="numeric" autocomplete="off" data-i18n-title="pg.batchTrialsTitle" title="Independent trials M (1–50)">
+        <label class="chart-select-label" id="batchSpinsLabel" for="batchSpins" data-i18n="pg.batchSpinsDefault">Spins / trial</label>
+        <input class="field num batch-num" id="batchSpins" type="number" min="1" max="100000" step="1000" value="10000" inputmode="numeric" autocomplete="off" data-i18n-title="pg.batchSpinsTitle" title="Spins per trial N (1–100000)">
+        <button type="button" class="btn" id="batchRun" data-i18n-title="pg.batchRunTitle" title="Run M independent trials of N spins (press B)" data-i18n-html="pg.batchRunHtml">Run Batch <kbd>B</kbd></button>
+        <button type="button" class="btn ghost" id="batchClear" disabled data-i18n-title="pg.batchClearTitle" title="Clear the batch results (press N). Session counts and history are untouched." data-i18n-html="pg.batchClearHtml">Clear <kbd>N</kbd></button>
+        <button type="button" class="btn ghost var-toggle" id="batchPngBtn" disabled data-i18n-title="pg.batchPngTitle" title="Download batch comparison chart as PNG">PNG</button>
+        <button type="button" class="btn ghost var-toggle" id="batchCsvBtn" disabled data-i18n-title="pg.batchCsvTitle" title="Download batch trials as CSV">CSV</button>
+        <button type="button" class="btn ghost var-toggle" id="batchJsonBtn" disabled data-i18n-title="pg.batchJsonTitle" title="Download batch trials as JSON">JSON</button>
+        <button type="button" class="btn ghost" id="batchToggle" hidden aria-expanded="true" data-i18n-title="pg.batchToggleTitle" title="Collapse or expand the comparison" data-i18n="settings.hide">Hide</button>
+      </div>
+      <div class="card-body" id="batchBody" hidden>
+        <div class="batch-legend" id="batchLegend"></div>
+        <div class="batch-stage"><canvas id="batchCanvas" role="img" data-i18n-aria="pg.batchCanvasAria" aria-label="Batch comparison chart"></canvas></div>
+        <div class="results-wrap" id="batchFallback" hidden></div>
+        <p class="note" data-i18n="pg.batchNote">Each bar is one independent trial's final experimental share; gold diamonds mark the theoretical (P). Trials run on copies of the active weights; your session counts stay untouched.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="static/js/app.js"></script>
+<div class="modal-backdrop" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="helpTitle" data-i18n="help.pg.title">LLN Playground: Keyboard shortcuts</h2>
+      <button type="button" class="modal-close" id="helpClose" data-i18n-aria="help.close" aria-label="Close keyboard shortcuts">&times;</button>
+    </div>
+    <ul class="shortcut-list">
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>1</kbd>–<kbd>4</kbd></span><span class="shortcut-desc" data-i18n="help.pg.quick">Quick flip / roll / simulate: ×1, ×10, ×100, ×1,000</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>Z</kbd> / <kbd>Ctrl+Z</kbd></span><span class="shortcut-desc" data-i18n="help.pg.undo">Undo last action</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>5</kbd></span><span class="shortcut-desc" data-i18n="help.pg.focus">Focus and select the custom count field</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>S</kbd></span><span class="shortcut-desc" data-i18n="help.pg.run">Run the custom count</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>P</kbd></span><span class="shortcut-desc" data-i18n="help.pg.stream">Start / stop Live stream</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>U</kbd></span><span class="shortcut-desc" data-i18n="help.pg.until">Run Flip / Roll / Simulate until the condition is met</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>R</kbd></span><span class="shortcut-desc" data-i18n="help.pg.reset">Press twice to reset all counts to zero</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>B</kbd></span><span class="shortcut-desc" data-i18n="help.pg.batch">Run Batch Comparison</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>N</kbd></span><span class="shortcut-desc" data-i18n="help.pg.batchClear">Clear Batch Comparison results</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>C</kbd></span><span class="shortcut-desc" data-i18n="help.pg.clear">Press twice to clear all variables</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd></span><span class="shortcut-desc" data-i18n="help.pg.presets">Load built-in presets: Fair coin, Biased Coin, Loaded die, Fair die, Traffic light, Long shot</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>L</kbd></span><span class="shortcut-desc" data-i18n-html="help.pg.make">Toggle the <b>Make your own</b> custom preset builder</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>Esc</kbd> / <kbd>⌫</kbd></span><span class="shortcut-desc" data-i18n="help.pg.esc">Close this dialog / dismiss the newest notification</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>?</kbd></span><span class="shortcut-desc" data-i18n="help.pg.help">Open / close this shortcuts list</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>I</kbd></span><span class="shortcut-desc" data-i18n="help.pg.guide">Open the LLN Guide</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>T</kbd></span><span class="shortcut-desc" data-i18n="help.pg.test">Open Test Yourself questions</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>Y</kbd></span><span class="shortcut-desc" data-i18n="help.pg.home">Go to Home</span></li>
+      <li class="shortcut-row"><span class="shortcut-keys"><kbd>#</kbd></span><span class="shortcut-desc" data-i18n="help.pg.settings">Open / close Settings</span></li>
+    </ul>
+  </div>
+</div><canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+<script type="module" src="static/js/ui-motion.js"></script>
+<script defer src="static/js/file-guard.js"></script>
+</body>
+</html>
+

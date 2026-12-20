@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary test artifacts
+context.txt
+en_extracted.json
+.pytest_cache/
+test-results/
+playwright-report/
+
+# Release archives
+LLN-Offline.zip
+*.zip

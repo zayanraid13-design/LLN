@@ -1,0 +1,212 @@
+.mc-app{
+  max-width:1560px;
+  margin:0 auto;
+  padding:24px 24px 48px;
+  display:grid;
+  grid-template-columns:minmax(280px,350px) minmax(0,1fr);
+  gap:24px;
+  align-items:start
+}
+.mc-sidebar{
+  position:sticky;
+  top:78px;
+  max-height:calc(100vh - 90px);
+  overflow:auto
+}
+.mc-controls{
+  overflow:hidden
+}
+.mc-controls label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600
+}
+.mc-inline,.mc-actions,.mc-quick,.mc-export{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap
+}
+.mc-inline .field{
+  flex:1
+}
+.mc-actions>*{
+  flex:1
+}
+.mc-actions .btn{
+  flex:1 1 100px
+}
+.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{
+  font-size:11px;
+  padding:7px 9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  min-width:0
+}
+.mc-quick .btn kbd,.mc-actions .btn kbd,#mcRunBtn kbd,#mcSkipBtn kbd,#mcScaleBtn kbd{
+  flex:none;
+  font-size:10px;
+  line-height:1;
+  padding:2px 4px;
+  border:1px solid var(--border2);
+  border-radius:4px;
+  color:var(--muted)
+}
+.mc-controls label kbd{
+  margin-left:4px;
+  font-size:10px;
+  padding:2px 4px;
+  border:1px solid var(--border2);
+  border-radius:4px
+}
+.mc-btn-label{white-space:nowrap}
+.mc-quick .kbd-hit,.mc-actions .kbd-hit,#mcRunBtn.kbd-hit,#mcSkipBtn.kbd-hit,#mcScaleBtn.kbd-hit{
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 35%,transparent)
+}
+.mc-main{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:0
+}
+.mc-readouts{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:1px;
+  padding:0;
+  overflow:hidden
+}
+.mc-readouts>div{
+  padding:16px;
+  background:var(--surface);
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0
+}
+.mc-readouts span{
+  font-size:10px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.06em
+}
+.mc-readouts strong{
+  font:600 15px ui-monospace,"JetBrains Mono","Cascadia Code",monospace;
+  overflow-wrap:anywhere
+}
+.mc-stage-card,.mc-chart-card{
+  overflow:hidden
+}
+.mc-stage{
+  height:min(62vh,640px);
+  min-height:330px;
+  padding:16px
+}
+.mc-stage canvas,.mc-chart canvas{
+  width:100%;
+  height:100%;
+  display:block
+}
+.mc-stage-card .card-head>.btn,.mc-chart-card .card-head>.btn{
+  border:1px solid var(--border2);
+  text-decoration:none
+}
+.mc-chart{
+  height:340px;
+  position:relative;
+  padding:0 16px 16px
+}
+.mc-tooltip{
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  box-sizing:border-box;
+  padding:7px 9px;
+  border:1px solid var(--border2);
+  border-radius:8px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  font:11px ui-monospace,"JetBrains Mono","Cascadia Code",monospace;
+  color:var(--ink)
+}
+.mc-custom-panel{display:grid;gap:8px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);min-width:0}
+.mc-formula-row{position:relative;display:flex;gap:6px;min-width:0}
+.mc-formula-row #mcFormulaInput{flex:1;min-width:0;width:0}
+#mcSymbolBtn{flex:none;min-width:36px;padding:6px 10px;color:var(--gold)}
+.mc-symbol-popover{position:absolute;z-index:20;top:calc(100% + 6px);right:0;width:min(220px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px;border:1px solid var(--border2);border-radius:10px;background:var(--overlay);box-shadow:var(--shadow)}
+.mc-symbol-popover[hidden]{display:none}
+.mc-symbol-popover button{min-width:0;padding:6px 3px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer;font:12px ui-monospace,"JetBrains Mono","Cascadia Code",monospace}
+.mc-symbol-popover button:hover{border-color:var(--gold);color:var(--gold)}
+.mc-preset-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0}
+.mc-preset-row>.emoji-input-wrap{flex:1 1 100%;width:100%;min-width:0}
+.mc-preset-row .emoji-input-wrap .field{flex:1 1 auto;width:0;min-width:0;padding:7px;font-size:11px}
+.mc-preset-row .btn{padding:7px 8px;font-size:10px;white-space:nowrap}
+.mc-integrand-desc{margin:2px 0 0;font-size:11px;line-height:1.4;color:var(--muted);font-weight:400}
+.mc-integrand-desc:empty{display:none}
+#mcPresetDesc{background:var(--field);border-color:var(--border);color:var(--ink)}
+#mcPresetDesc::placeholder{color:var(--muted)}
+#mcPresetDesc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mc-formula-error{margin:0;color:var(--danger);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.mc-symbol-popover button:focus-visible,#mcSymbolBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(forced-colors:active){.mc-custom-panel,.mc-symbol-popover,.mc-symbol-popover button,#mcPresetDesc{border:1px solid ButtonText}.mc-integrand-desc{color:CanvasText}.mc-formula-error{color:CanvasText}#mcSymbolBtn:focus-visible,#mcPresetDesc:focus-visible,.mc-symbol-popover button:focus-visible{outline:2px solid Highlight}}
+.mc-chart-card .card-head{
+  justify-content:space-between
+}
+.mc-stage-card .card-title,.mc-chart-card .card-title{
+  padding:4px 0 8px
+}
+@media(max-width:1000px){
+  .mc-readouts{
+    grid-template-columns:repeat(3,1fr)
+  }
+  .mc-app{
+    grid-template-columns:300px minmax(0,1fr)
+  }
+}
+@media(max-width:760px){
+  .mc-app{
+    grid-template-columns:1fr;
+    padding:16px
+  }
+  .mc-sidebar{
+    position:static;
+    max-height:none
+  }
+  .mc-readouts{
+    grid-template-columns:repeat(2,1fr)
+  }
+  .mc-stage{
+    height:440px;
+    min-height:300px
+  }
+  .mc-chart{
+    height:300px
+  }
+  .top-controls{
+    gap:5px;
+    flex-wrap:wrap
+  }
+  .top-controls .sound-btn{
+    padding:6px 8px;
+    font-size:11px
+  }
+}
+.mc-tooltip{
+  max-width:calc(100% - 16px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+
+:root[data-device="mobile"] .mc-app{grid-template-columns:minmax(0,1fr);padding:16px 16px 32px;gap:16px}:root[data-device="mobile"] .mc-sidebar{position:static;max-height:none;overflow:visible}:root[data-device="mobile"] .mc-stage{height:min(58vh,480px);min-height:260px;padding:8px}:root[data-device="mobile"] .mc-chart{height:280px;padding:0 8px 10px}:root[data-device="mobile"] .mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-device="mobile"] .mc-readouts>div{padding:16px}:root[data-device="mobile"] .mc-readouts strong{font-size:13px}:root[data-device="mobile"] .mc-app .card{min-width:0}:root[data-device="mobile"] .mc-chart-card,.mc-stage-card{max-width:100%;min-width:0}
+@media(max-width:480px){.mc-app{padding:16px}.mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-stage{height:330px;min-height:250px}.mc-chart{height:250px}.mc-chart-card .card-head{flex-wrap:wrap}.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{font-size:10px;padding:6px}.top-controls{justify-content:flex-start}}
+
+/* ============ RTL MIRRORING ============ */
+:root[dir="rtl"] .mc-controls label kbd{margin-left:0;margin-right:4px}
+:root[dir="rtl"] .mc-symbol-popover{right:auto;left:0}
+:root[dir="rtl"] .mc-symbol-popover button{direction:ltr}

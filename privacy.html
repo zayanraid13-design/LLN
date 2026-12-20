@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- privacy.html : Privacy Policy. Static page, usable on Cloudflare Pages or any static host; requires HTTP(S) for ES modules -->
+<html lang="en" data-theme="dark" data-motion="doc">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="privacy.documentTitle">Privacy Policy: Probability Simulator</title>
+<meta name="description" content="How Probability Simulator handles local processing, browser storage, hosting infrastructure, external assets, and the offline package.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
+<script src="static/js/explainer-init.js"></script>
+<link rel="stylesheet" href="static/base.css">
+<link rel="stylesheet" href="static/explainer.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html" aria-label="Back to Home: Probability Simulator" title="Back to Home" data-i18n-aria="pg.homeAria" data-i18n-title="pg.homeTitle">
+      <svg class="logo" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-logo"/></svg>
+      <div>
+        <h1 class="brand-title" data-i18n="brand.title">Probability Simulator</h1>
+        <p class="subtitle" data-i18n="privacy.subtitle">Privacy Policy</p>
+      </div>
+    </a>
+    <div class="spacer"></div>
+    <div class="top-controls">
+      <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle"><span data-i18n="nav.home">Home</span></a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="llnMenu" data-i18n="nav.menuLln">LLN</button>
+        <div class="nav-dropdown-menu" id="llnMenu" role="menu" hidden>
+          <a class="nav-dropdown-item" role="menuitem" href="./lln.html" title="Open the Law of Large Numbers guide" data-i18n="nav.llnGuide" data-i18n-title="nav.llnGuideTitle">LLN Guide</a>
+          <a class="nav-dropdown-item" role="menuitem" href="./playground.html" title="Open the LLN Playground" data-i18n="nav.llnPlayground" data-i18n-title="nav.llnPlaygroundTitle">LLN Playground</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="mcMenu" data-i18n="nav.menuMc">Monte Carlo</button>
+        <div class="nav-dropdown-menu" id="mcMenu" role="menu" hidden>
+          <a class="nav-dropdown-item" role="menuitem" href="./montecarlo-guide.html" title="Open the Monte Carlo guide" data-i18n="nav.mcGuide" data-i18n-title="nav.mcGuideTitle">Monte Carlo Guide</a>
+          <a class="nav-dropdown-item" role="menuitem" href="./montecarlo.html" title="Open the Monte Carlo Lab" data-i18n="nav.mcLab" data-i18n-title="nav.mcLabTitle">Monte Carlo Lab</a>
+        </div>
+      </div>
+      <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself" data-i18n-title="nav.test"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
+      <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2 data-i18n="privacy.title">How this site handles your data</h2>
+    <p class="lead" data-i18n="privacy.lead">This site is a static web app. Simulations, settings and quiz progress run on your device. This page explains what stays local, what the browser stores, how hosting works, and how the offline package works.</p>
+  </section>
+
+  <section class="grid" aria-label="Privacy Policy details" data-i18n-aria="privacy.gridAria">
+    <article class="card" style="--accent:var(--gold)">
+      <span class="card-tag" data-i18n="privacy.s1.tag">01 · Local processing</span>
+      <h3 data-i18n="privacy.s1.title">Simulations run on your device</h3>
+      <p data-i18n="privacy.s1.p1">Probability simulations, Monte Carlo estimates, custom functions, presets, audio and Test Yourself checks run in your browser. Your inputs and results are not sent to the site owner. The public site has no accounts and no application database.</p>
+      <p data-i18n="privacy.s1.p2">Shareable #cfg= wheel links use the URL fragment (location.hash). Browsers do not send this fragment in HTTP requests. The public static site does not use a backend.</p>
+      <ul>
+        <li data-i18n="privacy.s1.li1">Simulations, custom functions, audio and quiz checks run on your device.</li>
+        <li data-i18n="privacy.s1.li2">Shareable #cfg= links stay in location.hash and are not sent to a server.</li>
+        <li data-i18n="privacy.s1.li3">The public site has no accounts and no application database.</li>
+      </ul>
+    </article>
+
+    <article class="card" style="--accent:var(--cyan)">
+      <span class="card-tag" data-i18n="privacy.s2.tag">02 · Analytics, cookies &amp; tracking</span>
+      <h3 data-i18n="privacy.s2.title">No analytics or tracking cookies</h3>
+      <p data-i18n="privacy.s2.p1">The app has no analytics, advertising or tracking scripts. The static site code does not use document.cookie. The public static site has no backend data collection.</p>
+      <p data-i18n="privacy.s2.p2">The optional local server is separate from the public static site. It keeps simulation state in memory on your computer and can set one functional lln_session cookie as a session fallback.</p>
+      <ul>
+        <li data-i18n="privacy.s2.li1">No analytics, advertising or tracking scripts.</li>
+        <li data-i18n="privacy.s2.li2">No tracking cookies. The public site has no backend data collection.</li>
+      </ul>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--magenta)">
+      <span class="card-tag" data-i18n="privacy.s3.tag">03 · Local storage</span>
+      <h3 data-i18n="privacy.s3.title">Browser storage and clear data</h3>
+      <p data-i18n="privacy.s3.p1">The app uses browser storage for settings, presets and quiz state. This data stays on your device. It is not sent to the site owner.</p>
+
+      <h4 class="privacy-subhead" data-i18n="privacy.s3.localHeading">localStorage</h4>
+      <ul class="privacy-keys">
+        <li><code>lln-theme</code><span data-i18n="privacy.s3.key.theme">dark/light theme</span></li>
+        <li><code>lln-view-mode</code><span data-i18n="privacy.s3.key.viewMode">Focus mode</span></li>
+        <li><code>lln-hc</code><span data-i18n="privacy.s3.key.hc">High Contrast</span></li>
+        <li><code>lln-cb</code><span data-i18n="privacy.s3.key.cb">legacy colour-blind setting</span></li>
+        <li><code>lln-colorblind</code><span data-i18n="privacy.s3.key.colorblind">colour vision mode</span></li>
+        <li><code>lln-rm</code><span data-i18n="privacy.s3.key.rm">Reduced Motion</span></li>
+        <li><code>lln-kbd</code><span data-i18n="privacy.s3.key.kbd">Keyboard shortcuts visibility</span></li>
+        <li><code>lln-cursor</code><span data-i18n="privacy.s3.key.cursor">custom cursor</span></li>
+        <li><code>lln-dyslexia</code><span data-i18n="privacy.s3.key.dyslexia">Dyslexia-friendly typography</span></li>
+        <li><code>lln-dyscalculia</code><span data-i18n="privacy.s3.key.dyscalculia">Dyscalculia-friendly numbers</span></li>
+        <li><code>lln_lang</code>, <code>lln-lang</code><span data-i18n="privacy.s3.key.lang">language</span></li>
+        <li><code>lln-sfx-on</code><span data-i18n="privacy.s3.key.sfxOn">sound effects on/off</span></li>
+        <li><code>lln-sfx-vol</code><span data-i18n="privacy.s3.key.sfxVol">sound effects volume</span></li>
+        <li><code>lln-amb-state</code><span data-i18n="privacy.s3.key.ambState">ambience channels and volumes</span></li>
+        <li><code>lln-amb-presets</code><span data-i18n="privacy.s3.key.ambPresets">saved ambience mixes</span></li>
+        <li><code>lln-custom-presets</code><span data-i18n="privacy.s3.key.customPresets">custom LLN wheels</span></li>
+        <li><code>lln-mc-custom-formula</code><span data-i18n="privacy.s3.key.mcCustomFormula">custom Monte Carlo integrand</span></li>
+        <li><code>lln-mc-custom-presets</code><span data-i18n="privacy.s3.key.mcCustomPresets">custom Monte Carlo integrands</span></li>
+        <li><code>lln-seen-intro</code><span data-i18n="privacy.s3.key.seenIntro">guide-visited flag</span></li>
+      </ul>
+
+      <h4 class="privacy-subhead" data-i18n="privacy.s3.sessionHeading">sessionStorage</h4>
+      <ul class="privacy-keys">
+        <li><code>lln-questions-session</code><span data-i18n="privacy.s3.key.questionsSession">temporary Test Yourself quiz level, topics, and current question for this tab session</span></li>
+        <li><code>lln-session-id</code><span data-i18n="privacy.s3.key.sessionId">local server session ID (local server mode only)</span></li>
+      </ul>
+
+      <p data-i18n="privacy.s3.clearNote">The button below clears all localStorage and sessionStorage for this site and updates the settings controls. It does not clear cookies. You can also clear site data in your browser settings at any time.</p>
+      <div class="privacy-clear">
+        <button type="button" class="btn danger-ghost" id="clearBrowserDataBtn" data-i18n="privacy.clearBtn">Clear saved browser data</button>
+        <p class="note" id="clearBrowserDataStatus" role="status" aria-live="polite" hidden></p>
+      </div>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--violet)">
+      <span class="card-tag" data-i18n="privacy.s4.tag">04 · Hosting and external assets</span>
+      <h3 data-i18n="privacy.s4.title">Hosting, infrastructure and external assets</h3>
+      <p data-i18n="privacy.s4.p1">The project is set up for Cloudflare Pages. There is no GitHub Pages configuration. The public site is served as static files.</p>
+      <p data-i18n="privacy.s4.p2">Hosting providers may process standard infrastructure data. This can include IP addresses, request details and timestamps. They use this data for security and content delivery. This is separate from app-level data collection.</p>
+      <ul>
+        <li data-i18n="privacy.s4.li1">Cloudflare Pages may process standard request data, such as IP address, browser details and timestamps. It uses this for content delivery and security. This is not app-level data collection.</li>
+        <li data-i18n="privacy.s4.li2">System fonts: the site uses fonts already installed on your device. It does not contact a font service.</li>
+        <li data-i18n="privacy.s4.li3">Chart.js 4.4.1 is bundled with the app and loads from this site. The site does not request third-party CDNs or external application assets. It may request its own files from the same origin. A local table fallback appears if the chart cannot load.</li>
+      </ul>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--cyan)">
+      <span class="card-tag" data-i18n="privacy.s5.tag">05 · Offline package</span>
+      <h3 data-i18n="privacy.s5.title">Offline package</h3>
+      <p data-i18n="privacy.s5.p1">LLN-Offline.zip is a standalone offline package. It contains the app files and runs on your own computer.</p>
+      <p data-i18n="privacy.s5.p2">The package uses a local loopback HTTP server on 127.0.0.1. A loopback server only accepts connections from your own device. It serves the app files locally. The app does not need an internet connection for simulations.</p>
+      <ul>
+        <li data-i18n="privacy.s5.li1">Status: LLN-Offline.zip is available as a release package. Start it with the launcher for Windows, macOS or Linux.</li>
+        <li data-i18n="privacy.s5.li2">Local loopback: the launcher starts a server on 127.0.0.1 with a free port. Then it opens the app in your browser.</li>
+        <li data-i18n="privacy.s5.li3">Local assets: the package includes Chart.js 4.4.1 and all app files. Simulations run in your browser. The app does not request third-party CDNs or external assets. It may request its own files from the same 127.0.0.1 server.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="static/js/settings.js"></script>
+<script type="module" src="static/js/privacy.js"></script>
+<script type="module" src="static/js/ui-motion.js"></script>
+<script defer src="static/js/file-guard.js"></script>
+</body>
+</html>

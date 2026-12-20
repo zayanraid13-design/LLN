@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title data-i18n="mc.title">
+      Monte Carlo Lab: Probability Simulator
+    </title>
+    <meta name="description" content="Run seeded Monte Carlo simulations for dartboard pi, integration, Buffon's needle and random walks.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
+    <script src="static/js/theme-init.js">
+    </script>
+    <link rel="stylesheet" href="static/base.css">
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="stylesheet" href="static/montecarlo.css">
+    <script type="module" src="static/js/settings.js">
+    </script>
+    <script type="module" src="static/js/montecarlo.js">
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html">
+          <svg class="logo" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+            <use href="#ico-logo"/>
+          </svg>
+          <div>
+            <h1 class="brand-title" data-i18n="brand.title">
+              Probability Simulator
+            </h1>
+            <p class="subtitle" data-i18n="mc.subtitle">
+              Monte Carlo lab
+            </p>
+          </div>
+        </a>
+        <div class="spacer">
+        </div>
+        <nav class="top-controls" data-i18n-aria="mc.navAria" aria-label="Main navigation">
+          <a class="sound-btn" href="./index.html" data-i18n-title="nav.home" title="Home" data-i18n-aria="nav.home" aria-label="Home"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg><span data-i18n="nav.home">Home</span></a>
+          <a class="sound-btn" href="./montecarlo-guide.html"><span data-i18n="nav.guide">Guide</span></a>
+          <a class="sound-btn" href="./questions.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
+          <button type="button" class="sound-btn" id="helpBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="help.button" data-i18n-title="help.buttonTitle" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (press ?)"><span class="mono">?</span><span class="s-label" data-i18n="help.keysLabel">Keys</span></button>
+          <button type="button" class="sound-btn" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle" aria-label="Settings" title="Settings (press #)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+        </nav>
+      </div>
+    </header>
+    <main class="mc-app">
+      <aside class="mc-sidebar">
+        <section class="card mc-controls">
+          <header class="card-head">
+            <span class="card-title" data-i18n="mc.setup">
+              Experiment setup
+            </span>
+          </header>
+          <div class="card-body">
+            <label>
+              <span data-i18n="mc.method">Method</span>
+              <select id="mcMode" class="field">
+                <option value="dartboard" data-i18n="mc.dartboard">
+                  Dartboard π
+                </option>
+                <option value="integral" data-i18n="mc.integration">
+                  Integration
+                </option>
+                <option value="buffon" data-i18n="mc.buffon">
+                  Buffon’s needle
+                </option>
+                <option value="walk" data-i18n="mc.walk">
+                  Random walk
+                </option>
+              </select>
+            </label>
+            <label id="mcIntegrandRow" hidden>
+              <span data-i18n="mc.integrand">Integrand</span>
+              <select id="mcIntegrand" class="field">
+                <option value="x2">
+                  x²
+                </option>
+                <option value="sin">
+                  sin(πx)
+                </option>
+                <option value="exp">
+                  e⁻ˣ²
+                </option>
+                <option value="quarter">
+                  4/(1+x²)
+                </option>
+                <option value="linear">2x</option>
+                <option value="expx">eˣ</option>
+                <option value="circle">√(1 - x²)</option>
+                <option value="custom" data-i18n="mc.customOption">Custom f(x)…</option>
+                <optgroup id="mcSavedIntegrands" label="Saved Presets" hidden></optgroup>
+              </select>
+              <p id="mcIntegrandDesc" class="mc-integrand-desc" aria-live="polite" hidden></p>
+            </label>
+            <section id="mcCustomIntegrandPanel" class="mc-custom-panel" hidden data-i18n-aria="mc.customFn" aria-label="Custom function">
+              <div id="mcFormulaRow" class="mc-formula-row">
+                <input id="mcFormulaInput" class="field mono" type="text" autocomplete="off" spellcheck="false" value="x^2 + 0.2" data-i18n-aria="mc.formulaAria" aria-label="Custom function f(x)">
+                <button id="mcSymbolBtn" class="btn" type="button" data-i18n-aria="mc.insertSymbol" aria-label="Insert math symbol" aria-expanded="false" aria-controls="mcSymbolPopover">#</button>
+                <div id="mcSymbolPopover" class="mc-symbol-popover" hidden role="group" data-i18n-aria="mc.mathSymbols" aria-label="Math symbols">
+                  <button type="button" data-insert="π">π</button><button type="button" data-insert="e">e</button><button type="button" data-insert="√()">√()</button><button type="button" data-insert="^">^</button><button type="button" data-insert="sin()">sin()</button><button type="button" data-insert="cos()">cos()</button><button type="button" data-insert="tan()">tan()</button><button type="button" data-insert="ln()">ln()</button><button type="button" data-insert="abs()">abs()</button>
+                </div>
+              </div>
+              <div class="mc-preset-row">
+                <div id="mcPresetNameWrap" class="emoji-input-wrap"><input id="mcPresetName" class="field" type="text" maxlength="32" data-i18n-placeholder="mc.presetNamePh" placeholder="Preset name" data-i18n-aria="mc.presetNameAria" aria-label="Preset name"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
+                <div id="mcPresetDescWrap" class="emoji-input-wrap"><input id="mcPresetDesc" class="field" type="text" maxlength="90" data-i18n-placeholder="mc.presetDescPh" placeholder="Optional description" autocomplete="off" data-i18n-aria="mc.presetDescAria" aria-label="Custom preset description"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
+                <button id="mcSavePresetBtn" class="btn" type="button" data-i18n="mc.savePreset">Save Preset</button>
+                <button id="mcEditPresetBtn" class="btn" type="button" hidden data-i18n="mc.editPreset">Edit Preset</button>
+                <button id="mcConfirmPresetBtn" class="btn" type="button" hidden data-i18n="mc.confirm">Confirm</button>
+                <button id="mcCancelPresetBtn" class="btn ghost" type="button" hidden data-i18n="common.cancel">Cancel</button>
+                <button id="mcDeletePresetBtn" class="btn" type="button" hidden data-i18n="mc.delete">Delete</button>
+              </div>
+              <p id="mcFormulaError" class="mc-formula-error" role="alert" aria-live="polite" hidden></p>
+            </section>
+            <label id="mcMethodRow" hidden>
+              <span data-i18n="mc.estimator">Estimator</span>
+              <select id="mcEstimator" class="field">
+                <option value="mean" data-i18n="mc.estimatorMean">
+                  Sample mean
+                </option>
+                <option value="hitmiss" data-i18n="mc.estimatorHitmiss">
+                  Hit-or-miss
+                </option>
+              </select>
+            </label>
+            <label id="mcWalkRow" hidden>
+              <span data-i18n="mc.walkSteps">Steps per walk</span>
+              <output id="mcWalkValue">
+                20
+              </output>
+              <input id="mcWalkSteps" type="range" min="1" max="200" value="20">
+            </label>
+            <label>
+              <span data-i18n="mc.seed">Seed</span>
+              <div class="mc-inline">
+                <input id="mcSeedInput" class="field" value="lln-monte-carlo" data-i18n-aria="mc.seedAria" aria-label="Random seed">
+                <button id="mcDiceBtn" class="btn" type="button" data-i18n-aria="mc.diceAria" aria-label="Generate random seed">
+                  🎲
+                </button>
+              </div>
+            </label>
+            <label>
+              <span data-i18n="mc.samplesLabel">Samples</span> <kbd>6</kbd>
+              <input id="mcCustomN" class="field" type="number" min="1" max="1000000" value="1000">
+            </label>
+            <div class="mc-actions">
+              <button id="mcRunBtn" class="btn primary" type="button"><span class="mc-btn-label" data-i18n="mc.run">Run samples</span> <kbd>S</kbd></button>
+              <button id="mcStreamBtn" class="btn" type="button"><span class="mc-btn-label" data-i18n="mc.stream">▶ Live stream</span> <kbd>P</kbd></button>
+              <button id="mcResetBtn" class="btn danger-ghost" type="button"><span class="mc-btn-label" data-i18n="mc.reset">Reset</span> <kbd>R</kbd></button>
+            </div>
+            <div class="mc-quick" data-i18n-aria="mc.quickAria" aria-label="Quick sample counts">
+              <button class="btn" data-add="1">+1 <kbd>1</kbd></button>
+              <button class="btn" data-add="10">+10 <kbd>2</kbd></button>
+              <button class="btn" data-add="100">+100 <kbd>3</kbd></button>
+              <button class="btn" data-add="1000">+1,000 <kbd>4</kbd></button>
+              <button class="btn" data-add="10000">+10,000 <kbd>5</kbd></button>
+            </div>
+            <div class="mc-export">
+              <button id="mcStagePngBtn" class="btn" data-i18n="mc.stagePng">
+                Stage PNG
+              </button>
+              <button id="mcConvPngBtn" class="btn" data-i18n="mc.chartPng">
+                Chart PNG
+              </button>
+              <button id="mcCsvBtn" class="btn">
+                CSV
+              </button>
+              <button id="mcJsonBtn" class="btn">
+                JSON
+              </button>
+            </div>
+          </div>
+        </section>
+      </aside>
+      <section class="mc-main">
+        <div class="mc-readouts card">
+          <div>
+            <span data-i18n="mc.estimate">
+              Estimate
+            </span>
+            <strong id="mcEstimate">
+              —
+            </strong>
+          </div>
+          <div>
+            <span data-i18n="mc.theory">
+              Theory
+            </span>
+            <strong id="mcTrueValue">
+              —
+            </strong>
+          </div>
+          <div>
+            <span data-i18n="mc.error">
+              Absolute error
+            </span>
+            <strong id="mcError">
+              —
+            </strong>
+          </div>
+          <div>
+            <span data-i18n="mc.guide">
+              95% guide
+            </span>
+            <strong id="mcBand">
+              —
+            </strong>
+          </div>
+          <div>
+            <span data-i18n="mc.samples">
+              Samples
+            </span>
+            <strong id="mcTotalN">
+              0
+            </strong>
+          </div>
+          <div>
+            <span data-i18n="mc.hits">
+              Hits / crossings
+            </span>
+            <strong id="mcHits">
+              0
+            </strong>
+          </div>
+        </div>
+        <section class="card mc-stage-card">
+          <header class="card-head">
+            <span class="card-title" id="mcStageTitle" data-i18n="mc.stageDart">
+              Dartboard sample
+            </span>
+            <button type="button" class="btn ghost var-toggle" id="mcSkipBtn" disabled data-i18n-title="mc.skipTitle" title="Skip the current animation now"><span data-i18n="mc.skip">Skip</span> <kbd>K</kbd></button>
+            <button type="button" class="btn ghost var-toggle" id="mcSkipAllBtn" aria-pressed="false" data-i18n-title="mc.skipAllTitle" title="Automatically skip all animations (On / Off)" data-i18n="mc.skipAllOff">
+              Skip all: Off
+            </button>
+          </header>
+          <div class="mc-stage" id="mcStage">
+            <canvas id="mcCanvas" data-i18n-aria="mc.canvasAria" aria-label="Monte Carlo sample visualization">
+            </canvas>
+          </div>
+          <div class="dys-callout mc-dys-callout" id="mcRmsCallout" data-dys-callout="rms" role="note" hidden>
+            <span class="dys-callout-label" data-i18n="dys.explain.label"></span>
+            <span data-i18n="dys.explain.rms"></span>
+          </div>
+        </section>
+        <section class="card mc-chart-card">
+          <header class="card-head">
+            <span class="card-title" data-i18n="mc.convergenceTitle">
+              Convergence
+            </span>
+            <button id="mcScaleBtn" class="btn" type="button" aria-pressed="false"><span class="mc-btn-label" data-i18n="mc.logX">Log X</span> <kbd>X</kbd></button>
+          </header>
+          <div class="mc-chart">
+            <canvas id="mcConvCanvas" data-i18n-aria="mc.chartAria" aria-label="Estimate convergence with 95 percent standard error band">
+            </canvas>
+            <div id="mcTooltip" class="mc-tooltip" hidden>
+            </div>
+          </div>
+          <div class="dys-callout mc-dys-callout" data-dys-callout="se" role="note">
+            <span class="dys-callout-label" data-i18n="dys.explain.label"></span>
+            <span data-i18n="dys.explain.se"></span>
+          </div>
+          <div class="dys-callout mc-dys-callout" data-dys-callout="band95" role="note">
+            <span class="dys-callout-label" data-i18n="dys.explain.label"></span>
+            <span data-i18n="dys.explain.band95"></span>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div id="toasts" class="toasts" aria-live="polite">
+    </div>
+    <div class="modal-backdrop" id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="helpTitle" data-i18n="help.mc.title">Monte Carlo Lab: Keyboard shortcuts</h2>
+          <button type="button" class="modal-close" id="helpClose" data-i18n-aria="help.close" aria-label="Close keyboard shortcuts">&times;</button>
+        </div>
+        <ul class="shortcut-list">
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>1</kbd>–<kbd>5</kbd></span><span class="shortcut-desc" data-i18n="help.mc.quick">Quick add +1, +10, +100, +1,000, or +10,000 samples</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>6</kbd></span><span class="shortcut-desc" data-i18n="help.mc.focus">Focus and select the custom sample count</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>S</kbd></span><span class="shortcut-desc" data-i18n="help.mc.run">Run samples</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>P</kbd></span><span class="shortcut-desc" data-i18n="help.mc.stream">Start / pause the live stream</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>K</kbd></span><span class="shortcut-desc" data-i18n="help.mc.skip">Skip the current animation</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>X</kbd></span><span class="shortcut-desc" data-i18n="help.mc.scale">Toggle Log X / Linear X</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>R</kbd></span><span class="shortcut-desc" data-i18n="help.mc.reset">Press twice within 2.5 seconds to reset samples</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>I</kbd></span><span class="shortcut-desc" data-i18n="help.mc.guide">Open the Monte Carlo Guide</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>T</kbd></span><span class="shortcut-desc" data-i18n="help.mc.test">Open Test Yourself</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>Y</kbd></span><span class="shortcut-desc" data-i18n="help.mc.home">Go to Home</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>#</kbd></span><span class="shortcut-desc" data-i18n="help.mc.settings">Open Settings</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>?</kbd></span><span class="shortcut-desc" data-i18n="help.mc.help">Open this shortcuts dialog</span></li>
+          <li class="shortcut-row"><span class="shortcut-keys"><kbd>Esc</kbd> / <kbd>Backspace</kbd></span><span class="shortcut-desc" data-i18n="help.mc.esc">Close a dialog / dismiss the newest toast</span></li>
+        </ul>
+      </div>
+    </div>
+    <script type="module" src="static/js/ui-motion.js"></script>
+    <script defer src="static/js/file-guard.js"></script>
+  </body>
+</html>
+

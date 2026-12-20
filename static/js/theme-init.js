@@ -1,0 +1,3 @@
+try{var __t=localStorage.getItem('lln-theme');if(!__t)__t='dark';document.documentElement.dataset.theme=__t;}catch(e){document.documentElement.dataset.theme='dark';}
+try{var __cb=localStorage.getItem('lln-colorblind');if(['default','deuteranopia','tritanopia','monochrome'].indexOf(__cb)<0)__cb=localStorage.getItem('lln-cb')==='on'?'deuteranopia':'default';document.documentElement.dataset.colorblind=__cb;}catch(e){document.documentElement.dataset.colorblind='default';}
+try{var __dys=localStorage.getItem('lln-dyscalculia');document.documentElement.dataset.dyscalculia=__dys==='on'?'on':'off';}catch(e){document.documentElement.dataset.dyscalculia='off';}
