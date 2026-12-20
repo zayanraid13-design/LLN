@@ -281,24 +281,42 @@ def create_mean_plot(variables: list[Variable]) -> Figure:
         ax.set_title("Sample Mean")
         return fig
 
-    values = [v.value if v.value is not None and math.isfinite(v.value) else i + 1
-              for i, v in enumerate(variables)]
-    weight_total = sum(v.weight for v in variables)
-    if weight_total <= 0:
+    # Missing values use the same inference rule as the web app (engine.infer_value).
+    values = [
+        float(v.value)
+        if isinstance(v.value, (int, float)) and not isinstance(v.value, bool) and math.isfinite(v.value)
+        else engine.infer_value(v.name, i)
+        for i, v in enumerate(variables)
+    ]
+    valid_weights = all(
+        not isinstance(v.weight, bool) and isinstance(v.weight, (int, float)) and math.isfinite(v.weight) and v.weight >= 0
+        for v in variables
+    )
+    weight_total = sum(float(v.weight) for v in variables) if valid_weights else float("nan")
+    if not math.isfinite(weight_total) or weight_total <= 0:
         _no_data(ax, "No positive weights")
         ax.set_title("Sample Mean")
         return fig
-    expected = sum(v.weight * value for v, value in zip(variables, values)) / weight_total
-    variance = sum(v.weight * (value - expected) ** 2 for v, value in zip(variables, values)) / weight_total
+    try:
+        expected = sum(v.weight * value for v, value in zip(variables, values)) / weight_total
+        variance = sum(v.weight * ((value - expected) * (value - expected)) for v, value in zip(variables, values)) / weight_total
+    except OverflowError:
+        expected = variance = float("nan")
+    if not (math.isfinite(expected) and math.isfinite(variance)):
+        _no_data(ax, "Invalid values")
+        ax.set_title("Sample Mean")
+        return fig
     sigma = variance ** 0.5
     points = []
     # Use aligned recorded fractions for exact sample means at each checkpoint.
+    # engine.build_convergence() returns percentages (0..100), so divide by 100.
     aligned_x, fractions = engine.build_convergence(variables, engine.MAX_PLOT_POINTS)
     for j, n in enumerate(aligned_x):
         if n <= 0:
             continue
-        mean = sum(fractions[v.name][j] * value for v, value in zip(variables, values))
-        points.append((n, mean))
+        mean = sum(fractions[v.name][j] * value for v, value in zip(variables, values)) / 100.0
+        if math.isfinite(mean):
+            points.append((n, mean))
     if not points:
         _no_data(ax, "No history yet")
         ax.set_title("Sample Mean")

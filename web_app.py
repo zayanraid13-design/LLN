@@ -120,7 +120,10 @@ class VariableIn(BaseModel):
         if value is not None:
             if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise ValueError("value must be a finite number")
-            val = float(value)
+            try:
+                val = float(value)
+            except OverflowError:
+                raise ValueError("value must be a finite number")
             if not math.isfinite(val):
                 raise ValueError("value must be finite")
         return value
@@ -128,6 +131,13 @@ class VariableIn(BaseModel):
 
 class WeightIn(BaseModel):
     weight: float
+
+    @field_validator("weight", mode="before")
+    @classmethod
+    def _reject_bool_weight(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("Weight must be a number, not a boolean.")
+        return value
 
 
 class ValueIn(BaseModel):
@@ -138,7 +148,10 @@ class ValueIn(BaseModel):
     def _validate_value(cls, value):
         if value is None or isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError("value must be a finite number")
-        val = float(value)
+        try:
+            val = float(value)
+        except OverflowError:
+            raise ValueError("value must be a finite number")
         if not math.isfinite(val):
             raise ValueError("value must be finite")
         return value
@@ -151,6 +164,13 @@ class VariablesIn(BaseModel):
 
 class GenerateIn(BaseModel):
     k: int
+
+    @field_validator("k", mode="before")
+    @classmethod
+    def _reject_bool_k(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("k must be an integer, not a boolean.")
+        return value
 
 
 class PresetIn(BaseModel):
@@ -166,6 +186,13 @@ class SpinIn(BaseModel):
     seed: int | None = None
     added_counts: list[int] | None = None
     winner_index: int | None = None
+
+    @field_validator("n", "seed", "winner_index", mode="before")
+    @classmethod
+    def _reject_bool_integers(cls, value, info):
+        if isinstance(value, bool):
+            raise ValueError(f"{info.field_name} must be an integer, not a boolean.")
+        return value
 
     @field_validator("added_counts", mode="before")
     @classmethod
@@ -186,6 +213,13 @@ class BatchIn(BaseModel):
     trials: int
     spins_per_trial: int
     variables: list[VariableIn] | None = None
+
+    @field_validator("trials", "spins_per_trial", mode="before")
+    @classmethod
+    def _reject_bool_counts(cls, value, info):
+        if isinstance(value, bool):
+            raise ValueError(f"{info.field_name} must be an integer, not a boolean.")
+        return value
 
 
 class AppState:

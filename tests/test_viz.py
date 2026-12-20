@@ -225,6 +225,56 @@ class TestBuildFigures(VizTestCase):
                 viz.build_figures(simulated(3))
         self.assertEqual(plt.get_fignums(), [])
 
+    def test_sample_mean_matches_true_sample_mean(self):
+        variables = engine.create_variables([
+            {"name": "Low", "weight": 1, "value": 0},
+            {"name": "High", "weight": 1, "value": 2},
+        ])
+        engine.run_simulation(variables, 100, 7)
+        true_mean = sum(v.count * v.value for v in variables) / sum(v.count for v in variables)
+        ax = viz.create_mean_plot(variables).axes[0]
+        xs = list(ax.lines[0].get_xdata())
+        ys = list(ax.lines[0].get_ydata())
+        self.assertEqual(xs[-1], 100)
+        self.assertAlmostEqual(ys[-1], true_mean, places=12)
+        self.assertTrue(all(0.0 <= y <= 2.0 for y in ys))
+
+    def test_sample_mean_uses_frontend_value_inference_for_blank_values(self):
+        variables = engine.create_variables([
+            {"name": "Heads", "weight": 1},
+            {"name": "Tails", "weight": 1},
+        ])
+        engine.run_simulation(variables, 100, 7)
+        true_mean = variables[0].count / 100
+        ax = viz.create_mean_plot(variables).axes[0]
+        self.assertIn("Theoretical E[X] = 0.5", legend_labels(ax))
+        ys = list(ax.lines[0].get_ydata())
+        self.assertAlmostEqual(ys[-1], true_mean, places=12)
+        self.assertTrue(all(0.0 <= y <= 1.0 for y in ys))
+
+    def test_mean_plot_guards_overflowing_weights_and_values(self):
+        heavy = engine.create_variables([
+            {"name": "A", "weight": 1e308, "value": 1},
+            {"name": "B", "weight": 1e308, "value": 2},
+        ])
+        heavy[0].count, heavy[1].count = 1, 1
+        heavy[0].history, heavy[0].history_x = [0.5], [2]
+        heavy[1].history, heavy[1].history_x = [0.5], [2]
+        ax = viz.create_mean_plot(heavy).axes[0]
+        self.assertIn("No positive weights", texts(ax))
+        self.assertEqual(ax.get_title(), "Sample Mean")
+
+        huge_values = engine.create_variables([
+            {"name": "A", "weight": 1, "value": 1e308},
+            {"name": "B", "weight": 1, "value": -1e308},
+        ])
+        huge_values[0].count, huge_values[1].count = 1, 1
+        huge_values[0].history, huge_values[0].history_x = [0.5], [2]
+        huge_values[1].history, huge_values[1].history_x = [0.5], [2]
+        ax = viz.create_mean_plot(huge_values).axes[0]
+        self.assertIn("Invalid values", texts(ax))
+        self.assertEqual(ax.get_title(), "Sample Mean")
+
 
 @unittest.skipUnless(HAVE_MPL, SKIP_REASON)
 class TestSaveCharts(VizTestCase):
