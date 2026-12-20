@@ -305,14 +305,22 @@ class TestDownloadPageAndIntegration(unittest.TestCase):
                     if (url or "").strip().lower().startswith("data:"):
                         self.assertEqual(tag, "link", f"{name}: unexpected data URI on <{tag}>")
 
-    def test_redirects_maps_download_route(self):
+    def test_redirects_has_no_html_rewrite_loops(self):
         lines = [line.strip() for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines()]
         rules = [line.split() for line in lines if line and not line.startswith("#")]
-        matches = [parts for parts in rules if parts and parts[0] == "/download"]
-        self.assertTrue(matches, "_redirects must define /download")
-        self.assertEqual(matches[0][1], "/download.html")
-        if len(matches[0]) > 2:
-            self.assertEqual(matches[0][2], "200")
+        for parts in rules:
+            with self.subTest(rule=" ".join(parts)):
+                self.assertGreaterEqual(len(parts), 2, "_redirect must have a source and a target")
+                source = parts[0].rstrip("/")
+                target = parts[1]
+                # Cloudflare Workers Static Assets serves <page>.html at /<page> and
+                # 308-redirects /<page>.html to /<page>. A 200 rewrite from /<page> to
+                # /<page>.html creates an infinite redirect loop, so none are allowed.
+                self.assertNotEqual(
+                    target,
+                    f"{source}.html",
+                    f"_redirects contains a clean-URL rewrite loop: {' '.join(parts)}",
+                )
 
     def test_headers_csp_is_self_only(self):
         text = (ROOT / "_headers").read_text(encoding="utf-8")

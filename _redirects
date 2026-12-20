@@ -1,10 +1,4 @@
-/lln           /lln.html 200
+# Alias paths only. Cloudflare Workers Static Assets serves <page>.html at /<page>
+# automatically, so /<page> /<page>.html 200 rules would cause a redirect loop.
 /explain       /lln.html 200
 /explain.html  /lln.html 200
-/playground    /playground.html 200
-/questions     /questions.html  200
-/montecarlo /montecarlo.html 200
-/montecarlo-guide /montecarlo-guide.html 200
-/privacy       /privacy.html 200
-/privacy/      /privacy.html 200
-/download      /download.html 200
