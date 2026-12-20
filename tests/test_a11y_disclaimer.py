@@ -78,8 +78,14 @@ class SettingsDisclaimerMarkupTests(unittest.TestCase):
             'no element with data-i18n="settings.a11yDisclaimer" in SETTINGS_MODAL',
         )
         attrs, inner, _, _ = self.found
+        self.assertRegex(attrs, r'\bid\s*=\s*"a11yDisclaimer"', 'disclaimer must have id="a11yDisclaimer"')
         self.assertEqual(html.unescape(inner).strip(), EXPECTED_EN)
         self.assertNotIn("<", inner, "disclaimer must not contain child markup")
+
+    def test_settings_modal_has_no_inline_styles_scripts_or_javascript_urls(self):
+        self.assertNotRegex(self.markup, r"\bstyle\s*=", "SETTINGS_MODAL must not use inline style attributes")
+        self.assertNotIn("<script", self.markup.lower(), "SETTINGS_MODAL must not contain script tags")
+        self.assertNotIn("javascript:", self.markup.lower(), "SETTINGS_MODAL must not use javascript: URLs")
 
     def test_disclaimer_has_muted_helper_class(self):
         self.assertIsNotNone(self.found, "disclaimer element missing")
