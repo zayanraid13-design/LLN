@@ -104,7 +104,7 @@ function syncCustomUI(){
   syncIntegrandDescription();try{activeIntegrand();setFormulaError('');return true}catch(e){setFormulaError(e.message,true);return false}
 }
 renderPresets();
-let sim, streaming = false, scale = 'log', hover = null, raf = 0, streamRaf = 0, animation = null, visiblePoints = null, skipAll = false, formulaInvalid = false;
+let sim, streaming = false, scale = 'log', hover = null, raf = 0, streamRaf = 0, animation = null, bulk = null, visiblePoints = null, skipAll = false, formulaInvalid = false;
 function fmt(n){
   if(!Number.isFinite(n)) return '—';
   if(isDyscalculia()){
@@ -133,6 +133,7 @@ function options(){
 }
 function reset(){
   if(animation) finishAnimation();
+  if(bulk){bulk=null;setLocked(false)}
   stopStream();
   try{sim=createSimulation(ui.mode.value,options())}catch(e){setFormulaError(e.message,true);return}
   update();
@@ -472,7 +473,7 @@ function setLocked(locked){
     const el=$(sel);if(el)el.disabled=locked
   });
   document.querySelectorAll('[data-add]').forEach(b=>b.disabled=locked);
-  $('#mcStreamBtn').disabled=!!animation;
+  $('#mcStreamBtn').disabled=!!animation||!!bulk;
   $('#mcSkipBtn').disabled=!animation;
   const invalid=formulaInvalid;
   if(invalid){$('#mcRunBtn').disabled=true;$('#mcStreamBtn').disabled=true;$('#mcSavePresetBtn').disabled=true;$('#mcConfirmPresetBtn').disabled=true;document.querySelectorAll('[data-add]').forEach(b=>b.disabled=true)}
@@ -485,6 +486,34 @@ function stopStream(){
   b.querySelector('.mc-btn-label').textContent=t('mc.stream');
   b.setAttribute('aria-pressed','false');
   if(!animation)setLocked(false);
+}
+/* Heavy runs (samples x steps-per-walk above this many units of work) run in time slices so the page stays responsive. */
+const SYNC_WORK_LIMIT=250000;
+function runBulk(total){
+  const token={};
+  bulk=token;
+  setLocked(true);
+  const steps=ui.mode.value==='walk'?clamp(Math.floor(+ui.steps.value||20),1,200):1;
+  const chunk=ui.mode.value==='walk'?Math.max(1,Math.floor(40000/steps)):40000;
+  let remaining=total,lastPaint=0;
+  const slice=()=>{
+    if(bulk!==token)return;
+    const start=performance.now();
+    try{
+      while(remaining>0){
+        const take=Math.min(remaining,chunk);
+        sim.add(take);
+        remaining-=take;
+        if(performance.now()-start>=12)break;
+      }
+    }catch(e){bulk=null;setLocked(false);setFormulaError(e.message,true);return}
+    visiblePoints=null;
+    const now=performance.now();
+    if(remaining<=0||now-lastPaint>100){lastPaint=now;draw()}
+    if(remaining>0)setTimeout(slice,0);
+    else{bulk=null;setLocked(false);draw();AudioFX.completeTone(true)}
+  };
+  slice();
 }
 function finishAnimation(){
   if(!animation)return;
@@ -502,9 +531,11 @@ function finishAnimation(){
   AudioFX.completeTone(true);
 }
 function run(n){
-  if(animation)return;
+  if(animation||bulk)return;
   stopStream();
   const total=clamp(Math.floor(+n||1),1,1000000);
+  const steps=ui.mode.value==='walk'?clamp(Math.floor(+ui.steps.value||20),1,200):1;
+  if(total*steps>SYNC_WORK_LIMIT){runBulk(total);return}
   let shadow;
   try{
     shadow=createSimulation(ui.mode.value,options());
@@ -631,7 +662,7 @@ $('#mcResetBtn').addEventListener('click',reset);
 $('#mcRunBtn').addEventListener('click',()=>run(ui.count.value));
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>run(+b.dataset.add)));
 $('#mcStreamBtn').addEventListener('click',()=>{
-  if(animation)return;if(streaming){
+  if(animation||bulk)return;if(streaming){
     stopStream();return
   }
   streaming=true;$('#mcStreamBtn').querySelector('.mc-btn-label').textContent=t('mc.pause');$('#mcStreamBtn').setAttribute('aria-pressed','true');setLocked(true);streamFrame()

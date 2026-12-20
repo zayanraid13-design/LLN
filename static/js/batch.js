@@ -51,7 +51,7 @@ async function runBatchLocal(M, N, epoch){
   const trials = [];
   const total = M * N;
   let done = 0, sliceStart = performance.now();
-  for (let t = 0; t < M; t++){
+  for (let trial = 0; trial < M; trial++){
     const counts = new Array(K).fill(0);
     for (let s = 0; s < N; s++){
       const u = Math.random() * acc;
@@ -66,7 +66,7 @@ async function runBatchLocal(M, N, epoch){
         sliceStart = performance.now();
       }
     }
-    trials.push({ index: t + 1, counts, frequencies: counts.map(c => c / N) });
+    trials.push({ index: trial + 1, counts, frequencies: counts.map(c => c / N) });
   }
   if (epoch !== batchState.epoch) return null;
   return { names: state.variables.map(v => v.name || 'Var'), p, trials, trial_count: M, spins_per_trial: N };
