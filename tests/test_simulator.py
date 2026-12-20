@@ -486,6 +486,14 @@ class TestWebApi(unittest.TestCase):
         response = self.client.get("/favicon.ico")
         self.assertEqual(response.status_code, 204)
 
+    def test_download_pages_are_html_and_not_cached(self):
+        for path in ("/download", "/download.html"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("text/html", response.headers.get("content-type", ""))
+                self.assertEqual(response.headers.get("cache-control"), "no-store")
+
     def test_hub_and_lln_pages_are_html_and_not_cached(self):
         for path in ("/", "/lln", "/lln.html", "/explain", "/explain.html"):
             with self.subTest(path=path):

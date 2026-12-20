@@ -20,3 +20,4 @@ playwright-report/
 # Release archives
 LLN-Offline.zip
 *.zip
+/LLN-Offline.zip.sha256

@@ -93,7 +93,7 @@ class DashboardE2ETests(unittest.TestCase):
         self.assertTrue(page.locator("#panelBuffon").is_visible())
         page.locator(".top-controls a[href='./montecarlo.html']").click()
         page.wait_for_url("**/montecarlo.html")
-        self.assertEqual(page.locator(".top-controls a").all_text_contents(), ["Home", "Guide", "Test Yourself"])
+        self.assertEqual(page.locator(".top-controls a").all_text_contents(), ["Home", "Guide", "Test Yourself", "Offline Download"])
         self.assertEqual(page.locator(".top-controls button").all_text_contents(), ["?Keys", "Settings"])
         self.assertEqual(page.locator(".top-controls").get_by_text("LLN Playground").count(), 0)
         page.locator('[data-add="100"]').click()

@@ -402,6 +402,15 @@ h1.brand-title{font-size:18px}
   }
 }
 
+/* ============ OFFLINE DOWNLOAD CHECKSUM ============ */
+.checksum-label{margin:0 0 6px;font-family:ui-monospace,"JetBrains Mono","Cascadia Code",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.checksum-value{display:block;margin:0 0 10px;padding:12px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border2);font-family:ui-monospace,"JetBrains Mono","Cascadia Code",monospace;font-size:12.5px;line-height:1.6;color:var(--cyan);overflow-wrap:anywhere;word-break:break-all;user-select:all;direction:ltr;unicode-bidi:isolate}
+.checksum-value[hidden],.checksum-fallback[hidden]{display:none}
+.checksum-fallback{margin-top:8px}
+.checksum-fallback p{margin:0 0 6px}
+.checksum-fallback a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.checksum-fallback a:hover{color:var(--gold)}
+
 /* ============ RTL MIRRORING ============ */
 :root[dir="rtl"] .steps > li{padding:2px 42px 2px 0}
 :root[dir="rtl"] .steps > li::before{left:auto;right:0}

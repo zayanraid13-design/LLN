@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- download.html : Offline Download. Static page, usable on Cloudflare Pages or any static host; requires HTTP(S) for ES modules. The checksum is loaded from the same origin by static/js/download.js; no inline scripts or third-party requests. -->
+<html lang="en" data-theme="dark" data-motion="doc">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="download.documentTitle">Offline Download: Probability Simulator</title>
+<meta name="description" content="Download LLN-Offline.zip, start the local 127.0.0.1 server and use Probability Simulator without an internet connection. Check the SHA-256 checksum of the current ZIP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
+<script src="static/js/explainer-init.js"></script>
+<link rel="stylesheet" href="static/base.css">
+<link rel="stylesheet" href="static/explainer.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html" aria-label="Back to Home: Probability Simulator" title="Back to Home" data-i18n-aria="pg.homeAria" data-i18n-title="pg.homeTitle">
+      <svg class="logo" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><use href="#ico-logo"/></svg>
+      <div>
+        <h1 class="brand-title" data-i18n="brand.title">Probability Simulator</h1>
+        <p class="subtitle" data-i18n="download.subtitle">Offline Download</p>
+      </div>
+    </a>
+    <div class="spacer"></div>
+    <div class="top-controls">
+      <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle"><span data-i18n="nav.home">Home</span></a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="llnMenu" data-i18n="nav.menuLln">LLN</button>
+        <div class="nav-dropdown-menu" id="llnMenu" role="menu" hidden>
+          <a class="nav-dropdown-item" role="menuitem" href="./lln.html" title="Open the Law of Large Numbers guide" data-i18n="nav.llnGuide" data-i18n-title="nav.llnGuideTitle">LLN Guide</a>
+          <a class="nav-dropdown-item" role="menuitem" href="./playground.html" title="Open the LLN Playground" data-i18n="nav.llnPlayground" data-i18n-title="nav.llnPlaygroundTitle">LLN Playground</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="mcMenu" data-i18n="nav.menuMc">Monte Carlo</button>
+        <div class="nav-dropdown-menu" id="mcMenu" role="menu" hidden>
+          <a class="nav-dropdown-item" role="menuitem" href="./montecarlo-guide.html" title="Open the Monte Carlo guide" data-i18n="nav.mcGuide" data-i18n-title="nav.mcGuideTitle">Monte Carlo Guide</a>
+          <a class="nav-dropdown-item" role="menuitem" href="./montecarlo.html" title="Open the Monte Carlo Lab" data-i18n="nav.mcLab" data-i18n-title="nav.mcLabTitle">Monte Carlo Lab</a>
+        </div>
+      </div>
+      <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself" data-i18n-title="nav.test"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
+      <a class="nav-link" id="downloadNavLink" href="./download.html" aria-current="page" title="Download the offline package" data-i18n-title="nav.downloadTitle"><span data-i18n="nav.download">Offline Download</span></a>
+      <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2 data-i18n="download.title">Take Probability Simulator offline</h2>
+    <p class="lead" data-i18n="download.lead">Download the complete app as one ZIP file. Extract it, start the local launcher, and use the simulators without an internet connection.</p>
+    <div class="hub-actions">
+      <a class="cta-btn" id="downloadPrimaryBtn" href="https://github.com/zayanraid13-design/LLN/releases/latest/download/LLN-Offline.zip" data-i18n="download.primaryCta">Download LLN-Offline.zip</a>
+      <a class="btn" id="downloadReleasesLink" href="https://github.com/zayanraid13-design/LLN/releases/latest" data-i18n="download.releasesLink">View all releases on GitHub</a>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Offline download details" data-i18n-aria="download.gridAria">
+    <article class="card" style="--accent:var(--gold)">
+      <span class="card-tag" data-i18n="download.setup.tag">01 · Beginner setup</span>
+      <h3 data-i18n="download.setup.title">Extract and start</h3>
+      <h4 class="privacy-subhead" data-i18n="download.setup.windowsTitle">Windows</h4>
+      <p data-i18n-html="download.setup.windows">Extract LLN-Offline.zip, then double-click <code>Start_LLN_Offline.bat</code>.</p>
+      <h4 class="privacy-subhead" data-i18n="download.setup.unixTitle">macOS and Linux</h4>
+      <p data-i18n-html="download.setup.unix">Extract LLN-Offline.zip, open Terminal in the folder, then run <code>bash Start_LLN_Offline.sh</code>.</p>
+      <p class="note" data-i18n="download.setup.note">Keep the launcher window or terminal open while you use the app.</p>
+    </article>
+
+    <article class="card" style="--accent:var(--cyan)">
+      <span class="card-tag" data-i18n="download.req.tag">02 · Requirements and local server</span>
+      <h3 data-i18n="download.req.title">What you need</h3>
+      <ul>
+        <li data-i18n="download.req.python">Python 3 and a modern web browser.</li>
+        <li data-i18n="download.req.offline">No internet connection is needed after you download the ZIP.</li>
+        <li data-i18n="download.req.loopback">The launcher starts a local HTTP server on 127.0.0.1 (loopback) with a free port and opens the app in your browser. Loopback accepts connections only from your own computer.</li>
+        <li data-i18n="download.req.localFiles">The app files are served locally from your computer, so simulations do not need the internet.</li>
+      </ul>
+    </article>
+
+    <article class="card card-wide" style="--accent:var(--violet)">
+      <span class="card-tag" data-i18n="download.checksum.tag">03 · SHA-256 checksum</span>
+      <h3 data-i18n="download.checksum.title">Verify your download</h3>
+      <p data-i18n="download.checksum.lead">This page loads the SHA-256 checksum of the current LLN-Offline.zip from this site. Compare it with the checksum of the ZIP file on your computer.</p>
+      <p class="checksum-label" data-i18n="download.checksum.label">SHA-256</p>
+      <code id="checksumValue" class="checksum-value" hidden></code>
+      <p class="note" id="checksumStatus" role="status" aria-live="polite"></p>
+      <div id="checksumFallback" class="checksum-fallback">
+        <p data-i18n="download.checksum.fallback">If the checksum does not load from this site, get the checksum file from the release page:</p>
+        <a id="checksumFallbackLink" href="https://github.com/zayanraid13-design/LLN/releases/latest/download/LLN-Offline.zip.sha256" rel="noopener" data-i18n="download.checksum.fallbackLink">Download LLN-Offline.zip.sha256</a>
+      </div>
+    </article>
+  </section>
+
+  <footer class="site-footer"><span data-i18n="home.privacyNote">Runs 100% locally in your browser · No tracking cookies.</span> <a href="./privacy.html" data-i18n="nav.privacy">Privacy Policy</a> <a href="./download.html" aria-current="page" data-i18n="nav.download">Offline Download</a></footer>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="static/js/settings.js"></script>
+<script type="module" src="static/js/download.js"></script>
+<script type="module" src="static/js/ui-motion.js"></script>
+<script defer src="static/js/file-guard.js"></script>
+</body>
+</html>

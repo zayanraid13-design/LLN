@@ -297,7 +297,7 @@ async def no_store(request: Request, call_next):
     if new_sid:
         response.set_cookie(SESSION_COOKIE, new_sid, httponly=True, samesite="lax", secure=request.url.scheme == "https")
     path = request.url.path
-    if path in ("/", "/index.html", "/lln", "/lln.html", "/explain", "/explain.html", "/playground", "/playground.html", "/questions", "/questions.html", "/montecarlo", "/montecarlo.html", "/montecarlo-guide", "/montecarlo-guide.html", "/privacy", "/privacy.html") or path.startswith("/api/"):
+    if path in ("/", "/index.html", "/lln", "/lln.html", "/explain", "/explain.html", "/playground", "/playground.html", "/questions", "/questions.html", "/montecarlo", "/montecarlo.html", "/montecarlo-guide", "/montecarlo-guide.html", "/privacy", "/privacy.html", "/download", "/download.html") or path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -512,6 +512,12 @@ def montecarlo_guide() -> FileResponse:
 @app.get("/privacy.html", include_in_schema=False)
 def privacy() -> FileResponse:
     return _html_file("privacy.html")
+
+
+@app.get("/download", include_in_schema=False)
+@app.get("/download.html", include_in_schema=False)
+def download() -> FileResponse:
+    return _html_file("download.html")
 
 
 @app.get("/favicon.ico", include_in_schema=False)
