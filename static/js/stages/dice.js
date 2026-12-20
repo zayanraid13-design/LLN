@@ -2,6 +2,7 @@ import { TAU, HALF, DICE_TILT, reduced, DISPLAY, MONO, nf, clamp, mix, rgba, lab
 import { state, wheelSize, wheelCtx, themeColors, colorFor, idxOf, theoShort, computeSegments } from '../state.js';
 import { getColorblindMode, getPalette } from '../settings.js';
 import { drawBackdrop, drawGroundShadow } from './shared.js';
+import { diceFaceDuringSpin } from '../anim-math.js';
 const PIPS = {
   1:[[0,0]], 2:[[-1,-1],[1,1]], 3:[[-1,-1],[0,0],[1,1]],
   4:[[-1,-1],[1,-1],[-1,1],[1,1]], 5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],
@@ -26,12 +27,12 @@ function drawDice(now){
     : (reduced ? 0 : Math.sin(now / 1000) * R * 0.025);
   const th = state.wheelAngle
     + (spinning || reduced ? 0 : Math.sin(now / 1600) * 0.02)
-    + state.wobble * 0.12 * Math.sin(now / 30);
+    + (spinning || reduced ? 0 : state.wobble * (1 - state.wobble) * 0.48 * Math.sin(now / 30)); /* settle starts at 0: no jump at landing */
   const yy = cy - hop;
 
   let face = 1;
   if (spinning){
-    face = a.applied > 0 ? state.stage.face[a.outcomes[a.applied - 1]] : (1 + Math.floor(now / 80) % 6);
+    face = a.face != null ? diceFaceDuringSpin(state.wheelAngle, a.to, a.face) : (1 + Math.floor(now / 80) % 6);
   } else {
     const li = state.lastWinner ? idxOf(state.lastWinner.id) : -1;
     face = li >= 0 ? state.stage.face[li] : (isLoaded ? 6 : 1);
