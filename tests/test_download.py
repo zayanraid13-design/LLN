@@ -158,29 +158,54 @@ class TestDownloadPageAndIntegration(unittest.TestCase):
                 page = self.pages[name]
                 matches = [
                     anchor for anchor in page.anchors
-                    if anchor["attrs"].get("href") == "./download.html" and _has_download_key(anchor)
+                    if not anchor["in_footer"]
+                    and anchor["attrs"].get("href") == "./download.html"
+                    and _has_download_key(anchor)
                 ]
                 self.assertTrue(
                     matches,
-                    f"{name}: nav link to ./download.html with data-i18n=nav.download is missing",
+                    f"{name}: top-navigation link to ./download.html with data-i18n=nav.download is missing",
                 )
                 self.assertTrue(
                     any("Offline Download" in page.anchor_text(anchor) for anchor in matches),
-                    f"{name}: nav link must show the text 'Offline Download'",
+                    f"{name}: top-navigation link must show the text 'Offline Download'",
                 )
 
-    def test_index_footer_has_offline_download_link(self):
-        page = self.pages["index.html"]
-        self.assertIn("footer", page.tags)
-        footer_links = [
-            anchor for anchor in page.anchors
-            if anchor["in_footer"] and anchor["attrs"].get("href") == "./download.html"
-        ]
-        self.assertTrue(footer_links, "index.html footer must link to ./download.html")
-        self.assertTrue(
-            any(_has_download_key(anchor) for anchor in footer_links),
-            "index.html footer download link needs data-i18n=nav.download",
-        )
+    def test_no_footer_has_offline_download_link(self):
+        download_hrefs = {"./download.html", "download.html", "/download", "/download.html"}
+        for name in HTML_PAGES:
+            with self.subTest(page=name):
+                page = self.pages[name]
+                footer_download_links = [
+                    anchor for anchor in page.anchors
+                    if anchor["in_footer"]
+                    and (
+                        anchor["attrs"].get("href") in download_hrefs
+                        or _has_download_key(anchor)
+                    )
+                ]
+                self.assertEqual(
+                    footer_download_links,
+                    [],
+                    f"{name}: footer must not contain a redundant Offline Download link",
+                )
+
+    def test_footers_keep_privacy_policy_link(self):
+        privacy_hrefs = {"./privacy.html", "privacy.html", "/privacy", "/privacy.html", "./privacy", "/privacy/"}
+        pages_with_footer = [name for name in HTML_PAGES if "footer" in self.pages[name].tags]
+        # Only index.html and download.html use a <footer> element; the other six pages have none.
+        self.assertIn("index.html", pages_with_footer)
+        self.assertIn("download.html", pages_with_footer)
+        for name in pages_with_footer:
+            with self.subTest(page=name):
+                page = self.pages[name]
+                footer_hrefs = {
+                    anchor["attrs"].get("href") for anchor in page.anchors if anchor["in_footer"]
+                }
+                self.assertTrue(
+                    footer_hrefs & privacy_hrefs,
+                    f"{name}: footer must keep a link to the privacy page, got {sorted(str(h) for h in footer_hrefs)}",
+                )
 
     def test_download_page_has_own_nav_and_footer(self):
         page = self.pages["download.html"]
@@ -204,6 +229,19 @@ class TestDownloadPageAndIntegration(unittest.TestCase):
         self.assertIsNotNone(secondary, "download.html is missing #downloadReleasesLink")
         self.assertEqual(secondary["tag"], "a")
         self.assertEqual(secondary["attrs"].get("href"), RELEASES_URL)
+        anchors_by_id = {
+            anchor["attrs"]["id"]: anchor for anchor in page.anchors if anchor["attrs"].get("id")
+        }
+        self.assertEqual(
+            page.anchor_text(anchors_by_id["downloadPrimaryBtn"]),
+            "Download LLN-Offline.zip",
+            "download.html hero primary button text must stay unchanged",
+        )
+        self.assertEqual(
+            page.anchor_text(anchors_by_id["downloadReleasesLink"]),
+            "View all releases on GitHub",
+            "download.html hero releases button text must stay unchanged",
+        )
 
     def test_download_page_beginner_setup_and_requirements(self):
         page = self.pages["download.html"]
@@ -327,6 +365,7 @@ class TestOfflineChecksumAndZip(unittest.TestCase):
         required = list(HTML_PAGES) + [
             "static/js/download.js",
             "static/js/i18n.js",
+            "static/js/locales/syl.js",
             "static/js/vendor/chart.umd.min.js",
             "Start_LLN_Offline.bat",
             "Start_LLN_Offline.sh",

@@ -1024,7 +1024,7 @@ class TestTranslationParity(JsTestCase):
             )
         body = (
             f"const i18n = await import({json.dumps(cls.i18n_url)});\n"
-            "const out = {languages: i18n.LANGUAGES.map(x => x.code), registry: Object.keys(i18n.TRANSLATIONS), tables: {}, fileLocales: {}, fileKeys: {}, fileWiring: {}, resolvedEn: {}};\n"
+            "const out = {languages: i18n.LANGUAGES.map(x => x.code), languageEntries: i18n.LANGUAGES, registry: Object.keys(i18n.TRANSLATIONS), tables: {}, fileLocales: {}, fileKeys: {}, fileWiring: {}, resolvedEn: {}};\n"
             "for (const code of out.languages) out.tables[code] = i18n.TRANSLATIONS[code] || null;\n"
             + "\n".join(locale_imports) + "\n"
             + "for (const code of Object.keys(out.fileLocales)) { "
@@ -1035,6 +1035,7 @@ class TestTranslationParity(JsTestCase):
         )
         cls.data = cls.run_js(body)
         cls.languages = cls.data["languages"]
+        cls.language_entries = cls.data["languageEntries"]
         cls.registry = cls.data["registry"]
         cls.tables = cls.data["tables"]
         cls.file_keys = cls.data["fileKeys"]
@@ -1052,6 +1053,49 @@ class TestTranslationParity(JsTestCase):
         for code in EXPECTED_LANGUAGES:
             with self.subTest(language=code):
                 self.assertIsInstance(self.tables.get(code), dict, f"{code}: translation table missing")
+
+    def test_sylheti_language_selector_entry_and_label(self):
+        entries = {entry.get("code"): entry for entry in self.language_entries}
+        self.assertIn("syl", entries, "LANGUAGES must include the syl entry")
+        syl = entries["syl"]
+        self.assertEqual(syl.get("english"), "Sylheti")
+        self.assertEqual(syl.get("native"), "Sylheti (সিলেটি)")
+        self.assertTrue(str(syl.get("flag") or "").strip(), "LANGUAGES syl entry needs a flag")
+        # settings.js renders each selector option as `flag + ' ' + native`.
+        selector_label = f"{syl['flag']} {syl['native']}"
+        self.assertIn("Sylheti (সিলেটি)", selector_label)
+        for entry in self.language_entries:
+            with self.subTest(language=entry.get("code")):
+                for field in ("code", "flag", "native", "english"):
+                    self.assertIsInstance(entry.get(field), str)
+                    self.assertTrue(entry[field].strip(), f"LANGUAGES entry has empty {field}: {entry}")
+
+    def test_sylheti_locale_preserves_html_tags_math_symbols_and_is_translated(self):
+        table = self.tables.get("syl") or {}
+        self.assertTrue(table, "syl translation table is missing")
+        tag_re = re.compile(r"</?([a-zA-Z][a-zA-Z0-9]*)(?:\s[^>]*)?>")
+        math_re = re.compile(r"[±×÷√≈≠≤≥∞∑∫πσθμ→←∩∪∈∉⊂⊆∅′″−²³½⅓¼]")
+        messages = []
+        identical = 0
+        for key, en_value in self.en.items():
+            if key not in table:
+                continue
+            value = table[key]
+            if not isinstance(value, str) or not value.strip():
+                messages.append(f"syl key '{key}' is not a non-empty string")
+                continue
+            en_tags = Counter(tag_re.findall(str(en_value)))
+            syl_tags = Counter(tag_re.findall(value))
+            if en_tags != syl_tags:
+                messages.append(f"syl key '{key}' HTML tag mismatch: en={dict(en_tags)} syl={dict(syl_tags)}")
+            en_math = Counter(math_re.findall(str(en_value)))
+            syl_math = Counter(math_re.findall(value))
+            if en_math != syl_math:
+                messages.append(f"syl key '{key}' math symbol mismatch: en={dict(en_math)} syl={dict(syl_math)}")
+            if value == en_value:
+                identical += 1
+        self._fail_if(messages, "Sylheti locale HTML/math parity failures")
+        self.assertLess(identical, len(self.en) // 4, "syl locale looks like an untranslated copy of English")
 
     def test_file_locales_are_wired_into_evaluated_tables(self):
         messages = []
