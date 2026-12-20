@@ -3,8 +3,10 @@
 
 import math
 import os
+import random
 import sys
 import unittest
+from itertools import accumulate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -250,6 +252,109 @@ class TestPlanAndReset(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Spin plan is inconsistent"):
                     engine.apply_plan(variables, bad)
                 self.assertEqual(snapshot(variables), before)
+
+
+class TestPlanFromOutcomes(unittest.TestCase):
+    def snapshot(self, variables):
+        return [(v.count, list(v.history), list(v.history_x)) for v in variables]
+
+    def seed_outcomes(self, variables, n, seed):
+        cum = list(accumulate(float(v.weight) for v in variables))
+        return random.Random(seed).choices(range(len(variables)), cum_weights=cum, k=n)
+
+    def test_replay_matches_plan_simulation_for_same_outcomes(self):
+        for n in (1, 2, 10, 399, 400, 401, 1000, engine.CHUNK_SIZE + 5):
+            for seed in (1, 7):
+                with self.subTest(n=n, seed=seed):
+                    variables = make_vars(1, 2, 3)
+                    outcomes = self.seed_outcomes(variables, n, seed)
+                    expected = engine.plan_simulation(variables, n, seed)
+                    plan = engine.plan_from_outcomes(variables, outcomes, final_angle=expected.final_angle)
+                    self.assertEqual(plan.n, expected.n)
+                    self.assertEqual(plan.names, expected.names)
+                    self.assertEqual(plan.base_counts, expected.base_counts)
+                    self.assertEqual(plan.added_counts, expected.added_counts)
+                    self.assertEqual(plan.final_index, expected.final_index)
+                    self.assertEqual(plan.final_angle, expected.final_angle)
+                    self.assertEqual(plan.checkpoints, expected.checkpoints)
+                    self.assertEqual(plan.checkpoint_spins, expected.checkpoint_spins)
+                    self.assertLessEqual(len(plan.checkpoints), engine.MAX_HISTORY_POINTS)
+
+                    a, b = make_vars(1, 2, 3), make_vars(1, 2, 3)
+                    engine.apply_plan(a, engine.plan_simulation(a, n, seed))
+                    engine.apply_plan(b, plan)
+                    self.assertEqual(self.snapshot(a), self.snapshot(b))
+
+    def test_replay_records_history_from_existing_counts(self):
+        variables = make_vars(1, 1)
+        engine.run_simulation(variables, 50, seed=3)
+        before = self.snapshot(variables)
+        base0, base1 = variables[0].count, variables[1].count
+        base_total = base0 + base1
+        base_points = len(variables[0].history)
+        outcomes = [0, 1, 1, 0, 1, 1, 1, 0, 1, 1]  # 10 outcomes, n = 10 -> stride 1
+
+        plan = engine.plan_from_outcomes(variables, outcomes, final_angle=17.5)
+        self.assertEqual(self.snapshot(variables), before)  # planning never mutates
+        self.assertEqual(plan.final_angle, 17.5)
+        self.assertEqual(plan.added_counts, [3, 6])  # first 9 outcomes: 3 zeros, 6 ones
+        self.assertEqual(plan.final_index, 1)
+        self.assertEqual(plan.checkpoint_spins, list(range(base_total + 1, base_total + 10)))
+
+        engine.apply_plan(variables, plan)
+        v0, v1 = variables
+        self.assertEqual((v0.count, v1.count), (base0 + 3, base1 + 7))  # + final outcome (index 1)
+        self.assertEqual(len(v0.history), base_points + 10)
+        self.assertEqual(len(v1.history), base_points + 10)
+        self.assertEqual(v0.history_x[-10:], list(range(base_total + 1, base_total + 11)))
+        self.assertEqual(v1.history_x[-10:], list(range(base_total + 1, base_total + 11)))
+        c0, c1 = base0, base1
+        for step, idx in enumerate(outcomes, start=1):
+            c0 += 1 if idx == 0 else 0
+            c1 += 1 if idx == 1 else 0
+            total = base_total + step
+            self.assertAlmostEqual(v0.history[base_points + step - 1], c0 / total, places=15)
+            self.assertAlmostEqual(v1.history[base_points + step - 1], c1 / total, places=15)
+
+    def test_replay_validates_outcomes_without_mutating(self):
+        variables = make_vars(1, 0)
+        before = self.snapshot(variables)
+        bad_cases = {
+            "not a list": "01",
+            "none": None,
+            "empty": [],
+            "bool entry": [0, True],
+            "float entry": [0, 1.0],
+            "string entry": [0, "1"],
+            "negative index": [0, -1],
+            "out of range": [0, 2],
+            "zero weight": [1],
+        }
+        for label, bad in bad_cases.items():
+            with self.subTest(case=label):
+                with self.assertRaises(ValueError):
+                    engine.plan_from_outcomes(variables, bad)
+                self.assertEqual(self.snapshot(variables), before)
+        for bad_angle in (True, float("nan"), float("inf"), "10"):
+            with self.subTest(final_angle=bad_angle):
+                with self.assertRaises(ValueError):
+                    engine.plan_from_outcomes(variables, [0], final_angle=bad_angle)
+                self.assertEqual(self.snapshot(variables), before)
+        with self.assertRaises(ValueError):
+            engine.plan_from_outcomes(make_vars(1e308, 1e308), [0])
+
+    def test_replay_checkpoints_never_exceed_max_history_points(self):
+        variables = make_vars(2, 1)
+        for n in (399, 400, 401, 1000, 2500):
+            with self.subTest(n=n):
+                outcomes = self.seed_outcomes(variables, n, 1)
+                plan = engine.plan_from_outcomes(variables, outcomes)
+                self.assertLessEqual(len(plan.checkpoints), engine.MAX_HISTORY_POINTS)
+                self.assertEqual(len(plan.checkpoints), len(plan.checkpoint_spins))
+                self.assertEqual(plan.checkpoint_spins, sorted(plan.checkpoint_spins))
+                self.assertTrue(all(spins > 0 for spins in plan.checkpoint_spins))
+                self.assertEqual(sum(plan.added_counts) + 1, n)
+                self.assertTrue(all(0.0 <= c <= 1.0 for row in plan.checkpoints for c in row))
 
 
 class TestInferValue(unittest.TestCase):
@@ -581,6 +686,96 @@ class TestWebApi(unittest.TestCase):
                 before = self.client.get("/api/state").json()
                 self.assertEqual(self.client.post("/api/spin", json=payload).status_code, 400)
                 self.assertEqual(self.client.get("/api/state").json(), before)
+
+    def test_spin_with_outcomes_records_full_history(self):
+        self.load_ab()
+        outcomes = [0, 1, 0, 0, 1, 1, 1, 0, 1, 1]
+        response = self.client.post("/api/spin", json={"n": 10, "outcomes": outcomes})
+        self.assertEqual(response.status_code, 200, response.text)
+        spin = response.json()
+        self.assertEqual(spin["n"], 10)
+        self.assertEqual(spin["added_counts"], [4, 5])
+        self.assertEqual(spin["winner_index"], 1)
+        self.assertEqual(self.client.get("/api/state").json()["total_spins"], 0)  # nothing applied before commit
+
+        committed = self.client.post("/api/spin/commit", json={"token": spin["token"]})
+        self.assertEqual(committed.status_code, 200, committed.text)
+        body = committed.json()
+        self.assertEqual(body["total_spins"], 10)
+        self.assertEqual([v["count"] for v in body["variables"]], [4, 6])
+
+        state = self.server_state()
+        self.assertEqual(state.variables[0].history_x, list(range(1, 11)))
+        self.assertEqual(state.variables[1].history_x, list(range(1, 11)))
+        c0 = c1 = 0
+        for step, idx in enumerate(outcomes, start=1):
+            c0 += 1 if idx == 0 else 0
+            c1 += 1 if idx == 1 else 0
+            self.assertAlmostEqual(state.variables[0].history[step - 1], c0 / step, places=15)
+            self.assertAlmostEqual(state.variables[1].history[step - 1], c1 / step, places=15)
+
+        conv = body["convergence"]
+        self.assertEqual(conv["mode"], "standard")
+        self.assertEqual(conv["x"], list(range(1, 11)))  # all points recorded, not only the final one
+        self.assertEqual(len(conv["series"]), 2)
+        self.assertAlmostEqual(conv["series"][0]["y"][-1], 40.0, places=12)
+        reloaded = self.client.get("/api/state").json()["convergence"]
+        self.assertEqual(reloaded["x"], list(range(1, 11)))
+
+    def test_spin_with_outcomes_records_checkpoints_for_large_batch(self):
+        self.load_ab()
+        outcomes = random.Random(11).choices([0, 1], weights=[1, 3], k=1000)
+        response = self.client.post("/api/spin", json={"n": 1000, "outcomes": outcomes})
+        self.assertEqual(response.status_code, 200, response.text)
+        committed = self.client.post("/api/spin/commit", json={"token": response.json()["token"]})
+        self.assertEqual(committed.status_code, 200, committed.text)
+        state = self.server_state()
+        v0 = state.variables[0]
+        self.assertEqual(sum(v.count for v in state.variables), 1000)
+        self.assertEqual(len(v0.history), 334)  # 333 checkpoints (every 3rd of 999) + the final point
+        self.assertEqual(len(v0.history), len(v0.history_x))
+        self.assertEqual(v0.history_x[:3], [3, 6, 9])
+        self.assertEqual(v0.history_x[-1], 1000)
+        self.assertAlmostEqual(v0.history[-1], v0.count / 1000, places=15)
+        conv = committed.json()["convergence"]
+        self.assertLessEqual(len(conv["x"]), engine.MAX_PLOT_POINTS)
+        self.assertGreater(len(conv["x"]), 1)
+        self.assertEqual(conv["x"][-1], 1000)
+
+    def test_spin_with_outcomes_validation(self):
+        self.load_ab()
+        cases = (
+            ("length short", {"n": 2, "outcomes": [0]}),
+            ("length long", {"n": 2, "outcomes": [0, 1, 0]}),
+            ("both contracts", {"n": 2, "outcomes": [0, 1], "added_counts": [1, 0], "winner_index": 0}),
+            ("bool entry", {"n": 2, "outcomes": [0, True]}),
+            ("string entry", {"n": 2, "outcomes": [0, "1"]}),
+            ("float entry", {"n": 2, "outcomes": [0, 1.5]}),
+            ("out of range", {"n": 2, "outcomes": [0, 2]}),
+            ("negative index", {"n": 2, "outcomes": [-1, 0]}),
+            ("not a list", {"n": 2, "outcomes": "01"}),
+            ("legacy winner only", {"n": 2, "winner_index": 0}),
+        )
+        for label, payload in cases:
+            with self.subTest(case=label):
+                before = self.client.get("/api/state").json()
+                pending = self.server_state().pending
+                r = self.client.post("/api/spin", json=payload)
+                self.assertEqual(r.status_code, 400, r.text)
+                self.assertEqual(self.client.get("/api/state").json(), before)
+                self.assertEqual(self.server_state().pending, pending)
+
+        self.client.post("/api/variables", json={"variables": [
+            {"name": "A", "weight": 1}, {"name": "B", "weight": 0},
+        ]})
+        before = self.client.get("/api/state").json()
+        r = self.client.post("/api/spin", json={"n": 2, "outcomes": [0, 1]})
+        self.assertEqual(r.status_code, 400, r.text)
+        self.assertEqual(self.client.get("/api/state").json(), before)
+        self.assertIsNone(self.server_state().pending)
+
+        ok = self.client.post("/api/spin", json={"n": 2, "outcomes": [0, 0]})
+        self.assertEqual(ok.status_code, 200, ok.text)
 
     def test_batch_rejects_bad_input(self):
         r = self.client.post("/api/batch", json={"trials": 1, "spins_per_trial": 10})

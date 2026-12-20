@@ -1263,5 +1263,27 @@ class TestTranslationParity(JsTestCase):
             print(f"  {ref['file']}:{ref['line']}:{ref['col']} {ref['expr']} -- {ref['reason']}")
 
 
+class TestSeededSpinContract(unittest.TestCase):
+    """Seeded (client-precomputed) spins send the ordered outcomes to /api/spin, so the server records full history."""
+
+    def test_plan_spin_sends_ordered_outcomes(self):
+        src = (JS_DIR / "state.js").read_text(encoding="utf-8")
+        m = re.search(r"async function planSpin\(.*?\n}\n", src, re.S)
+        self.assertIsNotNone(m, "planSpin not found")
+        body = m.group(0)
+        self.assertIn("{ n, outcomes: precomputed.outcomes }", body)
+        self.assertNotIn("added_counts: precomputed.added_counts", body)
+        self.assertNotIn("winner_index: precomputed.winner_index", body)
+
+    def test_start_spin_precomputes_outcomes_only(self):
+        src = (JS_DIR / "spin.js").read_text(encoding="utf-8")
+        m = re.search(r"export function startSpin\(batch, btn\)\{.*?\n}\n", src, re.S)
+        self.assertIsNotNone(m, "startSpin not found")
+        body = m.group(0)
+        self.assertIn("startSpinServer(batch, btn, { outcomes, nextRngA })", body)
+        self.assertNotIn("added_counts", body)
+        self.assertNotIn("winner_index", body)
+
+
 if __name__ == "__main__":
     unittest.main()

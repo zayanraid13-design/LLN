@@ -78,10 +78,8 @@ export function startSpin(batch, btn){
       startOutcomes(outcomes, btn, null, null, nextRngA);
       return;
     }
-    const added_counts = new Array(state.variables.length).fill(0);
-    for (let i = 0; i < batch - 1; i++) added_counts[outcomes[i]]++;
-    const winner_index = outcomes[batch - 1];
-    startSpinServer(batch, btn, { outcomes, added_counts, winner_index, nextRngA });
+    /* Send the full ordered outcomes so the server replays them and records every history checkpoint. */
+    startSpinServer(batch, btn, { outcomes, nextRngA });
     return;
   }
   if (ApiSync.available()) startSpinServer(batch, btn);

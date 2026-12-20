@@ -166,6 +166,36 @@ class DashboardE2ETests(unittest.TestCase):
         server_page.close()
         local_page.close()
 
+    def test_seeded_spin_records_history_on_server(self):
+        base = f"http://127.0.0.1:{self.port}"
+        page = self.browser.new_page()
+        page.goto(base + "/playground.html")
+        page.locator('[data-preset="die"]').click()
+        page.locator("#seedInput").fill("history-regression")
+        page.locator("#seedInput").dispatch_event("change")
+        page.locator('[data-quick="10"]').click()
+        page.wait_for_function("document.querySelector('#statTotal').textContent.replaceAll(',', '') === '10'")
+        fetch_state = """async () => {
+            const r = await fetch('/api/state', { headers: { 'X-Session-Id': sessionStorage.getItem('lln-session-id') } });
+            return r.json();
+        }"""
+        state = None
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            state = page.evaluate(fetch_state)
+            if state and state.get("total_spins") == 10:
+                break
+            page.wait_for_timeout(150)
+        self.assertEqual(state["total_spins"], 10)
+        conv = state["convergence"]
+        self.assertEqual(conv["mode"], "muted")  # 6 variables: all series, muted colours
+        self.assertEqual(conv["x"], list(range(1, 11)))  # every checkpoint, not only the final point
+        self.assertEqual(len(conv["series"]), 6)
+        self.assertAlmostEqual(sum(row["y"][0] for row in conv["series"]), 100.0, places=9)
+        page.reload()
+        page.wait_for_function("document.querySelector('#statTotal').textContent.replaceAll(',', '') === '10'")
+        page.close()
+
     def test_extreme_shared_config_and_bad_question_session_recover(self):
         base = f"http://127.0.0.1:{self.port}"
         page = self.browser.new_page()

@@ -475,7 +475,9 @@ function sameVariables(rows){
   return Array.isArray(rows) && rows.length === vs.length &&
     rows.every((r, i) => r && r.name === String(vs[i].name || 'Var').trim() && +r.weight === vs[i].weight);
 }
-/* Server-drawn standard spin, two phases. Phase 1, planSpin(): /api/spin draws the whole spin WITHOUT touching the server's stats; plan.added_counts (shuffled) plus plan.winner_index (always last) become the outcome order for the local animation.
+/* Server plan/commit spins, two phases. Phase 1, planSpin(): /api/spin draws or replays the whole spin WITHOUT touching the server's stats.
+   - Server-drawn spin: plan.added_counts (shuffled) plus plan.winner_index (always last) become the outcome order for the local animation.
+   - Seeded (client-precomputed) spin: the full ordered outcomes array is sent as `outcomes`, so the server replays the same sequence and records every history checkpoint on commit, not only the final point.
    Phase 2, commitSpin(token): /api/spin/commit, called only once the animation has finished (or been skipped). cancelSpin() drops an uncommitted plan if the spin is aborted first.
    planSpin resolves to { outcomes, token }, or null on any mismatch/failure/cancellation so the caller falls back to the local rng.js spin. alive() turns false once a reset/restore/edit has cancelled this spin. */
 let pendingToken = null; /* token of a planned but not yet committed/cancelled server spin */
@@ -486,7 +488,7 @@ async function planSpin(n, alive, seed = null, precomputed = null){
   if (!before || !alive()) return null;
   if (!sameVariables(before.variables)){ syncBackend('/api/variables', syncVariablesPayload()); return null; } /* server out of step (fresh or expired session): resync, spin locally this time */
   const plan = await post('/api/spin', precomputed
-    ? { n, added_counts: precomputed.added_counts, winner_index: precomputed.winner_index }
+    ? { n, outcomes: precomputed.outcomes }
     : { n, seed });
   if (!plan || typeof plan.token !== 'string') return null;
   if (!alive()){ syncBackend('/api/spin/cancel', {}); return null; }

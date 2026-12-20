@@ -271,6 +271,73 @@ def plan_simulation(
     )
 
 
+def plan_from_outcomes(
+    variables: list[Variable],
+    outcomes: list[int],
+    final_angle: float | None = None,
+) -> SpinPlan:
+    """
+    Build a plan from a client-supplied ordered list of outcome indices (for example
+    a seeded spin precomputed in the browser). The outcomes are replayed in order, so
+    the plan records the same history checkpoints as plan_simulation: one checkpoint
+    every stride spins, plus the final point added by apply_plan. No outcome is drawn
+    and the variables are not modified.
+    """
+    validate_variables(variables)
+    if not isinstance(outcomes, (list, tuple)):
+        raise ValueError("outcomes must be a list of variable indices.")
+    n = validate_n(len(outcomes))
+    k = len(variables)
+    for idx in outcomes:
+        if isinstance(idx, bool) or not isinstance(idx, int):
+            raise ValueError("outcomes must contain integers.")
+        if not 0 <= idx < k:
+            raise ValueError("Outcome index is out of range.")
+        if variables[idx].weight <= 0:
+            raise ValueError("Outcome index must refer to a positive-weight variable.")
+    slices = calculate_slices(variables)
+    if not slices or any(v.weight > 0 and (s.end - s.start) <= 0 for v, s in zip(variables, slices)):
+        raise ValueError("Weights are too extreme to draw the wheel.")
+
+    base_counts = tuple(v.count for v in variables)
+    running = list(base_counts)
+    spins_done = sum(base_counts)
+    added = [0] * k
+    checkpoints: list[list[float]] = []
+    checkpoint_spins: list[int] = []
+
+    pre = n - 1
+    stride = max(1, -(-pre // MAX_HISTORY_POINTS))
+    for processed, idx in enumerate(outcomes[:pre], start=1):
+        running[idx] += 1
+        added[idx] += 1
+        spins_done += 1
+        if processed % stride == 0:
+            checkpoints.append([c / spins_done for c in running])
+            checkpoint_spins.append(spins_done)
+
+    final_index = outcomes[-1]
+    target = slices[final_index]
+    width = target.end - target.start
+    if width <= 0:
+        raise ValueError("Weights are too extreme to draw the wheel.")
+    if final_angle is None:
+        final_angle = target.start + width * (0.05 + 0.9 * random.random())
+    elif isinstance(final_angle, bool) or not isinstance(final_angle, (int, float)) or not math.isfinite(final_angle):
+        raise ValueError("final_angle must be a finite number.")
+
+    return SpinPlan(
+        n=n,
+        names=tuple(v.name for v in variables),
+        base_counts=base_counts,
+        added_counts=added,
+        final_index=final_index,
+        final_angle=float(final_angle),
+        checkpoints=checkpoints,
+        checkpoint_spins=checkpoint_spins,
+    )
+
+
 def apply_plan(variables: list[Variable], plan: SpinPlan) -> list[Variable]:
     """Apply a finished plan to the variables: counts and history update here, once."""
     if (

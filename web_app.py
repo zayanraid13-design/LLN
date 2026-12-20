@@ -184,6 +184,7 @@ class SelectIn(BaseModel):
 class SpinIn(BaseModel):
     n: int
     seed: int | None = None
+    outcomes: list[int] | None = None
     added_counts: list[int] | None = None
     winner_index: int | None = None
 
@@ -192,6 +193,16 @@ class SpinIn(BaseModel):
     def _reject_bool_integers(cls, value, info):
         if isinstance(value, bool):
             raise ValueError(f"{info.field_name} must be an integer, not a boolean.")
+        return value
+
+    @field_validator("outcomes", mode="before")
+    @classmethod
+    def _validate_outcomes(cls, value):
+        if value is not None and (
+            not isinstance(value, list)
+            or any(isinstance(idx, bool) or not isinstance(idx, int) for idx in value)
+        ):
+            raise ValueError("outcomes must contain integers.")
         return value
 
     @field_validator("added_counts", mode="before")
@@ -629,14 +640,21 @@ def set_selected(req: SelectIn, state: AppState = Depends(get_session)) -> dict:
 @app.post("/api/spin")
 @simulation_slot
 def spin(req: SpinIn, state: AppState = Depends(get_session)) -> dict:
-    """Compute N-1 outcomes in memory and pick the Nth. Stats are NOT updated until /api/spin/commit."""
+    """Draw N outcomes, or replay client outcomes (ordered `outcomes` list), in memory. Stats are NOT updated until /api/spin/commit."""
     if req.n > MAX_WEB_N:
         raise HTTPException(status_code=400, detail=f"N must not exceed {MAX_WEB_N:,}.")
     with state.lock:
         try:
             n = engine.validate_n(req.n)
             engine.validate_variables(state.variables)
-            if req.added_counts is not None or req.winner_index is not None:
+            has_legacy = req.added_counts is not None or req.winner_index is not None
+            if req.outcomes is not None:
+                if has_legacy:
+                    raise ValueError("Provide either outcomes or added_counts and winner_index, not both.")
+                if len(req.outcomes) != n:
+                    raise ValueError("outcomes must contain N entries.")
+                plan = engine.plan_from_outcomes(state.variables, req.outcomes)
+            elif has_legacy:
                 if req.added_counts is None or req.winner_index is None:
                     raise ValueError("Both added_counts and winner_index must be provided.")
                 if len(req.added_counts) != len(state.variables):
