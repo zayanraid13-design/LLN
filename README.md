@@ -100,6 +100,24 @@ Extract the ZIP, then run the launcher for your system. The launcher finds Pytho
 
 The offline package needs Python 3 and a web browser. It does not need an internet connection.
 
+## Rebuild the offline package
+
+`build_offline.py` rebuilds `LLN-Offline.zip` from the site files and generates two identical checksum files: `LLN-Offline.zip.sha256` in the repository root (release build output, ignored by Git) and `static/LLN-Offline.zip.sha256` (the same-origin copy used by `download.html`). The script uses only the Python standard library. Fixed timestamps and sorted entries make the build reproducible. Checksum files are never added to the ZIP.
+
+Windows:
+
+```bat
+py build_offline.py
+```
+
+macOS / Linux:
+
+```sh
+python3 build_offline.py
+```
+
+Run the script after any site change, then commit the updated `static/LLN-Offline.zip.sha256` with the site changes.
+
 ## Tests
 
 Windows:
