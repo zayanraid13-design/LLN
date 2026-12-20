@@ -3,6 +3,7 @@
 
 import math
 import random
+import re
 from typing import Callable
 from dataclasses import dataclass, field
 from itertools import accumulate
@@ -56,7 +57,10 @@ def create_variables(config: list[dict]) -> list[Variable]:
     for item in config:
         if not isinstance(item, dict):
             raise ValueError("Each config entry must be a dict.")
-        name = str(item.get("name", "")).strip()
+        raw_name = item.get("name", "")
+        if not isinstance(raw_name, str):
+            raise ValueError("Variable name must be a string.")
+        name = raw_name.strip()
         if not name:
             raise ValueError("Variable name must not be empty.")
         if name in seen:
@@ -66,7 +70,7 @@ def create_variables(config: list[dict]) -> list[Variable]:
             raise ValueError(f"Invalid weight for {name!r}.")
         try:
             weight = float(raw_weight)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             raise ValueError(f"Invalid weight for {name!r}.")
         if not math.isfinite(weight) or weight < 0:
             raise ValueError(f"Weight for {name!r} must be a non-negative finite number.")
@@ -77,7 +81,7 @@ def create_variables(config: list[dict]) -> list[Variable]:
                 raise ValueError(f"Invalid value for {name!r}.")
             try:
                 value = float(raw_value)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 raise ValueError(f"Invalid value for {name!r}.")
             if not math.isfinite(value):
                 raise ValueError(f"Value for {name!r} must be finite.")
@@ -103,9 +107,10 @@ def validate_variables(variables: list[Variable]) -> float:
         raise ValueError("No variables to simulate.")
     total = 0.0
     for v in variables:
-        if isinstance(v.weight, bool) or not math.isfinite(v.weight) or v.weight < 0:
+        w = v.weight
+        if isinstance(w, bool) or not isinstance(w, (int, float)) or not math.isfinite(w) or w < 0:
             raise ValueError(f"Weight for {v.name!r} must be a non-negative finite number.")
-        total += v.weight
+        total += w
     if not math.isfinite(total):
         raise ValueError("Total weight is too large.")
     if total <= 0:
@@ -117,7 +122,12 @@ def calculate_probabilities(variables: list[Variable]) -> dict[str, float]:
     """Return theoretical probability (0..1) of each variable, keyed by name."""
     if not variables:
         return {}
-    weights = [v.weight if math.isfinite(v.weight) and v.weight > 0 else 0.0 for v in variables]
+    weights = [
+        float(v.weight)
+        if not isinstance(v.weight, bool) and isinstance(v.weight, (int, float)) and math.isfinite(v.weight) and v.weight > 0
+        else 0.0
+        for v in variables
+    ]
     total = sum(weights)
     if not math.isfinite(total) or total <= 0:
         return {v.name: 0.0 for v in variables}
@@ -132,6 +142,38 @@ def calculate_experimental(variables: list[Variable]) -> dict[str, float]:
     if total <= 0:
         return {v.name: 0.0 for v in variables}
     return {v.name: v.count / total for v in variables}
+
+
+_VALUE_LIMIT = 1_000_000.0  # same clamp as VALUE_LIMIT / inferValue() in static/js/state.js
+_DIE_GLYPHS = "⚀⚁⚂⚃⚄⚅"
+
+
+def infer_value(name: str, index: int) -> float:
+    """Default numeric value for a variable without an explicit value.
+
+    Mirrors inferValue() in static/js/state.js so the CLI charts and the web app use
+    the same sample-mean scale: Heads 1 / Tails 0, Face N / Die N -> N, die glyphs
+    1..6, a numeric name its own number (clamped to +/-1e6), otherwise its 1-based position.
+    """
+    s = (name if isinstance(name, str) else "").strip()
+    low = s.lower()
+    if low == "heads":
+        return 1.0
+    if low == "tails":
+        return 0.0
+    match = re.fullmatch(r"(?:face|die)\s*([1-6])", low)
+    if match:
+        return float(match.group(1))
+    if len(s) == 1:
+        glyph = _DIE_GLYPHS.find(s)
+        if glyph >= 0:
+            return float(glyph + 1)
+    if re.fullmatch(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)", s):
+        x = float(s)
+        if math.isfinite(x):
+            return min(max(x, -_VALUE_LIMIT), _VALUE_LIMIT)
+    pos = index if isinstance(index, int) and not isinstance(index, bool) else 0
+    return float(pos + 1)
 
 
 def calculate_slices(variables: list[Variable]) -> list[Slice]:
@@ -194,7 +236,7 @@ def plan_simulation(
     checkpoint_spins: list[int] = []
 
     pre = n - 1
-    stride = max(1, pre // MAX_HISTORY_POINTS)
+    stride = max(1, -(-pre // MAX_HISTORY_POINTS))  # ceil: at most MAX_HISTORY_POINTS checkpoints per plan
     processed = 0
     while processed < pre:
         chunk = min(CHUNK_SIZE, pre - processed)
@@ -237,7 +279,16 @@ def apply_plan(variables: list[Variable], plan: SpinPlan) -> list[Variable]:
         or tuple(v.count for v in variables) != plan.base_counts
     ):
         raise ValueError("Variables changed since the spin was planned.")
-    if len(plan.checkpoints) != len(plan.checkpoint_spins):
+    if (
+        len(plan.checkpoints) != len(plan.checkpoint_spins)
+        or len(plan.added_counts) != len(variables)
+        or any(isinstance(c, bool) or not isinstance(c, int) or c < 0 for c in plan.added_counts)
+        or sum(plan.added_counts) + 1 != plan.n
+        or isinstance(plan.final_index, bool)
+        or not isinstance(plan.final_index, int)
+        or not 0 <= plan.final_index < len(variables)
+        or any(len(checkpoint) != len(variables) for checkpoint in plan.checkpoints)
+    ):
         raise ValueError("Spin plan is inconsistent.")
 
     for checkpoint, spins in zip(plan.checkpoints, plan.checkpoint_spins):

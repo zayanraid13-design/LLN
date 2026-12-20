@@ -38,8 +38,8 @@ HISTORY_POINTS = 8
 LIST_LIMIT = 30
 
 
-def prompt_int(message: str, minimum: int = 1) -> int | None:
-    """Prompt for an integer >= minimum. Returns None if input is invalid."""
+def prompt_int(message: str, minimum: int = 1, maximum: int | None = None) -> int | None:
+    """Prompt for an integer in [minimum, maximum]. Returns None if input is invalid."""
     raw = input(message).strip().replace(",", "").replace("_", "")
     try:
         value = int(raw)
@@ -48,6 +48,9 @@ def prompt_int(message: str, minimum: int = 1) -> int | None:
         return None
     if value < minimum:
         print(f"Value must be at least {minimum}.")
+        return None
+    if maximum is not None and value > maximum:
+        print(f"Value must not exceed {maximum}.")
         return None
     return value
 
@@ -135,7 +138,7 @@ def choose_preset() -> list[Variable] | None:
 
 
 def auto_generate() -> list[Variable] | None:
-    k = prompt_int(f"Number of variables K (1-{engine.MAX_VARIABLES}): ")
+    k = prompt_int(f"Number of variables K (1-{engine.MAX_VARIABLES}): ", maximum=engine.MAX_VARIABLES)
     if k is None:
         return None
     config = [{"name": f"Var {i}", "weight": 1} for i in range(1, k + 1)]
@@ -227,7 +230,7 @@ def print_wheel_legend(slices: list[Slice], show_labels: bool) -> None:
         print(f"  Slice labels hidden ({len(slices)} variables > {LABEL_LIMIT}).")
         return
     for s in slices:
-        symbol = SYMBOLS[s.index]
+        symbol = SYMBOLS[s.index] if s.index < len(SYMBOLS) else "?"
         print(
             f"  [{symbol}] {s.name}  weight {s.weight:g}  "
             f"{s.start:7.2f}-{s.end:7.2f} deg ({(s.end - s.start) / 360.0 * 100:.2f}%)"
@@ -259,7 +262,7 @@ def choose_n() -> int | None:
     if choice in RUN_OPTIONS:
         return RUN_OPTIONS[choice]
     if choice == "5":
-        return prompt_int(f"Custom N (1-{engine.MAX_N:,}): ", minimum=1)
+        return prompt_int(f"Custom N (1-{engine.MAX_N:,}): ", minimum=1, maximum=engine.MAX_N)
     print("Invalid choice.")
     return None
 

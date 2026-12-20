@@ -88,6 +88,32 @@ class TestCreateAndValidateVariables(unittest.TestCase):
         with self.assertRaises(ValueError):
             engine.create_variables([{"name": "A", "weight": 1}, {"name": "A", "weight": 2}])
 
+    def test_rejects_non_string_names(self):
+        for bad in (None, 123, ["A"], {"A": 1}, True):
+            with self.subTest(name=bad):
+                with self.assertRaisesRegex(ValueError, "Variable name must be a string"):
+                    engine.create_variables([{"name": bad, "weight": 1}])
+
+    def test_huge_integer_weight_and_value_raise_value_error(self):
+        huge = 10 ** 400
+        with self.assertRaises(ValueError):
+            engine.create_variables([{"name": "A", "weight": huge}])
+        with self.assertRaises(ValueError):
+            engine.create_variables([{"name": "A", "weight": 1, "value": huge}])
+        with self.assertRaises(ValueError):
+            engine.create_variables([{"name": "A", "weight": 1, "value": -huge}])
+
+    def test_validate_variables_rejects_non_numeric_weight(self):
+        for bad in ("1", None, [1]):
+            with self.subTest(weight=bad):
+                with self.assertRaisesRegex(ValueError, "non-negative finite number"):
+                    engine.validate_variables([Variable("A", bad)])
+
+    def test_probabilities_treat_non_numeric_weight_as_zero(self):
+        probs = engine.calculate_probabilities([Variable("A", "2"), Variable("B", 1.0)])
+        self.assertEqual(probs, {"A": 0.0, "B": 1.0})
+        self.assertEqual(engine.calculate_slices([Variable("A", "2")]), [])
+
 
 class TestValidateN(unittest.TestCase):
     def test_valid(self):
@@ -174,6 +200,81 @@ class TestPlanAndReset(unittest.TestCase):
             self.assertEqual(v.count, 0)
             self.assertEqual(v.history, [])
             self.assertEqual(v.history_x, [])
+
+    def test_plan_checkpoints_never_exceed_max_history_points(self):
+        variables = make_vars(2, 1)
+        for n in (399, 400, 401, 1000, 2500):
+            with self.subTest(n=n):
+                plan = engine.plan_simulation(variables, n, seed=1)
+                self.assertLessEqual(len(plan.checkpoints), engine.MAX_HISTORY_POINTS)
+                self.assertEqual(len(plan.checkpoints), len(plan.checkpoint_spins))
+                self.assertEqual(plan.checkpoint_spins, sorted(plan.checkpoint_spins))
+                self.assertTrue(all(spins > 0 for spins in plan.checkpoint_spins))
+                self.assertEqual(sum(plan.added_counts) + 1, n)
+
+    def test_apply_plan_rejects_malformed_plans_without_mutating(self):
+        def snapshot(vs):
+            return [(v.count, list(v.history), list(v.history_x)) for v in vs]
+
+        variables = make_vars(1, 1)
+        plan = engine.plan_simulation(variables, 4, seed=1)
+        base = dict(
+            n=plan.n,
+            names=plan.names,
+            base_counts=plan.base_counts,
+            final_index=plan.final_index,
+            final_angle=plan.final_angle,
+            checkpoints=[],
+            checkpoint_spins=[],
+        )
+        without = lambda key: {k: v for k, v in base.items() if k != key}
+        bad_plans = {
+            "negative added_counts": engine.SpinPlan(added_counts=[-1, 4], **base),
+            "bool added_counts": engine.SpinPlan(added_counts=[True, 2], **base),
+            "wrong sum": engine.SpinPlan(added_counts=[0, 0], **base),
+            "short added_counts": engine.SpinPlan(added_counts=[1], **base),
+            "final_index out of range": engine.SpinPlan(
+                added_counts=list(plan.added_counts), **{**without("final_index"), "final_index": 2},
+            ),
+            "bool final_index": engine.SpinPlan(
+                added_counts=list(plan.added_counts), **{**without("final_index"), "final_index": True},
+            ),
+            "ragged checkpoint": engine.SpinPlan(
+                added_counts=list(plan.added_counts),
+                **{**without("checkpoints"), "checkpoints": [[0.5]], "checkpoint_spins": [3]},
+            ),
+        }
+        before = snapshot(variables)
+        for label, bad in bad_plans.items():
+            with self.subTest(case=label):
+                with self.assertRaisesRegex(ValueError, "Spin plan is inconsistent"):
+                    engine.apply_plan(variables, bad)
+                self.assertEqual(snapshot(variables), before)
+
+
+class TestInferValue(unittest.TestCase):
+    def test_matches_frontend_infer_value_rules(self):
+        cases = (
+            ("Heads", 0, 1.0),
+            (" tails ", 3, 0.0),
+            ("Face 3", 0, 3.0),
+            ("die 6", 0, 6.0),
+            ("Face 7", 2, 3.0),
+            ("\u2682", 0, 3.0),
+            ("\u2685", 0, 6.0),
+            ("42", 0, 42.0),
+            ("-3.5", 0, -3.5),
+            (".5", 0, 0.5),
+            ("+2", 0, 2.0),
+            ("9999999", 0, 1_000_000.0),
+            ("-9999999", 0, -1_000_000.0),
+            ("Score", 0, 1.0),
+            ("Score", 4, 5.0),
+            ("1e3", 2, 3.0),
+        )
+        for name, index, expected in cases:
+            with self.subTest(name=name, index=index):
+                self.assertEqual(engine.infer_value(name, index), expected)
 
 
 class TestStats(unittest.TestCase):
@@ -521,6 +622,42 @@ class TestWebApi(unittest.TestCase):
         self.assertEqual(self.client.get("/api/state").json()["total_spins"], 100)
         self.assertEqual(self.client.post("/api/selected", json={"name": "B"}).status_code, 200)
         self.assertIsNone(self.server_state("test-b").selected)
+
+    def test_huge_integer_values_are_rejected_without_server_error(self):
+        self.load_ab()
+        huge = 10 ** 400
+        cases = (
+            ("set variables", "post", "/api/variables", {"variables": [{"name": "A", "weight": 1, "value": huge}]}),
+            ("add variable", "post", "/api/variables/add", {"name": "C", "weight": 1, "value": huge}),
+            ("update value", "put", "/api/variables/A/value", {"value": huge}),
+        )
+        for label, method, path, payload in cases:
+            with self.subTest(case=label):
+                r = getattr(self.client, method)(path, json=payload)
+                self.assertEqual(r.status_code, 400, r.text)
+        state = self.client.get("/api/state").json()
+        self.assertEqual([v["name"] for v in state["variables"]], ["A", "B"])
+        self.assertEqual([v["value"] for v in state["variables"]], [None, None])
+
+    def test_boolean_inputs_are_rejected(self):
+        self.load_ab()
+        cases = (
+            ("weight", "put", "/api/variables/A", {"weight": True}),
+            ("spin n", "post", "/api/spin", {"n": True}),
+            ("spin seed", "post", "/api/spin", {"n": 5, "seed": True}),
+            ("spin winner_index", "post", "/api/spin", {"n": 2, "added_counts": [1, 0], "winner_index": True}),
+            ("generate k", "post", "/api/generate", {"k": True}),
+            ("batch trials", "post", "/api/batch", {"trials": True, "spins_per_trial": 2}),
+            ("batch spins", "post", "/api/batch", {"trials": 1, "spins_per_trial": True}),
+        )
+        for label, method, path, payload in cases:
+            with self.subTest(case=label):
+                r = getattr(self.client, method)(path, json=payload)
+                self.assertEqual(r.status_code, 400, r.text)
+        state = self.client.get("/api/state").json()
+        self.assertEqual([v["name"] for v in state["variables"]], ["A", "B"])
+        self.assertEqual([v["weight"] for v in state["variables"]], [1.0, 3.0])
+        self.assertIsNone(self.server_state().pending)
 
     def test_cookie_session_when_no_header(self):
         c1, c2 = TestClient(web_app.app), TestClient(web_app.app)

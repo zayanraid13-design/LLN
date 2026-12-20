@@ -35,6 +35,36 @@ def simulated(k, n=100, seed=3):
     return variables
 
 
+class TestAutoGenerate(unittest.TestCase):
+    def test_rejects_k_above_limit_before_building_config(self):
+        for raw in (str(engine.MAX_VARIABLES + 1), "999999999999"):
+            with self.subTest(raw=raw):
+                result, out, _ = call(main.auto_generate, inputs=[raw])
+                self.assertIsNone(result)
+                self.assertIn(f"Value must not exceed {engine.MAX_VARIABLES}.", out)
+
+    def test_boundary_k_is_accepted(self):
+        result, out, _ = call(main.auto_generate, inputs=[str(engine.MAX_VARIABLES)])
+        self.assertEqual(len(result), engine.MAX_VARIABLES)
+        self.assertEqual(out, "")
+
+
+class TestChooseN(unittest.TestCase):
+    def test_custom_n_respects_engine_max(self):
+        result, out, _ = call(main.choose_n, inputs=["5", str(engine.MAX_N + 1)])
+        self.assertIsNone(result)
+        self.assertIn(f"Value must not exceed {engine.MAX_N}.", out)
+        result, _, _ = call(main.choose_n, inputs=["5", "100"])
+        self.assertEqual(result, 100)
+
+    def test_preset_choices(self):
+        self.assertEqual(call(main.choose_n, inputs=["1"])[0], 10)
+        self.assertEqual(call(main.choose_n, inputs=["4"])[0], 100000)
+        result, out, _ = call(main.choose_n, inputs=["9"])
+        self.assertIsNone(result)
+        self.assertIn("Invalid choice.", out)
+
+
 class TestNormalizeChoice(unittest.TestCase):
     def test_trims_whitespace_and_trailing_dot_or_paren(self):
         for raw, expected in (
@@ -86,6 +116,14 @@ class TestPromptInt(unittest.TestCase):
         self.assertIsNone(result)
         self.assertIn("Value must be at least 5.", out)
 
+    def test_maximum(self):
+        result, out, _ = call(main.prompt_int, "N: ", inputs=["11"], maximum=10)
+        self.assertIsNone(result)
+        self.assertIn("Value must not exceed 10.", out)
+        result, out, _ = call(main.prompt_int, "N: ", inputs=["10"], maximum=10)
+        self.assertEqual(result, 10)
+        self.assertEqual(out, "")
+
 
 class TestPromptFloat(unittest.TestCase):
     def test_valid_numbers(self):
@@ -129,6 +167,13 @@ class TestBuildWheelCells(unittest.TestCase):
     def test_symbol_overflow_gives_question_mark(self):
         big = [engine.Slice(index=len(main.SYMBOLS), name="x", weight=1.0, start=0.0, end=360.0)]
         self.assertEqual(main.build_wheel_cells(big, True, width=4), ["?"] * 4)
+
+    def test_print_wheel_legend_overflow_uses_question_mark(self):
+        count = len(main.SYMBOLS) + 1
+        slices = engine.calculate_slices(make_vars(count))
+        _, out, _ = call(main.print_wheel_legend, slices, True)
+        self.assertIn("[?]", out)
+        self.assertEqual(out.count("weight 1"), count)
 
 
 class TestRenderFrame(unittest.TestCase):
