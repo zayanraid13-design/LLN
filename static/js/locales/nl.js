@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "Uit",
   "settings.focus.on": "Aan",
   "settings.focus.note": "Toont een eenvoudiger startersweergave in de Playground door geavanceerde bediening en extra resultaten te verbergen. Zet Focusmodus uit voor alle standaard- en A-Level-functies.",
+  "settings.a11yDisclaimer": "Opmerking: de modi voor dyslexie en dyscalculie passen algemene visuele aanpassingen toe en zijn mogelijk niet geschikt voor de lees- of getalverwerkingsbehoeften van iedereen.",
   "settings.highContrast": "Hoog contrast",
   "settings.colorBlind": "Kleurenblindpalet",
   "settings.colorblind": "Kleurzicht",

@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "关闭",
   "settings.focus.on": "开启",
   "settings.focus.note": "在演练场中隐藏高级控件和额外结果，显示更简洁的初学者视图。关闭专注模式即可使用完整的标准和 A-Level 功能。",
+  "settings.a11yDisclaimer": "说明：读写困难和计算困难友好模式会应用通用的视觉调整，可能并不适合每个人的阅读或数字处理需求。",
   "settings.highContrast": "高对比度",
   "settings.colorBlind": "色觉友好配色",
   "settings.colorblind": "色觉",

@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "Desativado",
   "settings.focus.on": "Ativado",
   "settings.focus.note": "Mostra uma vista inicial mais simples no Playground, ocultando os controlos avançados e os resultados extra. Desative o modo de concentração para usar todas as funções padrão e de A-Level.",
+  "settings.a11yDisclaimer": "Nota: os modos para dislexia e discalculia aplicam ajustes visuais gerais e podem não servir para todas as necessidades de leitura ou de processamento de números de cada pessoa.",
   "settings.highContrast": "Alto contraste",
   "settings.colorBlind": "Paleta para daltonismo",
   "settings.colorblind": "Visão de cor",

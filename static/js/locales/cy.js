@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "Diffodd",
   "settings.focus.on": "Ymlaen",
   "settings.focus.note": "Mae hyn yn dangos golwg symlach i ddechreuwyr yn y Maes Chwarae drwy guddio rheolyddion uwch a chanlyniadau ychwanegol. Diffoddwch y modd ffocws i ddefnyddio'r set lawn o nodweddion safonol a lefel A.",
+  "settings.a11yDisclaimer": "Nodyn: Mae'r moddau sy'n addas ar gyfer dyslecsia a dyscalculia yn gwneud addasiadau gweledol cyffredinol ac efallai na fyddant yn addas ar gyfer holl anghenion darllen neu brosesu rhifau pob unigolyn.",
   "settings.highContrast": "Cyferbyniad Uchel",
   "settings.colorBlind": "Palet lliw-ddall",
   "settings.colorblind": "Gweledigaeth Lliw",

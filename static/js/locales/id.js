@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "Mati",
   "settings.focus.on": "Nyala",
   "settings.focus.note": "Menampilkan tampilan pemula yang lebih sederhana di Playground dengan menyembunyikan kontrol lanjutan dan hasil tambahan. Matikan Mode fokus untuk memakai semua fitur standar dan A-Level.",
+  "settings.a11yDisclaimer": "Catatan: Mode ramah disleksia dan diskalkulia menerapkan penyesuaian visual umum dan mungkin tidak cocok untuk setiap kebutuhan membaca atau memproses angka seseorang.",
   "settings.highContrast": "Kontras tinggi",
   "settings.colorBlind": "Palet buta warna",
   "settings.colorblind": "Penglihatan warna",

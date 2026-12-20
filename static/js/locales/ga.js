@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "Múch",
   "settings.focus.on": "Ar siúl",
   "settings.focus.note": "Taispeánann sé seo amharc níos simplí do thosaitheoirí sa Chlós Súgartha trí rialuithe casta agus torthaí breise a cheilt. Múch an Mód Fócas chun an tsraith iomlán de ghnéithe caighdeánacha agus A-Leibhéil a úsáid.",
+  "settings.a11yDisclaimer": "Nóta: Cuireann na modhanna atá oiriúnach do dhysleicse agus do dhíchomhairleacht coigeartuithe amhairc ginearálta i bhfeidhm, agus b'fhéidir nach mbeidh siad oiriúnach do riachtanais léitheoireachta nó próiseála uimhreacha gach duine aonair.",
   "settings.highContrast": "Ardchodarsnacht",
   "settings.colorBlind": "Pailéad dall ar dhathanna",
   "settings.colorblind": "Radharc dathanna",

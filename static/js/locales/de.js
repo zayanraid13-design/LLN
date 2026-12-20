@@ -36,6 +36,7 @@ const locale = {
   "settings.focus.off": "Aus",
   "settings.focus.on": "An",
   "settings.focus.note": "Zeigt im Playground eine einfachere Ansicht für Einsteiger, indem erweiterte Steuerelemente und zusätzliche Ergebnisse ausgeblendet werden. Schalte den Fokusmodus aus, um alle Standard- und A-Level-Funktionen zu nutzen.",
+  "settings.a11yDisclaimer": "Hinweis: Die Modi für Legasthenie und Dyskalkulie nehmen allgemeine visuelle Anpassungen vor und eignen sich möglicherweise nicht für alle Lese- oder Zahlenverarbeitungsbedürfnisse einer Person.",
   "settings.highContrast": "Hoher Kontrast",
   "settings.colorBlind": "Farbenblindheits-Palette",
   "settings.colorblind": "Farbsehen",

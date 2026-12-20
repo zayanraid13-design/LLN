@@ -45,6 +45,7 @@ const locale = {
   "settings.focus.off": "Wył.",
   "settings.focus.on": "Wł.",
   "settings.focus.note": "Pokazuje prostszy widok dla początkujących w Playgroundzie: ukrywa zaawansowane elementy sterujące i dodatkowe wyniki. Wyłącz tryb skupienia, aby używać pełnego zestawu funkcji standardowych i A-Level.",
+  "settings.a11yDisclaimer": "Uwaga: tryby przyjazne dla dysleksji i dyskalkulii stosują ogólne dostosowania wizualne i mogą nie odpowiadać potrzebom czytania lub przetwarzania liczb każdej osoby.",
   "settings.highContrast": "Wysoki kontrast",
   "settings.colorBlind": "Paleta dla daltonistów",
   "settings.colorblind": "Widzenie barw",
