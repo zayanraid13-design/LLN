@@ -119,6 +119,7 @@ const locale = {
   "questions.topics": "Tematy",
   "questions.title": "Sprawdź się",
   "questions.make": "Utwórz pytanie dla poziomu {level}",
+  "questions.progress": "{correct}/{total} poprawnych na poziomie {level}",
   "questions.allTopics": "Wszystkie tematy",
   "questions.selected": "Wybrano: {count}",
   "questions.answer": "Twoja odpowiedź",
@@ -883,9 +884,9 @@ const locale = {
   "privacy.clearSuccess": "Usunięto zapisane dane przeglądarki.",
   "privacy.s4.tag": "04 · Hosting i zasoby zewnętrzne",
   "privacy.s4.title": "Hosting, infrastruktura i zasoby zewnętrzne",
-  "privacy.s4.p1": "Projekt jest skonfigurowany dla Cloudflare Pages. Nie ma konfiguracji GitHub Pages. Publiczna strona jest udostępniana jako pliki statyczne.",
+  "privacy.s4.p1": "Projekt jest skonfigurowany dla Cloudflare Workers / Pages. Nie ma konfiguracji GitHub Pages. Publiczna strona jest udostępniana jako pliki statyczne.",
   "privacy.s4.p2": "Dostawcy hostingu mogą przetwarzać standardowe dane infrastrukturalne. Mogą one obejmować adresy IP, szczegóły żądań i znaczniki czasu. Używają ich do bezpieczeństwa i dostarczania treści. To jest oddzielne od zbierania danych przez aplikację.",
-  "privacy.s4.li1": "Cloudflare Pages może przetwarzać standardowe dane żądań, takie jak adres IP, informacje o przeglądarce i znaczniki czasu. Używa ich do dostarczania treści i bezpieczeństwa. To nie jest zbieranie danych przez aplikację.",
+  "privacy.s4.li1": "Cloudflare Workers / Pages może przetwarzać standardowe dane żądań, takie jak adres IP, informacje o przeglądarce i znaczniki czasu. Używa ich do dostarczania treści i bezpieczeństwa. To nie jest zbieranie danych przez aplikację.",
   "privacy.s4.li2": "Czcionki systemowe: strona używa czcionek zainstalowanych na Twoim urządzeniu. Nie kontaktuje się z serwisem czcionek.",
   "privacy.s4.li3": "Chart.js 4.4.1 jest dołączony do aplikacji i wczytuje się z tej strony. Strona nie wysyła żądań do zewnętrznych CDN ani zewnętrznych zasobów aplikacji. Może pobierać własne pliki z tego samego źródła. Lokalna tabela zastępcza pojawia się, jeśli wykres nie może się wczytać.",
   "privacy.s5.tag": "05 · Pakiet offline",
@@ -957,6 +958,7 @@ const locale = {
   "download.checksum.verified": "Suma kontrolna wczytana z tej witryny.",
   "download.checksum.unavailable": "Nie udało się wczytać sumy kontrolnej z tej witryny. Użyj linku do pliku wydania poniżej.",
   "download.checksum.fallback": "Jeśli suma kontrolna nie wczyta się z tej witryny, pobierz plik sumy kontrolnej ze strony wydań:",
-  "download.checksum.fallbackLink": "Pobierz LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Pobierz LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Jak sprawdzić skrót SHA-256 w terminalu"
 };
 export default locale;

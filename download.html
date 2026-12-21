@@ -88,6 +88,11 @@
         <p data-i18n="download.checksum.fallback">If the checksum does not load from this site, get the checksum file from the release page:</p>
         <a id="checksumFallbackLink" href="https://github.com/zayanraid13-design/LLN/releases/latest/download/LLN-Offline.zip.sha256" rel="noopener" data-i18n="download.checksum.fallbackLink">Download LLN-Offline.zip.sha256</a>
       </div>
+      <details class="checksum-tip" id="checksumTip">
+        <summary data-i18n="download.checksum.tipTitle">How to check the SHA-256 hash in a terminal</summary>
+        <p class="checksum-tip-row"><span class="checksum-tip-label" data-i18n="download.setup.windowsTitle">Windows</span> <code>certutil -hashfile LLN-Offline.zip SHA256</code></p>
+        <p class="checksum-tip-row"><span class="checksum-tip-label" data-i18n="download.setup.unixTitle">macOS and Linux</span> <code>shasum -a 256 LLN-Offline.zip</code></p>
+      </details>
     </article>
   </section>
 

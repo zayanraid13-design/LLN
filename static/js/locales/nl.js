@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "Onderwerpen",
   "questions.title": "Test jezelf",
   "questions.make": "Maak een vraag voor mij in {level}",
+  "questions.progress": "{correct}/{total} goed in {level}",
   "questions.allTopics": "Alle onderwerpen",
   "questions.selected": "{count} geselecteerd",
   "questions.answer": "Jouw antwoord",
@@ -898,9 +899,9 @@ const locale = {
   "privacy.clearSuccess": "Opgeslagen browsergegevens gewist.",
   "privacy.s4.tag": "04 · Hosting en externe bestanden",
   "privacy.s4.title": "Hosting, infrastructuur en externe bestanden",
-  "privacy.s4.p1": "Het project is ingesteld voor Cloudflare Pages. Er is geen GitHub Pages-configuratie. De publieke site wordt als statische bestanden aangeboden.",
+  "privacy.s4.p1": "Het project is ingesteld voor Cloudflare Workers / Pages. Er is geen GitHub Pages-configuratie. De publieke site wordt als statische bestanden aangeboden.",
   "privacy.s4.p2": "Hostingproviders kunnen standaard infrastructuurgegevens verwerken. Dit kan IP-adressen, aanvraagdetails en tijdstippen omvatten. Ze gebruiken deze gegevens voor beveiliging en contentlevering. Dit staat los van gegevensverzameling op applicatieniveau.",
-  "privacy.s4.li1": "Cloudflare Pages kan standaard aanvraaggegevens verwerken, zoals IP-adres, browsergegevens en tijdstippen. Dit wordt gebruikt voor contentlevering en beveiliging. Dit is geen gegevensverzameling op applicatieniveau.",
+  "privacy.s4.li1": "Cloudflare Workers / Pages kan standaard aanvraaggegevens verwerken, zoals IP-adres, browsergegevens en tijdstippen. Dit wordt gebruikt voor contentlevering en beveiliging. Dit is geen gegevensverzameling op applicatieniveau.",
   "privacy.s4.li2": "Systeemlettertypen: de site gebruikt lettertypen die al op je apparaat zijn geïnstalleerd. De site neemt geen contact op met een lettertypendienst.",
   "privacy.s4.li3": "Chart.js 4.4.1 is bij de app gebundeld en wordt vanaf deze site geladen. De site vraagt geen CDN's van derden of externe app-bestanden aan. De site kan zijn eigen bestanden van dezelfde oorsprong opvragen. Een lokale tabelweergave verschijnt als de grafiek niet kan worden geladen.",
   "privacy.s5.tag": "05 · Offlinepakket",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "Controlesom geladen van deze site.",
   "download.checksum.unavailable": "De controlesom kon niet van deze site worden geladen. Gebruik de link naar het releasebestand hieronder.",
   "download.checksum.fallback": "Als de controlesom niet van deze site wordt geladen, haal je het controlesombestand van de releasepagina:",
-  "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 downloaden"
+  "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 downloaden",
+  "download.checksum.tipTitle": "SHA-256-hash controleren in een terminal"
 };
 export default locale;

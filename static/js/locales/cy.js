@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "Pynciau",
   "questions.title": "Profi Eich Hun",
   "questions.make": "Gwnewch gwestiwn i mi yn {level}",
+  "questions.progress": "{correct}/{total} yn iawn yn {level}",
   "questions.allTopics": "Pob pwnc",
   "questions.selected": "{count} wedi'u dewis",
   "questions.answer": "Eich ateb",
@@ -898,9 +899,9 @@ const locale = {
   "privacy.clearSuccess": "Cliriwyd data'r porwr a gadwyd.",
   "privacy.s4.tag": "04 · Gwesteio ac asedau allanol",
   "privacy.s4.title": "Gwesteio, seilwaith ac asedau allanol",
-  "privacy.s4.p1": "Mae'r prosiect wedi'i osod ar gyfer Cloudflare Pages. Nid oes cyfluniad GitHub Pages. Mae'r wefan gyhoeddus yn cael ei gwasanaethu fel ffeiliau statig.",
+  "privacy.s4.p1": "Mae'r prosiect wedi'i osod ar gyfer Cloudflare Workers / Pages. Nid oes cyfluniad GitHub Pages. Mae'r wefan gyhoeddus yn cael ei gwasanaethu fel ffeiliau statig.",
   "privacy.s4.p2": "Gall darparwyr gwesteio brosesu data seilwaith safonol. Gall hyn gynnwys cyfeiriadau IP, manylion ceisiadau a stampiau amser. Maent yn defnyddio'r data hwn ar gyfer diogelwch a chyflwyno cynnwys. Mae hyn ar wahân i gasglu data ar lefel yr ap.",
-  "privacy.s4.li1": "Gall Cloudflare Pages brosesu data cais safonol, fel cyfeiriad IP, manylion y porwr a stampiau amser. Mae'n defnyddio hyn ar gyfer cyflwyno cynnwys a diogelwch. Nid yw hyn yn gasglu data ar lefel yr ap.",
+  "privacy.s4.li1": "Gall Cloudflare Workers / Pages brosesu data cais safonol, fel cyfeiriad IP, manylion y porwr a stampiau amser. Mae'n defnyddio hyn ar gyfer cyflwyno cynnwys a diogelwch. Nid yw hyn yn gasglu data ar lefel yr ap.",
   "privacy.s4.li2": "Ffontiau system: mae'r wefan yn defnyddio ffontiau sydd eisoes wedi'u gosod ar eich dyfais. Nid yw'n cysylltu â gwasanaeth ffontiau.",
   "privacy.s4.li3": "Mae Chart.js 4.4.1 yn dod gyda'r ap ac yn llwytho o'r wefan hon. Nid yw'r wefan yn gofyn am CDNau trydydd-partïol nac asedau ap allanol. Gall ofyn am ei ffeiliau ei hun o'r un tarddiad. Mae tabl lleol wrth gefn yn ymddangos os na ellir llwytho'r siart.",
   "privacy.s5.tag": "05 · Pecyn all-lein",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "Llwythwyd y swm gwirio o'r safle hwn.",
   "download.checksum.unavailable": "Nid oedd yn bosibl llwytho'r swm gwirio o'r safle hwn. Defnyddiwch y ddolen ased rhyddhau isod.",
   "download.checksum.fallback": "Os nad yw'r swm gwirio yn llwytho o'r safle hwn, ewch i'r ffeil swm gwirio ar y dudalen ryddhau:",
-  "download.checksum.fallbackLink": "Lawrlwytho LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Lawrlwytho LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Sut i wirio hash SHA-256 mewn terfynell"
 };
 export default locale;

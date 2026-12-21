@@ -180,6 +180,7 @@ export const TRANSLATIONS = {
     "questions.make": "Make a question for me in {level}",
     "questions.allTopics": "All topics",
     "questions.selected": "{count} selected",
+    "questions.progress": "{correct}/{total} correct in {level}",
     "questions.answer": "Your answer",
     "questions.empty": "Enter an answer before submitting.",
     "questions.format.fraction": "Enter a fraction like 3/10.",
@@ -350,6 +351,7 @@ export const TRANSLATIONS = {
     "questions.make": "Crear una pregunta de {level}",
     "questions.allTopics": "Todos los temas",
     "questions.selected": "{count} seleccionados",
+    "questions.progress": "{correct}/{total} correctas en {level}",
     "questions.answer": "Tu respuesta",
     "questions.empty": "Escribe una respuesta antes de enviarla.",
     "questions.format.fraction": "Escribe una fracción, por ejemplo, 3/10.",
@@ -433,7 +435,7 @@ export const TRANSLATIONS = {
   },
   "fr": {
     "settings.title": "Paramètres", "settings.close": "Fermer les paramètres", "settings.tab.display": "Affichage", "settings.tab.audio": "Audio", "settings.theme": "Thème", "settings.sfxShort": "Sons", "settings.languageSearch": "Rechercher une langue", "settings.keyboardGroup": "Raccourcis clavier", "settings.motionGroup": "Mouvements réduits", "settings.toggle.brown": "Activer le bruit brun", "settings.toggle.wind": "Activer la brise douce", "settings.toggle.fire": "Activer le crépitement du feu", "settings.toggle.rain": "Activer la pluie", "settings.toggle.waves": "Activer les vagues douces", "settings.volume.brown": "Volume du bruit brun", "settings.volume.wind": "Volume de la brise douce", "settings.volume.fire": "Volume du crépitement du feu", "settings.volume.rain": "Volume de la pluie", "settings.volume.waves": "Volume des vagues douces", "settings.presetName": "Nom du préréglage d’ambiance", "settings.light": "Clair", "settings.dark": "Sombre", "settings.focus": "Mode concentration", "settings.focus.off": "Désactivé", "settings.focus.on": "Activé", "settings.focus.note": "Affiche une vue simplifiée pour débuter dans le Playground en masquant les commandes avancées et les résultats supplémentaires. Désactivez le mode concentration pour accéder à toutes les fonctions standard et de niveau A.", "settings.a11yDisclaimer": "Remarque : les modes adaptés à la dyslexie et à la dyscalculie appliquent des ajustements visuels généraux et peuvent ne pas convenir à tous les besoins de lecture ou de traitement des nombres de chaque personne.", "settings.highContrast": "Contraste élevé", "settings.colorBlind": "Palette adaptée au daltonisme", "settings.colorblind": "Vision des couleurs", "settings.colorblind.default": "Standard", "settings.colorblind.deuteranopia": "Rouge-Vert (Deutéranopie / Protanopie)", "settings.colorblind.tritanopia": "Bleu-Jaune (Tritanopie)", "settings.colorblind.monochrome": "Monochrome à contraste élevé", "settings.reducedMotion": "Mouvements réduits", "settings.cursor": "Curseur personnalisé", "settings.keyboardShortcuts": "Raccourcis clavier", "settings.auto": "Auto", "settings.on": "Activé", "settings.off": "Désactivé", "settings.show": "Afficher", "settings.hide": "Masquer", "settings.language": "Langue", "settings.sfx": "Effets sonores", "settings.sfx.toggle": "Activer les effets sonores", "settings.sfx.volume": "Volume des effets sonores", "settings.ambience": "Ambiance sonore", "settings.brown": "Bruit brun", "settings.wind": "Brise douce", "settings.fire": "Crépitement du feu", "settings.rain": "Pluie", "settings.waves": "Vagues douces", "settings.channel": "Volume : {name}", "settings.presets": "Préréglages d’ambiance", "settings.savePreset": "Enregistrer le préréglage", "settings.closeAudio": "Fermer les paramètres audio", "settings.shortcuts": "Raccourcis clavier", "settings.dismiss": "Fermer", "settings.languageChanged": "Langue changée : {language}.", "settings.preset.empty": "Aucun préréglage d’ambiance enregistré.", "settings.error.webAudio": "Web Audio n’est pas pris en charge ici.", "settings.error.webAudioBrowser": "Web Audio n’est pas pris en charge par ce navigateur.", "settings.error.audioStorage": "Impossible d’enregistrer le préréglage : le stockage du navigateur est plein.", "settings.error.needChannel": "Activez au moins un canal d’ambiance avant d’enregistrer un préréglage.", "settings.error.maxPresets": "Vous pouvez enregistrer au maximum 50 préréglages d’ambiance.", "settings.preset.saved": "Préréglage d’ambiance « {name} » enregistré", "settings.preset.deleted": "« {name} » supprimé", "settings.channel.one": "canal", "settings.channel.many": "canaux",
-    "nav.home": "Accueil", "nav.guide": "Guide", "nav.test": "S’entraîner", "nav.settings": "Paramètres", "nav.keys": "?Raccourcis", "nav.menuLln": "LGN", "nav.menuMc": "Monte-Carlo", "nav.playground": "Laboratoire LLN →", "nav.playgroundTitle": "Ouvrir le laboratoire (touche M)", "common.close": "Fermer", "common.backToTop": "Retour en haut", "common.save": "Enregistrer", "common.submit": "Envoyer", "common.search": "Rechercher", "common.workingOut": "Solution", "questions.level": "Niveau de la question", "questions.topics": "Thèmes", "questions.title": "À vous de jouer", "questions.make": "Créer une question de niveau {level}", "questions.allTopics": "Tous les thèmes", "questions.selected": "{count} sélectionnés", "questions.answer": "Votre réponse", "questions.empty": "Saisissez une réponse avant de l’envoyer.", "questions.format.fraction": "Saisissez une fraction, par exemple 3/10.", "questions.format.decimal": "Saisissez un nombre décimal sans signe %.", "questions.format.percentage": "Saisissez un pourcentage sans signe %.", "questions.format.whole": "Saisissez un entier, sans décimales.", "questions.format.rounded": "Saisissez un nombre décimal arrondi comme demandé.", "questions.format.roundedList": "Saisissez des valeurs séparées par des virgules et arrondies comme demandé.", "questions.format.explanation": "Répondez en une phrase claire.", "questions.format.retry": "Vérifiez le format demandé et réessayez.", "questions.correct": "Bravo, c’est exact ! Voulez-vous essayer <button type=\"button\" class=\"q-next-link\" id=\"nextQuestionLink\">une autre question ?</button>", "questions.wrong": "Bonne tentative, mais la réponse était {answer}", "questions.next": "une autre question ?", "questions.level.ks3": "KS3", "questions.level.gcse-foundation": "GCSE : niveau de base", "questions.level.gcse-higher": "GCSE : niveau avancé", "questions.level.a-level": "A-Level", "questions.topic.theoretical-fraction": "Probabilité théorique", "questions.topic.expected-count": "Effectif attendu", "questions.topic.relative-frequency": "Fréquence relative", "questions.topic.law-explanation": "Court terme et long terme (loi des grands nombres)", "questions.topic.foundation-relative-frequency": "Fréquence relative (%)", "questions.topic.expected": "Effectif attendu", "questions.topic.combined-batches": "Échantillons regroupés", "questions.topic.predict-batch": "Prévoir à partir d’échantillons", "questions.topic.weighted-spinner": "Résultats pondérés", "questions.topic.reliability": "Taille et fiabilité de l’échantillon", "questions.topic.gap-vs-frequency": "Écart d’effectif et de fréquence", "questions.topic.streak-independence": "Séries et indépendance", "questions.topic.proportion-band": "Intervalle d’échantillonnage à 95 %", "questions.topic.sample-scaling": "Échelle de l’échantillon (1/√n)", "questions.topic.binomial-regime": "Régime binomial (n·min(p,1−p) ≥ 25)", "questions.topic.mean-se": "Erreur-type de la moyenne (σ/√n)",
+    "nav.home": "Accueil", "nav.guide": "Guide", "nav.test": "S’entraîner", "nav.settings": "Paramètres", "nav.keys": "?Raccourcis", "nav.menuLln": "LGN", "nav.menuMc": "Monte-Carlo", "nav.playground": "Laboratoire LLN →", "nav.playgroundTitle": "Ouvrir le laboratoire (touche M)", "common.close": "Fermer", "common.backToTop": "Retour en haut", "common.save": "Enregistrer", "common.submit": "Envoyer", "common.search": "Rechercher", "common.workingOut": "Solution", "questions.level": "Niveau de la question", "questions.topics": "Thèmes", "questions.title": "À vous de jouer", "questions.make": "Créer une question de niveau {level}", "questions.allTopics": "Tous les thèmes", "questions.selected": "{count} sélectionnés", "questions.progress": "{correct}/{total} bonnes réponses en {level}", "questions.answer": "Votre réponse", "questions.empty": "Saisissez une réponse avant de l’envoyer.", "questions.format.fraction": "Saisissez une fraction, par exemple 3/10.", "questions.format.decimal": "Saisissez un nombre décimal sans signe %.", "questions.format.percentage": "Saisissez un pourcentage sans signe %.", "questions.format.whole": "Saisissez un entier, sans décimales.", "questions.format.rounded": "Saisissez un nombre décimal arrondi comme demandé.", "questions.format.roundedList": "Saisissez des valeurs séparées par des virgules et arrondies comme demandé.", "questions.format.explanation": "Répondez en une phrase claire.", "questions.format.retry": "Vérifiez le format demandé et réessayez.", "questions.correct": "Bravo, c’est exact ! Voulez-vous essayer <button type=\"button\" class=\"q-next-link\" id=\"nextQuestionLink\">une autre question ?</button>", "questions.wrong": "Bonne tentative, mais la réponse était {answer}", "questions.next": "une autre question ?", "questions.level.ks3": "KS3", "questions.level.gcse-foundation": "GCSE : niveau de base", "questions.level.gcse-higher": "GCSE : niveau avancé", "questions.level.a-level": "A-Level", "questions.topic.theoretical-fraction": "Probabilité théorique", "questions.topic.expected-count": "Effectif attendu", "questions.topic.relative-frequency": "Fréquence relative", "questions.topic.law-explanation": "Court terme et long terme (loi des grands nombres)", "questions.topic.foundation-relative-frequency": "Fréquence relative (%)", "questions.topic.expected": "Effectif attendu", "questions.topic.combined-batches": "Échantillons regroupés", "questions.topic.predict-batch": "Prévoir à partir d’échantillons", "questions.topic.weighted-spinner": "Résultats pondérés", "questions.topic.reliability": "Taille et fiabilité de l’échantillon", "questions.topic.gap-vs-frequency": "Écart d’effectif et de fréquence", "questions.topic.streak-independence": "Séries et indépendance", "questions.topic.proportion-band": "Intervalle d’échantillonnage à 95 %", "questions.topic.sample-scaling": "Échelle de l’échantillon (1/√n)", "questions.topic.binomial-regime": "Régime binomial (n·min(p,1−p) ≥ 25)", "questions.topic.mean-se": "Erreur-type de la moyenne (σ/√n)",
     "home.subtitle": "Accueil", "home.eyebrow": "Simulateur de probabilités", "home.title": "Simulateurs de la loi des grands nombres et de Monte-Carlo", "home.lead": "Deux laboratoires interactifs : explorez la <strong>loi des grands nombres</strong> avec des roues pondérées, des pièces et des dés, ou estimez π et des aires par <strong>simulation de Monte-Carlo</strong>.", "home.mode1": "Mode 1 · Loi des grands nombres", "home.llnTitle": "Loi des grands nombres (LGN)", "home.llnDesc": "Faites tourner des roues pondérées, lancez des pièces et des dés pour comparer la fréquence expérimentale à la probabilité théorique. Les bandes d’échantillonnage à 95 % montrent la variation normale et la comparaison par séries exécute des essais indépendants en parallèle.", "home.llnFeature1": "Roues, pièces et dés pondérés avec préréglages et poids personnalisés", "home.llnFeature2": "Intervalles d’échantillonnage à 95 % qui se resserrent avec le nombre d’essais", "home.llnFeature3": "Comparaison de séries indépendantes", "home.openPlayground": "Ouvrir le laboratoire LLN →", "home.readLln": "Lire le guide LLN", "home.mode2": "Mode 2 · Monte-Carlo", "home.mcTitle": "Simulations de Monte-Carlo", "home.mcDesc": "Estimez π, des intégrales et des probabilités géométriques à partir d’échantillons aléatoires, et observez la baisse de l’erreur lorsque les échantillons augmentent.", "home.mcFeature1": "Estimation de π à partir de points aléatoires dans un carré", "home.mcFeature2": "Intégration Monte-Carlo des aires sous les courbes", "home.mcFeature3": "Aiguille de Buffon et marches aléatoires", "home.mcFeature4": "Convergence de l’erreur d’estimation en 1/√n", "home.openMc": "Ouvrir le laboratoire Monte-Carlo →", "home.readMc": "Lire le guide Monte-Carlo", "home.testFooter": "Entraînez-vous avec des questions KS3, GCSE et A-Level.", "home.settings": "Paramètres", "home.test": "À vous de jouer →", "questions.documentTitle": "À vous de jouer : Simulateur de probabilités", "settings.preset.load": "Charger le préréglage d’ambiance : {name}", "settings.preset.delete": "Supprimer {name}", "settings.preset.noMatch": "Aucune langue trouvée.", "settings.preset.none": "Aucun préréglage enregistré.", "settings.webAudioUnsupported": "Web Audio n’est pas pris en charge par ce navigateur.", "settings.webAudioWarning": "Web Audio n’est pas pris en charge ici.", "settings.needChannel": "Activez au moins un canal d’ambiance avant d’enregistrer un préréglage.", "settings.maxPresets": "Vous pouvez enregistrer au maximum 50 préréglages.", "settings.storageFull": "Impossible d’enregistrer le préréglage : le stockage du navigateur est plein.", "settings.saved": "Préréglage « {name} » enregistré", "settings.deleted": "« {name} » supprimé", "settings.preset.default": "Ambiance {number}", "help.title": "Raccourcis clavier", "help.close": "Fermer les raccourcis clavier", "help.settings": "<kbd>#</kbd> / <kbd>Shift+3</kbd> Paramètres", "help.keys": "<kbd>?</kbd> Raccourcis clavier", "help.escape": "<kbd>Échap</kbd> Fermer la fenêtre", "home.documentTitle": "Simulateur de probabilités : Accueil", "lln.documentTitle": "Loi des grands nombres : Guide du simulateur de probabilités", "lln.goPlayground": "Aller au laboratoire LLN"
   }
 };
@@ -1122,9 +1124,9 @@ Object.assign(TRANSLATIONS.en, {
   'privacy.clearSuccess':'Saved browser data cleared.',
   'privacy.s4.tag':'04 · Hosting and external assets',
   'privacy.s4.title':'Hosting, infrastructure and external assets',
-  'privacy.s4.p1':'The project is set up for Cloudflare Pages. There is no GitHub Pages configuration. The public site is served as static files.',
+  'privacy.s4.p1':'The project is set up for Cloudflare Workers / Pages. There is no GitHub Pages configuration. The public site is served as static files.',
   'privacy.s4.p2':'Hosting providers may process standard infrastructure data. This can include IP addresses, request details and timestamps. They use this data for security and content delivery. This is separate from app-level data collection.',
-  'privacy.s4.li1':'Cloudflare Pages may process standard request data, such as IP address, browser details and timestamps. It uses this for content delivery and security. This is not app-level data collection.',
+  'privacy.s4.li1':'Cloudflare Workers / Pages may process standard request data, such as IP address, browser details and timestamps. It uses this for content delivery and security. This is not app-level data collection.',
   'privacy.s4.li2':'System fonts: the site uses fonts already installed on your device. It does not contact a font service.',
   'privacy.s4.li3':'Chart.js 4.4.1 is bundled with the app and loads from this site. The site does not request third-party CDNs or external application assets. It may request its own files from the same origin. A local table fallback appears if the chart cannot load.',
   'privacy.s5.tag':'05 · Offline package',
@@ -1190,9 +1192,9 @@ Object.assign(TRANSLATIONS.es, {
   'privacy.clearSuccess':'Datos guardados del navegador borrados.',
   'privacy.s4.tag':'04 · Alojamiento y recursos externos',
   'privacy.s4.title':'Alojamiento, infraestructura y recursos externos',
-  'privacy.s4.p1':'El proyecto está configurado para Cloudflare Pages. No hay configuración de GitHub Pages. El sitio público se sirve como archivos estáticos.',
+  'privacy.s4.p1':'El proyecto está configurado para Cloudflare Workers / Pages. No hay configuración de GitHub Pages. El sitio público se sirve como archivos estáticos.',
   'privacy.s4.p2':'Los proveedores de alojamiento pueden procesar datos de infraestructura estándar. Pueden incluir direcciones IP, datos de las peticiones y marcas de tiempo. Usan estos datos para seguridad y entrega de contenido. Esto es distinto de la recogida de datos de la aplicación.',
-  'privacy.s4.li1':'Cloudflare Pages puede procesar datos estándar de las peticiones, como la dirección IP, los datos del navegador y las marcas de tiempo. Los usa para entregar contenido y mantener la seguridad. No es recogida de datos de la aplicación.',
+  'privacy.s4.li1':'Cloudflare Workers / Pages puede procesar datos estándar de las peticiones, como la dirección IP, los datos del navegador y las marcas de tiempo. Los usa para entregar contenido y mantener la seguridad. No es recogida de datos de la aplicación.',
   'privacy.s4.li2':'Fuentes del sistema: el sitio usa fuentes ya instaladas en tu dispositivo. No contacta con ningún servicio de fuentes.',
   'privacy.s4.li3':'Chart.js 4.4.1 está incluido en la aplicación y se carga desde este sitio. El sitio no solicita CDN de terceros ni recursos externos de la aplicación. Puede solicitar sus propios archivos del mismo origen. Si el gráfico no se puede cargar, aparece una tabla local como alternativa.',
   'privacy.s5.tag':'05 · Paquete sin conexión',
@@ -1258,9 +1260,9 @@ Object.assign(TRANSLATIONS.fr, {
   'privacy.clearSuccess':'Données du navigateur effacées.',
   'privacy.s4.tag':'04 · Hébergement et ressources externes',
   'privacy.s4.title':'Hébergement, infrastructure et ressources externes',
-  'privacy.s4.p1':'Le projet est configuré pour Cloudflare Pages. Il n’y a pas de configuration GitHub Pages. Le site public est servi sous forme de fichiers statiques.',
+  'privacy.s4.p1':'Le projet est configuré pour Cloudflare Workers / Pages. Il n’y a pas de configuration GitHub Pages. Le site public est servi sous forme de fichiers statiques.',
   'privacy.s4.p2':'Les hébergeurs peuvent traiter des données d’infrastructure standard. Celles-ci peuvent inclure des adresses IP, des détails de requête et des horodatages. Ils utilisent ces données pour la sécurité et la diffusion de contenu. Cela est distinct de la collecte de données par l’application.',
-  'privacy.s4.li1':'Cloudflare Pages peut traiter des données standard de requête, comme l’adresse IP, les informations du navigateur et les horodatages. Il les utilise pour diffuser le contenu et assurer la sécurité. Ce n’est pas une collecte de données de l’application.',
+  'privacy.s4.li1':'Cloudflare Workers / Pages peut traiter des données standard de requête, comme l’adresse IP, les informations du navigateur et les horodatages. Il les utilise pour diffuser le contenu et assurer la sécurité. Ce n’est pas une collecte de données de l’application.',
   'privacy.s4.li2':'Polices système : le site utilise des polices déjà installées sur votre appareil. Il ne contacte aucun service de polices.',
   'privacy.s4.li3':'Chart.js 4.4.1 est intégré à l’application et se charge depuis ce site. Le site ne demande aucun CDN tiers ni aucune ressource externe de l’application. Il peut demander ses propres fichiers depuis la même origine. Un tableau local de secours s’affiche si le graphique ne peut pas se charger.',
   'privacy.s5.tag':'05 · Paquet hors ligne',
@@ -1430,6 +1432,7 @@ Object.assign(TRANSLATIONS, { tr: {
   "questions.make": "{level} düzeyinde bana soru oluştur",
   "questions.allTopics": "Tüm konular",
   "questions.selected": "{count} seçili",
+    "questions.progress": "{level} düzeyinde {correct}/{total} doğru",
   "questions.answer": "Cevabınız",
   "questions.empty": "Göndermeden önce bir cevap girin.",
   "questions.format.fraction": "3/10 gibi bir kesir girin.",
@@ -2230,9 +2233,9 @@ Object.assign(TRANSLATIONS, { tr: {
   "privacy.clearSuccess": "Kayıtlı tarayıcı verileri temizlendi.",
   "privacy.s4.tag": "04 · Barındırma ve harici varlıklar",
   "privacy.s4.title": "Barındırma, altyapı ve harici varlıklar",
-  "privacy.s4.p1": "Proje Cloudflare Pages için yapılandırılmıştır. GitHub Pages yapılandırması yoktur. Genel site statik dosyalar olarak sunulur.",
+  "privacy.s4.p1": "Proje Cloudflare Workers / Pages için yapılandırılmıştır. GitHub Pages yapılandırması yoktur. Genel site statik dosyalar olarak sunulur.",
   "privacy.s4.p2": "Barındırma sağlayıcıları standart altyapı verilerini işleyebilir. Bunlar IP adresleri, istek ayrıntıları ve zaman damgalarını içerebilir. Bu verileri güvenlik ve içerik dağıtımı için kullanırlar. Bu, uygulama düzeyindeki veri toplamadan ayrıdır.",
-  "privacy.s4.li1": "Cloudflare Pages, IP adresi, tarayıcı ayrıntıları ve zaman damgaları gibi standart istek verilerini işleyebilir. Bunları içerik dağıtımı ve güvenlik için kullanır. Bu, uygulama düzeyinde veri toplama değildir.",
+  "privacy.s4.li1": "Cloudflare Workers / Pages, IP adresi, tarayıcı ayrıntıları ve zaman damgaları gibi standart istek verilerini işleyebilir. Bunları içerik dağıtımı ve güvenlik için kullanır. Bu, uygulama düzeyinde veri toplama değildir.",
   "privacy.s4.li2": "Sistem yazı tipleri: site cihazınızda zaten yüklü yazı tiplerini kullanır. Bir yazı tipi hizmetiyle iletişim kurmaz.",
   "privacy.s4.li3": "Chart.js 4.4.1 uygulamayla birlikte gelir ve bu siteden yüklenir. Site üçüncü taraf CDN veya harici uygulama varlığı istemez. Kendi dosyalarını aynı kaynaktan isteyebilir. Grafik yüklenemezse yerel bir tablo yedeği görünür.",
   "privacy.s5.tag": "05 · Çevrimdışı paket",
@@ -2351,6 +2354,7 @@ Object.assign(TRANSLATIONS, { el: {
   "questions.make": "Δημιούργησε μια ερώτηση για μένα σε {level}",
   "questions.allTopics": "Όλα τα θέματα",
   "questions.selected": "{count} επιλεγμένα",
+    "questions.progress": "{correct}/{total} σωστές στο {level}",
   "questions.answer": "Η απάντησή σου",
   "questions.empty": "Γράψε μια απάντηση πριν υποβάλεις.",
   "questions.format.fraction": "Γράψε ένα κλάσμα όπως 3/10.",
@@ -3151,9 +3155,9 @@ Object.assign(TRANSLATIONS, { el: {
   "privacy.clearSuccess": "Τα αποθηκευμένα δεδομένα του φυλλομετρητή διαγράφηκαν.",
   "privacy.s4.tag": "04 · Φιλοξενία και εξωτερικοί πόροι",
   "privacy.s4.title": "Φιλοξενία, υποδομή και εξωτερικοί πόροι",
-  "privacy.s4.p1": "Το έργο είναι ρυθμισμένο για Cloudflare Pages. Δεν υπάρχει ρύθμιση για GitHub Pages. Ο δημόσιος ιστότοπος σερβίρεται ως στατικά αρχεία.",
+  "privacy.s4.p1": "Το έργο είναι ρυθμισμένο για Cloudflare Workers / Pages. Δεν υπάρχει ρύθμιση για GitHub Pages. Ο δημόσιος ιστότοπος σερβίρεται ως στατικά αρχεία.",
   "privacy.s4.p2": "Οι πάροχοι φιλοξενίας μπορούν να επεξεργάζονται τυπικά δεδομένα υποδομής. Αυτά μπορεί να περιλαμβάνουν διευθύνσεις IP, στοιχεία αιτημάτων και χρονικές σημάνσεις. Τα χρησιμοποιούν για ασφάλεια και παράδοση περιεχομένου. Αυτό είναι ξεχωριστό από τη συλλογή δεδομένων της εφαρμογής.",
-  "privacy.s4.li1": "Το Cloudflare Pages μπορεί να επεξεργάζεται τυπικά δεδομένα αιτημάτων, όπως διεύθυνση IP, στοιχεία φυλλομετρητή και χρονικές σημάνσεις. Τα χρησιμοποιεί για παράδοση περιεχομένου και ασφάλεια. Αυτό δεν είναι συλλογή δεδομένων της εφαρμογής.",
+  "privacy.s4.li1": "Το Cloudflare Workers / Pages μπορεί να επεξεργάζεται τυπικά δεδομένα αιτημάτων, όπως διεύθυνση IP, στοιχεία φυλλομετρητή και χρονικές σημάνσεις. Τα χρησιμοποιεί για παράδοση περιεχομένου και ασφάλεια. Αυτό δεν είναι συλλογή δεδομένων της εφαρμογής.",
   "privacy.s4.li2": "Γραμματοσειρές συστήματος: ο ιστότοπος χρησιμοποιεί γραμματοσειρές ήδη εγκατεστημένες στη συσκευή σου. Δεν επικοινωνεί με υπηρεσία γραμματοσειρών.",
   "privacy.s4.li3": "Το Chart.js 4.4.1 περιλαμβάνεται στην εφαρμογή και φορτώνεται από αυτόν τον ιστότοπο. Ο ιστότοπος δεν ζητά CDN τρίτων ή εξωτερικούς πόρους της εφαρμογής. Μπορεί να ζητά τα δικά του αρχεία από την ίδια προέλευση. Αν το γράφημα δεν μπορεί να φορτωθεί, εμφανίζεται τοπικός πίνακας ως εναλλακτική.",
   "privacy.s5.tag": "05 · Πακέτο εκτός σύνδεσης",
@@ -3272,6 +3276,7 @@ Object.assign(TRANSLATIONS, { it: {
   "questions.make": "Crea una domanda per me in {level}",
   "questions.allTopics": "Tutti gli argomenti",
   "questions.selected": "{count} selezionati",
+    "questions.progress": "{correct}/{total} corrette in {level}",
   "questions.answer": "La tua risposta",
   "questions.empty": "Inserisci una risposta prima di inviare.",
   "questions.format.fraction": "Inserisci una frazione come 3/10.",
@@ -4072,9 +4077,9 @@ Object.assign(TRANSLATIONS, { it: {
   "privacy.clearSuccess": "Dati salvati del browser cancellati.",
   "privacy.s4.tag": "04 · Hosting e risorse esterne",
   "privacy.s4.title": "Hosting, infrastruttura e risorse esterne",
-  "privacy.s4.p1": "Il progetto è configurato per Cloudflare Pages. Non esiste una configurazione GitHub Pages. Il sito pubblico viene servito come file statici.",
+  "privacy.s4.p1": "Il progetto è configurato per Cloudflare Workers / Pages. Non esiste una configurazione GitHub Pages. Il sito pubblico viene servito come file statici.",
   "privacy.s4.p2": "I fornitori di hosting possono elaborare dati infrastrutturali standard. Possono includere indirizzi IP, dettagli delle richieste e orari. Li usano per sicurezza e distribuzione dei contenuti. Questo è distinto dalla raccolta dati dell’app.",
-  "privacy.s4.li1": "Cloudflare Pages può elaborare dati standard delle richieste, come indirizzo IP, dettagli del browser e orari. Li usa per distribuire contenuti e garantire sicurezza. Non è raccolta dati dell’app.",
+  "privacy.s4.li1": "Cloudflare Workers / Pages può elaborare dati standard delle richieste, come indirizzo IP, dettagli del browser e orari. Li usa per distribuire contenuti e garantire sicurezza. Non è raccolta dati dell’app.",
   "privacy.s4.li2": "Font di sistema: il sito usa font già installati sul tuo dispositivo. Non contatta alcun servizio di font.",
   "privacy.s4.li3": "Chart.js 4.4.1 è incluso nell’app e si carica da questo sito. Il sito non richiede CDN di terzi né risorse esterne dell’app. Può richiedere i propri file dalla stessa origine. Una tabella locale di riserva appare se il grafico non può essere caricato.",
   "privacy.s5.tag": "05 · Pacchetto offline",
@@ -4134,7 +4139,8 @@ Object.assign(TRANSLATIONS.en, {
   'download.checksum.verified': 'Checksum loaded from this site.',
   'download.checksum.unavailable': 'The checksum could not be loaded from this site. Use the release asset link below.',
   'download.checksum.fallback': 'If the checksum does not load from this site, get the checksum file from the release page:',
-  'download.checksum.fallbackLink': 'Download LLN-Offline.zip.sha256'
+  'download.checksum.fallbackLink': 'Download LLN-Offline.zip.sha256',
+  'download.checksum.tipTitle': 'How to check the SHA-256 hash in a terminal'
 });
 Object.assign(TRANSLATIONS.es, {
   "nav.download": "Descarga sin conexión",
@@ -4166,7 +4172,8 @@ Object.assign(TRANSLATIONS.es, {
   "download.checksum.verified": "Suma de comprobación cargada desde este sitio.",
   "download.checksum.unavailable": "No se pudo cargar la suma de comprobación desde este sitio. Usa el enlace al archivo de la versión que aparece abajo.",
   "download.checksum.fallback": "Si la suma de comprobación no se carga desde este sitio, obtén el archivo de suma de comprobación desde la página de versiones:",
-  "download.checksum.fallbackLink": "Descargar LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Descargar LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Cómo comprobar el hash SHA-256 en una terminal"
 });
 Object.assign(TRANSLATIONS.fr, {
   "nav.download": "Téléchargement hors ligne",
@@ -4198,7 +4205,8 @@ Object.assign(TRANSLATIONS.fr, {
   "download.checksum.verified": "Somme de contrôle chargée depuis ce site.",
   "download.checksum.unavailable": "Impossible de charger la somme de contrôle depuis ce site. Utilisez le lien vers la ressource de version ci-dessous.",
   "download.checksum.fallback": "Si la somme de contrôle ne se charge pas depuis ce site, obtenez le fichier de somme de contrôle depuis la page des versions :",
-  "download.checksum.fallbackLink": "Télécharger LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Télécharger LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Comment vérifier l’empreinte SHA-256 dans un terminal"
 });
 Object.assign(TRANSLATIONS.tr, {
   "nav.download": "Çevrimdışı İndirme",
@@ -4230,7 +4238,8 @@ Object.assign(TRANSLATIONS.tr, {
   "download.checksum.verified": "Sağlama toplamı bu siteden yüklendi.",
   "download.checksum.unavailable": "Sağlama toplamı bu siteden yüklenemedi. Aşağıdaki sürüm varlığı bağlantısını kullanın.",
   "download.checksum.fallback": "Sağlama toplamı bu siteden yüklenmezse sağlama toplamı dosyasını sürümler sayfasından alın:",
-  "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 dosyasını indir"
+  "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 dosyasını indir",
+  "download.checksum.tipTitle": "SHA-256 özetini terminalde nasıl doğrularsınız"
 });
 Object.assign(TRANSLATIONS.el, {
   "nav.download": "Λήψη εκτός σύνδεσης",
@@ -4262,7 +4271,8 @@ Object.assign(TRANSLATIONS.el, {
   "download.checksum.verified": "Το άθροισμα ελέγχου φορτώθηκε από αυτόν τον ιστότοπο.",
   "download.checksum.unavailable": "Δεν ήταν δυνατή η φόρτωση του αθροίσματος ελέγχου από αυτόν τον ιστότοπο. Χρησιμοποίησε τον σύνδεσμο πόρου έκδοσης παρακάτω.",
   "download.checksum.fallback": "Αν το άθροισμα ελέγχου δεν φορτωθεί από αυτόν τον ιστότοπο, πάρε το αρχείο αθροίσματος ελέγχου από τη σελίδα εκδόσεων:",
-  "download.checksum.fallbackLink": "Λήψη LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Λήψη LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Πώς να ελέγξετε τον κατακερματισμό SHA-256 σε τερματικό"
 });
 Object.assign(TRANSLATIONS.it, {
   "nav.download": "Download offline",
@@ -4294,7 +4304,8 @@ Object.assign(TRANSLATIONS.it, {
   "download.checksum.verified": "Checksum caricato da questo sito.",
   "download.checksum.unavailable": "Impossibile caricare il checksum da questo sito. Usa il link alla risorsa di rilascio qui sotto.",
   "download.checksum.fallback": "Se il checksum non si carica da questo sito, scarica il file del checksum dalla pagina delle versioni:",
-  "download.checksum.fallbackLink": "Scarica LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Scarica LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Come verificare l’hash SHA-256 nel terminale"
 });
 Object.assign(TRANSLATIONS, { de, pt, nl, zh, pl, ru, hi, ur, syl, ar, id, si, ga, cy });
 const RTL_LANGS = new Set(['ur', 'ar']);

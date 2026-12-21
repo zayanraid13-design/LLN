@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "Topik",
   "questions.title": "Uji Diri",
   "questions.make": "Buatkan soal untuk saya di {level}",
+  "questions.progress": "{correct}/{total} benar di {level}",
   "questions.allTopics": "Semua topik",
   "questions.selected": "{count} dipilih",
   "questions.answer": "Jawaban Anda",
@@ -898,9 +899,9 @@ const locale = {
   "privacy.clearSuccess": "Data peramban tersimpan telah dihapus.",
   "privacy.s4.tag": "04 · Hosting dan aset eksternal",
   "privacy.s4.title": "Hosting, infrastruktur, dan aset eksternal",
-  "privacy.s4.p1": "Proyek ini disiapkan untuk Cloudflare Pages. Tidak ada konfigurasi GitHub Pages. Situs publik disajikan sebagai berkas statis.",
+  "privacy.s4.p1": "Proyek ini disiapkan untuk Cloudflare Workers / Pages. Tidak ada konfigurasi GitHub Pages. Situs publik disajikan sebagai berkas statis.",
   "privacy.s4.p2": "Penyedia hosting dapat memproses data infrastruktur standar. Ini dapat mencakup alamat IP, detail permintaan, dan waktu. Mereka memakai data ini untuk keamanan dan pengiriman konten. Ini terpisah dari pengumpulan data tingkat aplikasi.",
-  "privacy.s4.li1": "Cloudflare Pages dapat memproses data permintaan standar, seperti alamat IP, detail peramban, dan waktu. Cloudflare memakainya untuk pengiriman konten dan keamanan. Ini bukan pengumpulan data tingkat aplikasi.",
+  "privacy.s4.li1": "Cloudflare Workers / Pages dapat memproses data permintaan standar, seperti alamat IP, detail peramban, dan waktu. Cloudflare memakainya untuk pengiriman konten dan keamanan. Ini bukan pengumpulan data tingkat aplikasi.",
   "privacy.s4.li2": "Font sistem: situs memakai font yang sudah terpasang di perangkat Anda. Situs tidak menghubungi layanan font.",
   "privacy.s4.li3": "Chart.js 4.4.1 disertakan dalam aplikasi dan dimuat dari situs ini. Situs tidak meminta CDN pihak ketiga atau berkas aplikasi eksternal. Situs dapat meminta berkasnya sendiri dari sumber yang sama. Tabel lokal cadangan muncul jika grafik tidak dapat dimuat.",
   "privacy.s5.tag": "05 · Paket offline",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "Checksum dimuat dari situs ini.",
   "download.checksum.unavailable": "Checksum tidak dapat dimuat dari situs ini. Gunakan tautan aset rilis di bawah.",
   "download.checksum.fallback": "Jika checksum tidak dimuat dari situs ini, ambil berkas checksum dari halaman rilis:",
-  "download.checksum.fallbackLink": "Unduh LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Unduh LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Cara cek hash SHA-256 di terminal"
 };
 export default locale;

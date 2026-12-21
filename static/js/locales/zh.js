@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "主题",
   "questions.title": "自我测试",
   "questions.make": "为我出一道 {level} 题目",
+  "questions.progress": "{level} 答对 {correct}/{total}",
   "questions.allTopics": "全部主题",
   "questions.selected": "已选 {count} 个",
   "questions.answer": "你的答案",
@@ -898,9 +899,9 @@ const locale = {
   "privacy.clearSuccess": "已清除浏览器已保存数据。",
   "privacy.s4.tag": "04 · 托管与外部资源",
   "privacy.s4.title": "托管、基础设施与外部资源",
-  "privacy.s4.p1": "本项目为 Cloudflare Pages 配置。没有 GitHub Pages 配置。公开站点以静态文件形式提供。",
+  "privacy.s4.p1": "本项目为 Cloudflare Workers / Pages 配置。没有 GitHub Pages 配置。公开站点以静态文件形式提供。",
   "privacy.s4.p2": "托管服务商可能会处理标准基础设施数据。这可能包括 IP 地址、请求详情和时间戳。他们将这些数据用于安全和内容分发。这与应用级数据收集不同。",
-  "privacy.s4.li1": "Cloudflare Pages 可能会处理标准请求数据，例如 IP 地址、浏览器详情和时间戳。它将这些数据用于内容分发和安全保障。这不属于应用级数据收集。",
+  "privacy.s4.li1": "Cloudflare Workers / Pages 可能会处理标准请求数据，例如 IP 地址、浏览器详情和时间戳。它将这些数据用于内容分发和安全保障。这不属于应用级数据收集。",
   "privacy.s4.li2": "系统字体：站点使用你设备上已安装的字体。它不会联系字体服务。",
   "privacy.s4.li3": "Chart.js 4.4.1 已随应用一起打包，并从本站加载。本站不请求第三方 CDN 或外部应用资源。它可能会从同一来源请求本站自己的文件。如果图表无法加载，会显示本地表格作为备选。",
   "privacy.s5.tag": "05 · 离线包",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "已从本站加载校验和。",
   "download.checksum.unavailable": "无法从本站加载校验和。请使用下方的发布资源链接。",
   "download.checksum.fallback": "如果无法从本站加载校验和，请从发布页面获取校验和文件：",
-  "download.checksum.fallbackLink": "下载 LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "下载 LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "如何在终端中检查 SHA-256 哈希"
 };
 export default locale;

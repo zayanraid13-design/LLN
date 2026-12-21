@@ -297,7 +297,11 @@ h1.brand-title{font-size:18px}
 .q-topic-btn{border:1px solid var(--border2);border-radius:999px;background:var(--surface2);color:var(--ink);padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s}
 .q-topic-btn:hover{background:var(--overlay)}
 .q-topic-btn[aria-pressed="true"]{border-color:var(--gold);}
+.q-make-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #makeQuestionBtn{align-self:flex-start}
+.q-progress{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);font-size:13px;font-weight:600;line-height:1.3}
+.q-progress[hidden]{display:none}
+.q-progress.is-strong{border-color:var(--gold);color:var(--gold)}
 #questionArea{display:flex;flex-direction:column;gap:14px;padding-top:12px;border-top:1px solid var(--border)}
 #questionPrompt{margin:0;font-size:16.5px;line-height:1.7;color:var(--ink);font-weight:600}
 .q-input-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -410,6 +414,12 @@ h1.brand-title{font-size:18px}
 .checksum-fallback p{margin:0 0 6px}
 .checksum-fallback a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .checksum-fallback a:hover{color:var(--gold)}
+.checksum-tip{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.checksum-tip summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--cyan)}
+.checksum-tip summary:hover{color:var(--gold)}
+.checksum-tip-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 0;font-size:13px;color:var(--muted)}
+.checksum-tip-label{font-weight:600;color:var(--muted)}
+.checksum-tip code{padding:6px 9px;border-radius:8px;background:var(--surface2);border:1px solid var(--border2);font-family:ui-monospace,"JetBrains Mono","Cascadia Code",monospace;font-size:12.5px;color:var(--ink);direction:ltr;unicode-bidi:isolate;user-select:all}
 
 /* ============ RTL MIRRORING ============ */
 :root[dir="rtl"] .steps > li{padding:2px 42px 2px 0}

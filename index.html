@@ -23,6 +23,21 @@
     </a>
     <div class="spacer"></div>
     <div class="top-controls">
+      <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle" aria-current="page"><span data-i18n="nav.home">Home</span></a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="llnMenu" data-i18n="nav.menuLln">LLN</button>
+        <div class="nav-dropdown-menu" id="llnMenu" role="menu" hidden>
+          <a class="nav-dropdown-item" role="menuitem" href="./lln.html" title="Open the Law of Large Numbers guide" data-i18n="nav.llnGuide" data-i18n-title="nav.llnGuideTitle">LLN Guide</a>
+          <a class="nav-dropdown-item" role="menuitem" href="./playground.html" title="Open the LLN Playground" data-i18n="nav.llnPlayground" data-i18n-title="nav.llnPlaygroundTitle">LLN Playground</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="mcMenu" data-i18n="nav.menuMc">Monte Carlo</button>
+        <div class="nav-dropdown-menu" id="mcMenu" role="menu" hidden>
+          <a class="nav-dropdown-item" role="menuitem" href="./montecarlo-guide.html" title="Open the Monte Carlo guide" data-i18n="nav.mcGuide" data-i18n-title="nav.mcGuideTitle">Monte Carlo Guide</a>
+          <a class="nav-dropdown-item" role="menuitem" href="./montecarlo.html" title="Open the Monte Carlo Lab" data-i18n="nav.mcLab" data-i18n-title="nav.mcLabTitle">Monte Carlo Lab</a>
+        </div>
+      </div>
       <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself" data-i18n-title="nav.test"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
       <a class="nav-link" id="offlineDownloadLink" href="./download.html" title="Download the offline package" data-i18n="nav.download" data-i18n-title="nav.downloadTitle">Offline Download</a>
       <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>

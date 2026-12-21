@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "الموضوعات",
   "questions.title": "اختبر نفسك",
   "questions.make": "أنشئ لي سؤالاً في {level}",
+  "questions.progress": "{correct}/{total} صحيحة في {level}",
   "questions.allTopics": "كل الموضوعات",
   "questions.selected": "{count} محدد",
   "questions.answer": "إجابتك",
@@ -893,9 +894,9 @@ const locale = {
   "privacy.clearSuccess": "تم مسح بيانات المتصفح المحفوظة.",
   "privacy.s4.tag": "04 · الاستضافة والموارد الخارجية",
   "privacy.s4.title": "الاستضافة والبنية التحتية والموارد الخارجية",
-  "privacy.s4.p1": "المشروع مهيأ لـ Cloudflare Pages. لا توجد تهيئة لـ GitHub Pages. يُقدَّم الموقع العام كملفات ثابتة.",
+  "privacy.s4.p1": "المشروع مهيأ لـ Cloudflare Workers / Pages. لا توجد تهيئة لـ GitHub Pages. يُقدَّم الموقع العام كملفات ثابتة.",
   "privacy.s4.p2": "قد يعالج مزودو الاستضافة بيانات بنية تحتية قياسية. يمكن أن تشمل عناوين IP وتفاصيل الطلبات والأوقات. يستخدمونها للأمان وتوصيل المحتوى. هذا منفصل عن جمع بيانات التطبيق.",
-  "privacy.s4.li1": "قد تعالج Cloudflare Pages بيانات الطلبات القياسية، مثل عنوان IP وتفاصيل المتصفح والأوقات. تستخدمها لتوصيل المحتوى والأمان. هذا ليس جمعاً لبيانات التطبيق.",
+  "privacy.s4.li1": "قد تعالج Cloudflare Workers / Pages بيانات الطلبات القياسية، مثل عنوان IP وتفاصيل المتصفح والأوقات. تستخدمها لتوصيل المحتوى والأمان. هذا ليس جمعاً لبيانات التطبيق.",
   "privacy.s4.li2": "خطوط النظام: يستخدم الموقع خطوطاً مثبتة بالفعل على جهازك. لا يتصل بخدمة خطوط.",
   "privacy.s4.li3": "Chart.js 4.4.1 مضمّن في التطبيق ويُحمَّل من هذا الموقع. لا يطلب الموقع شبكات CDN تابعة لجهات خارجية ولا ملفات تطبيق خارجية. قد يطلب ملفاته الخاصة من المصدر نفسه. يظهر جدول محلي بديل إذا تعذّر تحميل المخطط.",
   "privacy.s5.tag": "05 · حزمة عدم الاتصال",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "تم تحميل البصمة من هذا الموقع.",
   "download.checksum.unavailable": "تعذّر تحميل البصمة من هذا الموقع. استخدم رابط ملف الإصدار أدناه.",
   "download.checksum.fallback": "إذا لم تُحمَّل البصمة من هذا الموقع، فاحصل على ملف البصمة من صفحة الإصدارات:",
-  "download.checksum.fallbackLink": "تنزيل LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "تنزيل LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "كيفية التحقق من تجزئة SHA-256 في الطرفية"
 };
 export default locale;

@@ -25,6 +25,8 @@ HTML_PAGES = (
     "privacy.html",
     "download.html",
 )
+# Google Search Console verification file. It is static text, not an app page.
+GOOGLE_VERIFICATION_FILE = "googleca8d77acc16729dc.html"
 ZIP_URL = "https://github.com/zayanraid13-design/LLN/releases/latest/download/LLN-Offline.zip"
 RELEASES_URL = "https://github.com/zayanraid13-design/LLN/releases/latest"
 CHECKSUM_FALLBACK_URL = (
@@ -148,9 +150,10 @@ class TestDownloadPageAndIntegration(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = {name: _parse_page(name) for name in HTML_PAGES}
 
-    def test_exactly_eight_root_html_pages_exist(self):
+    def test_root_html_pages_match_expected_list(self):
         found = sorted(path.name for path in ROOT.glob("*.html"))
-        self.assertEqual(found, sorted(HTML_PAGES))
+        expected = sorted((*HTML_PAGES, GOOGLE_VERIFICATION_FILE))
+        self.assertEqual(found, expected)
 
     def test_every_page_has_offline_download_nav_link(self):
         for name in HTML_PAGES:

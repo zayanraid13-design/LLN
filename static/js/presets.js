@@ -67,7 +67,7 @@ export function cpRead(){
 export function cpRender(rows){
   els.cpRows.innerHTML = rows.map((r, i) =>
     '<div class="cp-row"><span class="dot pd' + (i % 8) + '"></span>' +
-    '<div class="emoji-input-wrap cp-name-wrap"><input class="field cp-name" type="text" maxlength="28" value="' + esc(r.name) + '" placeholder="' + esc(t('pg.slicePlaceholder', { n: i + 1 })) + '" autocomplete="off" spellcheck="false" aria-label="' + esc(t('pg.sliceNameAria', { n: i + 1 })) + '"><button type="button" class="btn ghost emoji-trigger" aria-label="' + esc(t('common.insertEmoji')) + '" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>' +
+    '<div class="emoji-input-wrap cp-name-wrap"><input class="field cp-name" type="text" maxlength="28" value="' + esc(r.name) + '" placeholder="' + esc(t('pg.slicePlaceholder', { n: i + 1 })) + '" autocomplete="off" spellcheck="false" aria-label="' + esc(t('pg.sliceNameAria', { n: i + 1 })) + '"><button type="button" class="btn ghost emoji-trigger" aria-label="' + esc(t('common.insertEmoji')) + '" title="' + esc(t('common.insertEmoji')) + '" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>' +
     '<input class="field num cp-weight" type="number" min="0" step="0.5" inputmode="decimal" value="' + esc(r.weight) + '" aria-label="' + esc(t('pg.sliceWeightAria', { n: i + 1 })) + '">' +
     '<button type="button" class="icon-btn cp-rm"' + (rows.length <= 2 ? ' disabled' : '') + ' title="' + esc(t('pg.removeSlice')) + '" aria-label="' + esc(t('pg.removeSliceAria', { n: i + 1 })) + '">×</button></div>').join('');
 }

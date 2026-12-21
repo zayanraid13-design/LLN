@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "Temas",
   "questions.title": "Teste os seus conhecimentos",
   "questions.make": "Criar uma pergunta de {level} para mim",
+  "questions.progress": "{correct}/{total} corretas em {level}",
   "questions.allTopics": "Todos os temas",
   "questions.selected": "{count} selecionados",
   "questions.answer": "A sua resposta",
@@ -825,9 +826,9 @@ const locale = {
   "privacy.clearSuccess": "Dados guardados do navegador limpos.",
   "privacy.s4.tag": "04 · Alojamento e recursos externos",
   "privacy.s4.title": "Alojamento, infraestrutura e recursos externos",
-  "privacy.s4.p1": "O projeto está configurado para a Cloudflare Pages. Não existe configuração do GitHub Pages. O site público é servido como ficheiros estáticos.",
+  "privacy.s4.p1": "O projeto está configurado para a Cloudflare Workers / Pages. Não existe configuração do GitHub Pages. O site público é servido como ficheiros estáticos.",
   "privacy.s4.p2": "Os fornecedores de alojamento podem processar dados de infraestrutura padrão. Estes podem incluir endereços IP, detalhes dos pedidos e datas/horas. Usam-nos para segurança e entrega de conteúdos. Isto é separado da recolha de dados da aplicação.",
-  "privacy.s4.li1": "A Cloudflare Pages pode processar dados padrão dos pedidos, como endereço IP, detalhes do navegador e datas/horas. Usa-os para entrega de conteúdos e segurança. Isto não é recolha de dados da aplicação.",
+  "privacy.s4.li1": "A Cloudflare Workers / Pages pode processar dados padrão dos pedidos, como endereço IP, detalhes do navegador e datas/horas. Usa-os para entrega de conteúdos e segurança. Isto não é recolha de dados da aplicação.",
   "privacy.s4.li2": "Fontes do sistema: o site usa fontes já instaladas no seu dispositivo. Não contacta nenhum serviço de fontes.",
   "privacy.s4.li3": "O Chart.js 4.4.1 está incluído na aplicação e carrega a partir deste site. O site não faz pedidos a CDN de terceiros nem a recursos externos da aplicação. Pode pedir os seus próprios ficheiros à mesma origem. Aparece uma tabela local de reserva se o gráfico não puder carregar.",
   "privacy.s5.tag": "05 · Pacote offline",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "Soma de verificação carregada a partir deste site.",
   "download.checksum.unavailable": "Não foi possível carregar a soma de verificação a partir deste site. Utilize a ligação ao ficheiro do lançamento abaixo.",
   "download.checksum.fallback": "Se a soma de verificação não carregar a partir deste site, obtenha o ficheiro de verificação na página de lançamentos:",
-  "download.checksum.fallbackLink": "Transferir LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Transferir LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Como verificar o hash SHA-256 no terminal"
 };
 export default locale;

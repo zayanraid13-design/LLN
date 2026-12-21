@@ -110,6 +110,7 @@ const locale = {
   "questions.topics": "Themen",
   "questions.title": "Selbsttest",
   "questions.make": "Erstelle eine Frage für {level}",
+  "questions.progress": "{correct}/{total} richtig in {level}",
   "questions.allTopics": "Alle Themen",
   "questions.selected": "{count} ausgewählt",
   "questions.answer": "Deine Antwort",
@@ -898,9 +899,9 @@ const locale = {
   "privacy.clearSuccess": "Gespeicherte Browserdaten gelöscht.",
   "privacy.s4.tag": "04 · Hosting und externe Ressourcen",
   "privacy.s4.title": "Hosting, Infrastruktur und externe Ressourcen",
-  "privacy.s4.p1": "Das Projekt ist für Cloudflare Pages eingerichtet. Es gibt keine GitHub-Pages-Konfiguration. Die öffentliche Website wird als statische Dateien bereitgestellt.",
+  "privacy.s4.p1": "Das Projekt ist für Cloudflare Workers / Pages eingerichtet. Es gibt keine GitHub-Pages-Konfiguration. Die öffentliche Website wird als statische Dateien bereitgestellt.",
   "privacy.s4.p2": "Hosting-Anbieter können standardmäßige Infrastrukturdaten verarbeiten. Dazu können IP-Adressen, Anfragedetails und Zeitstempel gehören. Sie nutzen diese Daten für Sicherheit und Inhaltsauslieferung. Das ist getrennt von der Datenerfassung auf Anwendungsebene.",
-  "privacy.s4.li1": "Cloudflare Pages kann standardmäßige Anfragedaten wie IP-Adresse, Browserdetails und Zeitstempel verarbeiten. Das wird für Inhaltsauslieferung und Sicherheit genutzt. Das ist keine Datenerfassung auf Anwendungsebene.",
+  "privacy.s4.li1": "Cloudflare Workers / Pages kann standardmäßige Anfragedaten wie IP-Adresse, Browserdetails und Zeitstempel verarbeiten. Das wird für Inhaltsauslieferung und Sicherheit genutzt. Das ist keine Datenerfassung auf Anwendungsebene.",
   "privacy.s4.li2": "Systemschriften: Die Website nutzt Schriften, die bereits auf deinem Gerät installiert sind. Sie kontaktiert keinen Schriftdienst.",
   "privacy.s4.li3": "Chart.js 4.4.1 ist in die App eingebunden und wird von dieser Website geladen. Die Website fordert keine CDNs von Drittanbietern und keine externen App-Dateien an. Sie kann ihre eigenen Dateien von derselben Herkunft anfordern. Eine lokale Tabellenansicht erscheint als Ersatz, wenn das Diagramm nicht geladen werden kann.",
   "privacy.s5.tag": "05 · Offline-Paket",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "Prüfsumme von dieser Website geladen.",
   "download.checksum.unavailable": "Die Prüfsumme konnte nicht von dieser Website geladen werden. Nutze den Link zur Release-Datei unten.",
   "download.checksum.fallback": "Wenn die Prüfsumme nicht von dieser Website geladen wird, lade die Prüfsummendatei von der Release-Seite:",
-  "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 herunterladen"
+  "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 herunterladen",
+  "download.checksum.tipTitle": "SHA-256-Hash im Terminal prüfen"
 };
 export default locale;

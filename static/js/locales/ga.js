@@ -96,6 +96,7 @@ const locale = {
   "questions.topics": "Ábhair",
   "questions.title": "Tástáil Thú Féin",
   "questions.make": "Déan ceist dom i {level}",
+  "questions.progress": "{correct}/{total} ceart i {level}",
   "questions.allTopics": "Gach ábhar",
   "questions.selected": "{count} roghnaithe",
   "questions.answer": "Do fhreagra",
@@ -898,9 +899,9 @@ const locale = {
   "privacy.clearSuccess": "Glanadh sonraí sábháilte an bhrabhsálaí.",
   "privacy.s4.tag": "04 · Óstáil agus sócmhainní seachtracha",
   "privacy.s4.title": "Óstáil, bonneagar agus sócmhainní seachtracha",
-  "privacy.s4.p1": "Tá an tionscadal socraithe do Cloudflare Pages. Níl aon chumraíocht GitHub Pages ann. Seirbheáiltear an suíomh poiblí mar chomhaid statacha.",
+  "privacy.s4.p1": "Tá an tionscadal socraithe do Cloudflare Workers / Pages. Níl aon chumraíocht GitHub Pages ann. Seirbheáiltear an suíomh poiblí mar chomhaid statacha.",
   "privacy.s4.p2": "Féadfaidh soláthraithe óstála sonraí bonneagair chaighdeánacha a phróiseáil. D'fhéadfadh seolta IP, sonraí iarratais agus stampaí ama a bheith san áireamh. Úsáideann siad na sonraí seo le haghaidh slándála agus seachadta ábhair. Tá sé seo ar leithligh ó bhailiú sonraí ar leibhéal na haipe.",
-  "privacy.s4.li1": "Féadfaidh Cloudflare Pages sonraí iarratais chaighdeánacha a phróiseáil, mar sheoladh IP, sonraí an bhrabhsálaí agus stampaí ama. Úsáidtear é seo le haghaidh seachadta ábhair agus slándála. Ní bailiú sonraí ar leibhéal na haipe é seo.",
+  "privacy.s4.li1": "Féadfaidh Cloudflare Workers / Pages sonraí iarratais chaighdeánacha a phróiseáil, mar sheoladh IP, sonraí an bhrabhsálaí agus stampaí ama. Úsáidtear é seo le haghaidh seachadta ábhair agus slándála. Ní bailiú sonraí ar leibhéal na haipe é seo.",
   "privacy.s4.li2": "Clófhoirne córais: úsáideann an suíomh clófhoirne atá suiteáilte cheana ar do ghléas. Ní dhéanann sé teagmháil le seirbhís chlófhoirne.",
   "privacy.s4.li3": "Tá Chart.js 4.4.1 pacáistithe leis an aip agus luchtaíonn sé ón suíomh seo. Ní iarrann an suíomh CDNanna tríú páirtí ná comhaid aipe sheachtracha. Féadfaidh sé a chuid comhad féin a iarraidh ón bhfoinse chéanna. Taispeántar tábla áitiúil cúltaca mura féidir an chairt a lódáil.",
   "privacy.s5.tag": "05 · Pacáiste as líne",
@@ -947,6 +948,7 @@ const locale = {
   "download.checksum.verified": "Lódáil an seiceam ón suíomh seo.",
   "download.checksum.unavailable": "Níorbh fhéidir an seiceam a lódáil ón suíomh seo. Úsáid an nasc acmhainne eisithe thíos.",
   "download.checksum.fallback": "Mura lódáiltear an seiceam ón suíomh seo, faigh an comhad seiceam ón leathanach eisithe:",
-  "download.checksum.fallbackLink": "Íoslódáil LLN-Offline.zip.sha256"
+  "download.checksum.fallbackLink": "Íoslódáil LLN-Offline.zip.sha256",
+  "download.checksum.tipTitle": "Conas hash SHA-256 a sheiceáil i dteirminéal"
 };
 export default locale;

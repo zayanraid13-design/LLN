@@ -9,6 +9,7 @@ const els = {
   level: $('#questionLevel'),
   topicList: $('#topicList'),
   make: $('#makeQuestionBtn'),
+  progress: $('#questionProgress'),
   area: $('#questionArea'),
   prompt: $('#questionPrompt'),
   form: $('#answerForm'),
@@ -23,6 +24,7 @@ const els = {
 
 const tracker = createQuestionTracker();
 const levelLabel = (level) => t('questions.level.' + level);
+let progressStats = {};
 let currentQuestion = null;
 let answered = false;
 let lastAnswer = '';
@@ -179,11 +181,25 @@ function renderCurrentQuestionForMode(){
 }
 
 function saveSession(){
-  try { sessionStorage.setItem('lln-questions-session', JSON.stringify({ level: els.level.value, topics: [...selectedTopics], tracker: { seen: [...tracker.seen], lastTemplateByLevel: tracker.lastTemplateByLevel, nextIndexByLevel: tracker.nextIndexByLevel }, currentQuestion, answered, lastAnswer, lastCorrect })); } catch (_) {}
+  try { sessionStorage.setItem('lln-questions-session', JSON.stringify({ level: els.level.value, topics: [...selectedTopics], tracker: { seen: [...tracker.seen], lastTemplateByLevel: tracker.lastTemplateByLevel, nextIndexByLevel: tracker.nextIndexByLevel }, progress: progressStats, currentQuestion, answered, lastAnswer, lastCorrect })); } catch (_) {}
 }
 
 function updateMakeButton(){
   els.make.textContent = t('questions.make',{level:levelLabel(els.level.value)}) + (selectedTopics.size ? ` (${t('questions.selected',{count:selectedTopics.size})})` : '');
+}
+
+function renderProgress(){
+  if (!els.progress) return;
+  const stat = progressStats[els.level.value] || { correct: 0, total: 0 };
+  if (!stat.total){
+    els.progress.hidden = true;
+    els.progress.textContent = '';
+    els.progress.classList.remove('is-strong');
+    return;
+  }
+  els.progress.hidden = false;
+  els.progress.textContent = t('questions.progress', { correct: stat.correct, total: stat.total, level: levelLabel(els.level.value) });
+  els.progress.classList.toggle('is-strong', stat.correct === stat.total);
 }
 
 function renderTopics(){
@@ -218,7 +234,7 @@ function statusIcon(correct){
     : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>';
 }
 
-els.level.addEventListener('change', () => { selectedTopics.clear(); renderTopics(); updateMakeButton(); saveSession(); });
+els.level.addEventListener('change', () => { selectedTopics.clear(); renderTopics(); updateMakeButton(); renderProgress(); saveSession(); });
 els.topicList.addEventListener('click', (event) => {
   const button = event.target.closest('[data-topic]');
   if (!button) return;
@@ -265,6 +281,11 @@ els.form.addEventListener('submit', (event) => {
   answered = true;
   lastAnswer = els.answer.value;
   lastCorrect = res.correct;
+  const levelKey = els.level.value;
+  const stat = progressStats[levelKey] || (progressStats[levelKey] = { correct: 0, total: 0 });
+  stat.total++;
+  if (res.correct) stat.correct++;
+  renderProgress();
   els.submit.disabled = true;
   els.answer.readOnly = true;
   els.icon.innerHTML = statusIcon(res.correct);
@@ -303,6 +324,7 @@ document.addEventListener('keydown', (event) => {
 
 renderTopics();
 updateMakeButton();
+renderProgress();
 try {
   const saved = JSON.parse(sessionStorage.getItem('lln-questions-session') || 'null');
   if (saved && typeof saved === 'object' && Object.hasOwn(LEVELS, saved.level)) {
@@ -315,12 +337,22 @@ try {
       Object.assign(tracker.lastTemplateByLevel, saved.tracker.lastTemplateByLevel || {});
       Object.assign(tracker.nextIndexByLevel, saved.tracker.nextIndexByLevel || {});
     }
+    if (saved.progress && typeof saved.progress === 'object'){
+      for (const key of Object.keys(LEVELS)){
+        const stat = saved.progress[key];
+        if (stat && Number.isFinite(stat.correct) && Number.isFinite(stat.total)){
+          const total = Math.max(0, Math.floor(stat.total));
+          progressStats[key] = { correct: Math.min(total, Math.max(0, Math.floor(stat.correct))), total };
+        }
+      }
+    }
     currentQuestion = saved.currentQuestion && typeof saved.currentQuestion === 'object' && typeof saved.currentQuestion.prompt === 'string' && typeof saved.currentQuestion.answerType === 'string' ? saved.currentQuestion : null;
     answered = currentQuestion ? !!saved.answered : false;
     lastAnswer = saved.lastAnswer || '';
     lastCorrect = !!saved.lastCorrect;
     renderTopics();
     updateMakeButton();
+    renderProgress();
     if (currentQuestion) {
       currentQuestion.prompt = english(currentQuestion.promptSource || currentQuestion.prompt);
       currentQuestion.displayAnswer = typeof currentQuestion.displayAnswerSource === 'string' ? english(currentQuestion.displayAnswerSource) : currentQuestion.displayAnswerSource ?? currentQuestion.displayAnswer;
@@ -347,6 +379,7 @@ try {
 window.addEventListener('lln:langchange', () => {
   renderTopics();
   updateMakeButton();
+  renderProgress();
   if (!currentQuestion) return;
   currentQuestion.prompt = english(currentQuestion.promptSource || currentQuestion.prompt);
   currentQuestion.displayAnswer = typeof currentQuestion.displayAnswerSource === 'string' ? english(currentQuestion.displayAnswerSource) : currentQuestion.displayAnswerSource ?? currentQuestion.displayAnswer;
