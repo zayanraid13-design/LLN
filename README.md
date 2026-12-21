@@ -1,5 +1,8 @@
 # Probability Simulator (LLN)
 
+[![Build Offline ZIP & Test](https://github.com/zayanraid13-design/LLN/actions/workflows/release.yml/badge.svg)](https://github.com/zayanraid13-design/LLN/actions/workflows/release.yml)
+
+
 Probability Simulator is a static web app for exploring the Law of Large Numbers and Monte Carlo methods. It includes a weighted probability wheel, live convergence charts, batch trials, a quiz, guided explanations and a Monte Carlo lab. All simulations run in your browser.
 
 The public site is a set of static files. An optional local FastAPI server adds API-backed simulations and session state.
