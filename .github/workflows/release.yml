@@ -1,0 +1,36 @@
+name: Build Offline ZIP & Test
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run test suite
+        run: python3 -m unittest discover -s tests
+
+      - name: Build LLN-Offline.zip
+        run: python3 build_offline.py
+
+      - name: Upload to v1.0.0 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          files: |
+            LLN-Offline.zip
+            LLN-Offline.zip.sha256
