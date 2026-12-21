@@ -255,7 +255,7 @@ export const TRANSLATIONS = {
     "help.settings": "<kbd>#</kbd> / <kbd>Shift+3</kbd> Settings",
     "help.keys": "<kbd>?</kbd> Keyboard shortcuts",
     "help.escape": "<kbd>Esc</kbd> Close dialog",
-    "home.documentTitle": "Probability Simulator: Home",
+    "home.documentTitle": "Zayan's Law of Large Numbers & Monte Carlo Simulator",
     "lln.documentTitle": "Law of Large Numbers: Probability Simulator Guide",
     "nav.playground": "LLN Playground →",
     "nav.playgroundTitle": "Open Playground (press M)",
@@ -478,7 +478,7 @@ Object.assign(TRANSLATIONS.fr, {
 });
 Object.assign(TRANSLATIONS.en, {
   'common.yes':'Yes','common.no':'No','common.cancel':'Cancel','common.insertEmoji':'Insert emoji','common.undoZ':'Undo (Z)','common.dismissNotification':'Dismiss notification','common.dismissTitle':'Dismiss (Esc or Backspace)','common.computing':'Computing…',
-  'brand.title':'Probability Simulator','nav.settingsTitle':'Settings (press #)',
+  'brand.title':"Zayan's Law of Large Numbers & Probability Simulator",'nav.settingsTitle':'Settings (press #)',
   'help.button':'Keyboard shortcuts','help.buttonTitle':'Keyboard shortcuts (press ?)','help.keysLabel':'Keys',
   'help.pg.title':'LLN Playground: Keyboard shortcuts','help.pg.quick':'Quick flip / roll / simulate: ×1, ×10, ×100, ×1,000','help.pg.undo':'Undo last action','help.pg.focus':'Focus and select the custom count field','help.pg.run':'Run the custom count','help.pg.stream':'Start / stop Live stream','help.pg.until':'Run Flip / Roll / Simulate until the condition is met','help.pg.reset':'Press twice to reset all counts to zero','help.pg.batch':'Run Batch Comparison','help.pg.batchClear':'Clear Batch Comparison results','help.pg.clear':'Press twice to clear all variables','help.pg.presets':'Load built-in presets: Fair coin, Biased Coin, Loaded die, Fair die, Traffic light, Long shot','help.pg.make':'Toggle the <b>Make your own</b> custom preset builder','help.pg.esc':'Close this dialog / dismiss the newest notification','help.pg.help':'Open / close this shortcuts list','help.pg.guide':'Open the LLN Guide','help.pg.test':'Open Test Yourself questions','help.pg.home':'Go to Home','help.pg.settings':'Open / close Settings',
   'help.mc.title':'Monte Carlo Lab: Keyboard shortcuts','help.mc.quick':'Quick add +1, +10, +100, +1,000, or +10,000 samples','help.mc.focus':'Focus and select the custom sample count','help.mc.run':'Run samples','help.mc.stream':'Start / pause the live stream','help.mc.skip':'Skip the current animation','help.mc.scale':'Toggle Log X / Linear X','help.mc.reset':'Press twice within 2.5 seconds to reset samples','help.mc.guide':'Open the Monte Carlo Guide','help.mc.test':'Open Test Yourself','help.mc.home':'Go to Home','help.mc.settings':'Open Settings','help.mc.help':'Open this shortcuts dialog','help.mc.esc':'Close a dialog / dismiss the newest toast'
