@@ -65,6 +65,8 @@
   border-radius:4px
 }
 .mc-btn-label{white-space:nowrap}
+.mc-actions .btn{flex:1 1 120px;white-space:normal;flex-wrap:wrap;row-gap:2px}
+.mc-actions .mc-btn-label{white-space:normal;min-width:0;overflow-wrap:anywhere}
 .mc-quick .kbd-hit,.mc-actions .kbd-hit,#mcRunBtn.kbd-hit,#mcSkipBtn.kbd-hit,#mcScaleBtn.kbd-hit{
   box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 35%,transparent)
 }
@@ -89,11 +91,14 @@
   gap:5px;
   min-width:0
 }
+/* Monte Carlo readout labels wrap inside their grid cells (all languages) */
 .mc-readouts span{
   font-size:10px;
   color:var(--muted);
   text-transform:uppercase;
-  letter-spacing:.06em
+  letter-spacing:.06em;
+  overflow-wrap:anywhere;
+  hyphens:auto
 }
 .mc-readouts strong{
   font:600 15px ui-monospace,"JetBrains Mono","Cascadia Code",monospace;

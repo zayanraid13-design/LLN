@@ -14,13 +14,13 @@
 
 /* ============ PAGE BASE (deltas over styles.css) ============ */
 html{scroll-padding-top:calc(var(--topbar-h) + 12px)}
-@media (max-width:860px){.top-controls{flex-wrap:wrap;justify-content:flex-end}}
+@media (max-width:1100px){.topbar-inner .brand{flex:1 1 100%}.topbar-inner>.spacer{display:none}.top-controls{flex:1 1 100%;margin-left:0;flex-wrap:wrap;justify-content:flex-start}}
 body{font-size:15px;line-height:1.6}
 
 /* ============ TOP BAR (deltas) ============ */
 .topbar-inner{max-width:1120px;min-height:calc(var(--topbar-h) - 1px);height:auto;padding-top:6px;padding-bottom:6px}
 .brand{text-decoration:none;color:inherit}
-h1.brand-title{font-size:18px}
+@media (min-width:1401px){h1.brand-title{font-size:18px}}
 .nav-link{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .15s}
 .nav-link:hover{border-color:var(--gold);transform:translateY(-1px)}
 
@@ -258,7 +258,7 @@ h1.brand-title{font-size:18px}
   .hero-actions{flex-direction:column;align-items:stretch}
   .hero-actions .cta-btn{width:100%}
   .mode-tabs{width:100%}
-  .mode-tab{flex:1 1 calc(50% - 4px);padding:9px 10px;font-size:13px}
+  .mode-tab{flex:1 1 auto;padding:9px 10px;font-size:13px}
   .card{padding:16px}
   .math-block{padding:10px 12px;font-size:15px}
   .math-block .eq-tag{float:none;display:block;margin:0 0 2px;padding:0}
@@ -268,6 +268,32 @@ h1.brand-title{font-size:18px}
   .footer-cta{padding:24px 16px}
   .footer-cta .cta-btn{width:100%}
 }
+
+/* Dutch, German and Polish long headings wrap inside the clipped hero box */
+:lang(nl) .hero h2,
+:lang(de) .hero h2,
+:lang(pl) .hero h2{overflow-wrap:anywhere;hyphens:auto}
+/* Chinese, Devanagari, Sinhala, Indonesian, Irish and Welsh headings need taller lines for headline glyph clusters */
+:is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .hero h2,
+:root[data-device="mobile"] :is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .hero h2{line-height:1.45}
+/* Dutch and German long compounds wrap inside card prose */
+:is(:lang(nl), :lang(de)) :is(.card, .card-wide, .privacy-section) :is(p, li, h3, h4, figcaption){overflow-wrap:anywhere;hyphens:auto}
+/* Russian examples chart label stays inside the SVG viewBox */
+:lang(ru) #panelExamples svg text.sv-text-gold[x="446"]{text-anchor:end;transform:translateX(-12px)}
+/* Long 95% band caption in the examples chart stays inside the SVG viewBox in every language (incl. wider dyslexia spacing) */
+#panelExamples svg text[x="108"][y="146"]{letter-spacing:normal;word-spacing:normal;transform:translateX(-2px)}
+/* Welsh examples chart row labels stay inside the SVG viewBox when dyslexia spacing is on */
+:lang(cy) #panelExamples svg text.sv-anchor-end[x="114"]{letter-spacing:normal;word-spacing:normal;transform:translateX(2px)}
+/* Greek examples chart annotation stays inside the SVG viewBox when dyslexia spacing is on */
+:lang(el) #panelExamples svg text.sv-text-magenta[x="220"]{letter-spacing:normal;word-spacing:normal}
+/* Arabic examples chart range label stays inside the SVG viewBox on narrow phones */
+:lang(ar) #panelExamples svg text[x="444"][y="38"]{transform:translateX(-2px)}
+/* Hindi axis tick sits 0.4 units below the learning chart viewBox with the Devanagari font stack */
+:lang(hi) #panelLearn svg text[x="280"][y="174"]{transform:translateY(-1px)}
+/* Chinese, Devanagari, Sinhala, Indonesian, Irish and Welsh dartboard captions stay inside the SVG viewBox */
+:is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) #panelDart svg text[x="175"][y="188"]{transform:translateY(-3px)}
+/* Long translated formula lines wrap inside math blocks instead of scrolling sideways */
+:is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .math-block .math-line{white-space:normal;overflow-wrap:anywhere}
 
 /* ============ REDUCED MOTION ============
    styles.css already collapses every animation/transition duration globally; this block adds what it does not cover
@@ -326,7 +352,7 @@ h1.brand-title{font-size:18px}
 .working-out-steps{margin:0;padding-left:20px;color:var(--ink);font-size:14px;line-height:1.8;display:flex;flex-direction:column;gap:4px}
 
 
-:root[data-device="mobile"] .wrap{padding:16px 16px 32px}:root[data-device="mobile"] .hero{padding:24px 16px}:root[data-device="mobile"] .hero h2{font-size:clamp(1.45rem,7vw,2.2rem);line-height:1.17}:root[data-device="mobile"] .topbar-inner{flex-wrap:wrap;padding:8px 12px}:root[data-device="mobile"] .topbar-inner>.spacer{display:none}:root[data-device="mobile"] .top-controls{flex-wrap:wrap;gap:5px;justify-content:flex-start}:root[data-device="mobile"] .top-controls .nav-link{padding:6px 8px;font-size:11px}:root[data-device="mobile"] .compare-table-wrap{max-width:100%;overflow-x:auto}:root[data-device="mobile"] .compare-table{min-width:520px}:root[data-device="mobile"] .math-block{max-width:100%;overflow-x:auto}:root[data-device="mobile"] .svg-diagram{max-width:100%;overflow:hidden}
+:root[data-device="mobile"] .wrap{padding:16px 16px 32px}:root[data-device="mobile"] .hero{padding:24px 16px}:root[data-device="mobile"] .hero h2{font-size:clamp(1.45rem,7vw,2.2rem);line-height:1.17}:root[data-device="mobile"] .topbar-inner{flex-wrap:wrap;padding:8px 12px}:root[data-device="mobile"] .topbar-inner>.spacer{display:none}:root[data-device="mobile"] .top-controls{flex-wrap:wrap;gap:5px;justify-content:flex-start}:root[data-device="mobile"] .top-controls .nav-link{padding:6px 8px;font-size:11px}:root[data-device="mobile"] .compare-table-wrap{max-width:100%;overflow-x:auto}:root[data-device="mobile"] .compare-table-wrap .compare-table{min-width:520px}:root[data-device="mobile"] .math-block{max-width:100%;overflow-x:auto}:root[data-device="mobile"] .svg-diagram{max-width:100%;overflow:hidden}
 @media(max-width:560px){.q-controls{align-items:stretch}.q-level-select{width:100%;min-width:0}.q-input-wrap{align-items:stretch}.q-input-wrap #submitAnswerBtn{flex:1}.q-topic-list{width:100%}.q-topic-btn{font-size:12px;padding:6px 9px}.footer-cta{align-items:stretch}.footer-cta>*{width:100%}}
 
 /* ============ DYSCALCULIA MODE: EXPLAINER SPACING ============ */
@@ -428,5 +454,6 @@ h1.brand-title{font-size:18px}
 :root[dir="rtl"] .card .steps,:root[dir="rtl"] .card .privacy-keys{padding-right:0}
 :root[dir="rtl"] .trap-list{padding-left:0;padding-right:18px}
 :root[dir="rtl"] .working-out-steps{padding-left:0;padding-right:20px}
+:root[dir="rtl"] .math-block .math-line{white-space:normal;overflow-wrap:anywhere}
 :root[dir="rtl"] .compare-table caption,:root[dir="rtl"] .compare-table thead th:not(.num),:root[dir="rtl"] .compare-table tbody th{text-align:right}
 @media (max-width:560px){:root[dir="rtl"] .steps > li{padding:2px 38px 2px 0}}

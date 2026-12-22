@@ -77,6 +77,25 @@ body{
 .titles{
   min-width:0
 }
+@media (max-width:1100px){
+  .topbar-inner{
+    flex-wrap:wrap;
+    gap:8px
+  }
+  .topbar-inner>.spacer{
+    display:none
+  }
+  .topbar-inner .brand{
+    flex:1 1 100%;
+    min-width:0
+  }
+  .top-controls{
+    flex:1 1 100%;
+    margin-left:0;
+    flex-wrap:wrap;
+    justify-content:flex-start
+  }
+}
 .sound-btn{
   text-decoration:none;
   appearance:none;
@@ -352,9 +371,11 @@ kbd{
 /* ============ PRESETS ============ */
 .preset-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px
 }
+.preset-grid .preset{min-width:0}
+.preset-grid .p-name,.preset-grid .p-desc{overflow-wrap:anywhere}
 .p-dots{
   display:flex;
   gap:3px;
@@ -440,14 +461,16 @@ kbd{
 }
 .list-head,.var-row{
   display:grid;
-  grid-template-columns:14px minmax(0,1fr) 70px 58px 42px 24px;
+  grid-template-columns:14px minmax(0,1fr) 70px 58px 42px 26px;
   gap:6px;
   align-items:center
 }
 .list-head{
   font-size:9.5px;
   text-transform:uppercase;
-  letter-spacing:.1em;
+  letter-spacing:.02em;
+  overflow-wrap:anywhere;
+  hyphens:auto;
   color:var(--faint);
   padding:0 0 2px
 }
@@ -670,6 +693,8 @@ body.spinning:not(.streaming) .spin-btn .btn-spinner{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  flex-wrap:wrap;
+  gap:2px 8px;
   font-size:11px;
   color:var(--muted);
   font-weight:600;
@@ -679,7 +704,8 @@ body.spinning:not(.streaming) .spin-btn .btn-spinner{
   font-size:9.5px;
   color:var(--faint);
   letter-spacing:.06em;
-  white-space:nowrap
+  white-space:normal;
+  overflow-wrap:anywhere
 }
 .quick-row{
   display:grid;
@@ -749,6 +775,7 @@ body.spinning:not(.streaming) .spin-btn .btn-spinner{
 }
 .until-row{
   display:flex;
+  flex-wrap:wrap;
   gap:8px;
   align-items:stretch
 }
@@ -762,8 +789,12 @@ body.spinning:not(.streaming) .spin-btn .btn-spinner{
   text-align:right
 }
 .until-row .btn{
-  flex:0 0 auto;
-  white-space:nowrap
+  flex:0 1 auto;
+  min-width:0;
+  white-space:normal;
+  flex-wrap:wrap;
+  justify-content:center;
+  overflow-wrap:anywhere
 }
 #untilLabel{
   overflow:hidden;
@@ -792,7 +823,8 @@ body.spinning:not(.streaming) .spin-btn .btn-spinner{
   letter-spacing:.08em;
   color:var(--faint);
   font-weight:600;
-  white-space:nowrap
+  white-space:normal;
+  overflow-wrap:anywhere
 }
 .ins-val{
   font-size:13px;
@@ -802,12 +834,13 @@ body.spinning:not(.streaming) .spin-btn .btn-spinner{
   overflow:hidden;
   text-overflow:ellipsis
 }
+#insCurStreak,#insBestStreak{white-space:normal;overflow-wrap:anywhere}
 .ins-sub{
   font-size:10px;
   color:var(--muted);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere
 }
 .ins-recent-row{
   display:flex;
@@ -1045,6 +1078,7 @@ td.num{
 .countbar{
   position:absolute;
   left:4px;
+  max-width:calc(100% - 8px);
   top:18%;
   height:64%;
   border-radius:4px;
@@ -1419,10 +1453,10 @@ noscript .ns{
     gap:8px
   }
   .top-controls{
-    gap:6px
+    gap:4px
   }
   .sound-btn{
-    padding:6px 9px
+    padding:6px 7px
   }
   .seg button{
     padding:5px 8px
@@ -1461,6 +1495,30 @@ noscript .ns{
     height:260px
   }
 }
+/* Narrow phones: stack variable fields and let insight sub-labels wrap instead of truncating */
+@media (max-width:360px){
+  .list-head{display:none}
+  .var-row{
+    grid-template-columns:14px minmax(0,1fr) 58px 48px 38px 26px;
+    grid-template-areas:"dot name name name name remove" "weight weight value value pct pct";
+    row-gap:6px
+  }
+  .var-row>*{min-width:0}
+  .var-row>.dot{grid-area:dot}
+  .var-row>.name-input{grid-area:name}
+  .var-row>.weight-input,.var-row>.var-masked{grid-area:weight}
+  .var-row>.value-input{grid-area:value}
+  .var-row>.var-pct{grid-area:pct}
+  .var-row>.remove{grid-area:remove}
+  body.focus-mode .var-row{
+    grid-template-columns:14px minmax(0,1fr) 58px 38px 26px;
+    grid-template-areas:"dot name name name remove" "weight weight pct pct pct"
+  }
+}
+/* The preset grid, quick-spin row, until row, insight labels and variable table headers above are
+   language-agnostic on purpose: translated labels of any length wrap or shrink inside their cell instead of overflowing. */
+/* Dyscalculia band readout wraps in the two-column insights grid (all languages) */
+:root[data-dyscalculia="on"] #insBand{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
 @media (prefers-reduced-motion: reduce){
   :root[data-rm="auto"] *,:root[data-rm="auto"] *::before,:root[data-rm="auto"] *::after{
     animation-duration:.001s!important;
@@ -1594,7 +1652,7 @@ body.focus-mode #statsCard,body.focus-mode #batchCard,body.focus-mode .seed-row,
   display:none
 }
 body.focus-mode .list-head,body.focus-mode .var-row{
-  grid-template-columns:14px minmax(0,1fr) 70px 42px 24px
+  grid-template-columns:14px minmax(0,1fr) 70px 42px 26px
 }
 .cp-actions{
   display:flex;
@@ -1684,7 +1742,7 @@ body.spinning:not(.streaming) .spin-btn svg{
 .emoji-empty{margin:10px 2px 2px;color:var(--muted);font-size:12px}
 .emoji-empty[hidden]{display:none}
 
-:root[data-device="mobile"] .app{grid-template-columns:minmax(0,1fr);padding:12px 10px 24px;gap:12px}:root[data-device="mobile"] .sidebar{position:static;max-height:none;overflow:visible}:root[data-device="mobile"] .viz-row{grid-template-columns:minmax(0,1fr);gap:12px}:root[data-device="mobile"] .topbar-inner{flex-wrap:wrap;padding:8px 12px}:root[data-device="mobile"] .topbar-inner .spacer{display:none}:root[data-device="mobile"] .top-controls{flex-wrap:wrap;gap:5px;justify-content:flex-end}:root[data-device="mobile"] .top-controls .nav-link{padding:6px 8px;font-size:12px}:root[data-device="mobile"] .card-body{padding:10px 12px 12px}:root[data-device="mobile"] .card-head{padding:11px 12px 0}:root[data-device="mobile"] .table-wrap{max-width:100%;overflow-x:auto}:root[data-device="mobile"] table{min-width:600px}:root[data-device="mobile"] canvas{max-width:100%}
+:root[data-device="mobile"] .app{grid-template-columns:minmax(0,1fr);padding:12px 10px 24px;gap:12px}:root[data-device="mobile"] .sidebar{position:static;max-height:none;overflow:visible}:root[data-device="mobile"] .viz-row{grid-template-columns:minmax(0,1fr);gap:12px}:root[data-device="mobile"] .topbar-inner{flex-wrap:wrap;padding:8px 12px}:root[data-device="mobile"] .topbar-inner .spacer{display:none}:root[data-device="mobile"] .top-controls{flex-wrap:wrap;gap:5px;justify-content:flex-start}:root[data-device="mobile"] .top-controls .nav-link{padding:6px 8px;font-size:12px}:root[data-device="mobile"] .card-body{padding:10px 12px 12px}:root[data-device="mobile"] .card-head{padding:11px 12px 0}:root[data-device="mobile"] .table-wrap{max-width:100%;overflow-x:auto}:root[data-device="mobile"] table{min-width:600px}:root[data-device="mobile"] canvas{max-width:100%}
 @media(max-width:520px){.app{padding:10px 8px 20px}.topbar-inner{gap:8px}.top-controls{width:100%;justify-content:flex-start}.top-controls .nav-link{font-size:11px;padding:5px 7px}.viz-row{grid-template-columns:minmax(0,1fr)}.chart-wrap,.stage-wrap{min-width:0;max-width:100%}.card{border-radius:12px}.settings-card{width:100%}}
 
 /* Preference token overrides load after page theme tokens. */
@@ -1712,6 +1770,9 @@ body.spinning:not(.streaming) .spin-btn svg{
 :root[dir="rtl"] .shortcut-desc{text-align:right}
 :root[dir="rtl"] .toasts{right:auto;left:18px}
 :root[dir="rtl"] .t-keyhint{margin-right:0;margin-left:-2px}
+:root[dir="rtl"] .spin-btn{overflow:clip}
+:root[dir="rtl"] .spin-btn::after{transform:translateX(130%)}
+:root[dir="rtl"] .spin-btn:hover:not(:disabled)::after{transform:translateX(-130%)}
 @media (max-width:980px){:root[dir="rtl"] .dist-panel{border-right:0;padding-right:0}}
 @media (max-width:560px){:root[dir="rtl"] .toasts{left:14px;right:14px}}
 
