@@ -290,8 +290,10 @@ body{font-size:15px;line-height:1.6}
 :lang(ar) #panelExamples svg text[x="444"][y="38"]{transform:translateX(-2px)}
 /* Hindi axis tick sits 0.4 units below the learning chart viewBox with the Devanagari font stack */
 :lang(hi) #panelLearn svg text[x="280"][y="174"]{transform:translateY(-1px)}
-/* Chinese, Devanagari, Sinhala, Indonesian, Irish and Welsh dartboard captions stay inside the SVG viewBox */
-:is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) #panelDart svg text[x="175"][y="188"]{transform:translateY(-3px)}
+/* Dartboard caption sits on the bottom edge of its SVG viewBox; lift it in every language */
+#panelDart svg text[x="175"][y="188"]{transform:translateY(-3px)}
+/* Urdu log-scale axis titles sit below the chart viewBox on narrow screens; lift them in the Learn and Maths tabs */
+:lang(ur) :is(#panelLearn, #panelMaths) svg text[x="290"][y="201"]{transform:translateY(-3px)}
 /* Long translated formula lines wrap inside math blocks instead of scrolling sideways */
 :is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .math-block .math-line{white-space:normal;overflow-wrap:anywhere}
 
