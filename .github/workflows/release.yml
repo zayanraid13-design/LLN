@@ -21,6 +21,12 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install Python test dependencies
+        run: python3 -m pip install playwright fastapi uvicorn httpx matplotlib
+
+      - name: Install Playwright Chromium
+        run: python3 -m playwright install --with-deps chromium
+
       - name: Run test suite
         run: python3 -m unittest discover -s tests
 
