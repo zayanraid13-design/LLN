@@ -470,3 +470,7 @@ body{font-size:15px;line-height:1.6}
 :root[dir="rtl"] .math-block .math-line{white-space:normal;overflow-wrap:anywhere}
 :root[dir="rtl"] .compare-table caption,:root[dir="rtl"] .compare-table thead th:not(.num),:root[dir="rtl"] .compare-table tbody th{text-align:right}
 @media (max-width:560px){:root[dir="rtl"] .steps > li{padding:2px 38px 2px 0}}
+:is(:lang(cy), :lang(el)) #panelLearn svg text.sv-anchor-end[x="535"][y="52"] {
+  font-size: 9px;
+  letter-spacing: 0;
+}
