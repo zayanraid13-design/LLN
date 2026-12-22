@@ -302,5 +302,15 @@ class DashboardE2ETests(unittest.TestCase):
         page.close()
 
 
+    def test_home_header_has_no_home_button(self):
+        page = self.browser.new_page()
+        base = f"http://127.0.0.1:{self.port}"
+        page.goto(base + "/")
+        self.assertEqual(page.locator(".topbar .top-controls a[href='./index.html']").count(), 0)
+        nav_texts = [text.strip() for text in page.locator(".topbar .top-controls .nav-link").all_text_contents()]
+        self.assertNotIn("Home", nav_texts)
+        page.close()
+
+
 if __name__ == "__main__":
     unittest.main()
