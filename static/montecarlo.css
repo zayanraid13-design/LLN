@@ -211,6 +211,10 @@
 :root[data-device="mobile"] .mc-app{grid-template-columns:minmax(0,1fr);padding:16px 16px 32px;gap:16px}:root[data-device="mobile"] .mc-sidebar{position:static;max-height:none;overflow:visible}:root[data-device="mobile"] .mc-stage{height:min(58vh,480px);min-height:260px;padding:8px}:root[data-device="mobile"] .mc-chart{height:280px;padding:0 8px 10px}:root[data-device="mobile"] .mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-device="mobile"] .mc-readouts>div{padding:16px}:root[data-device="mobile"] .mc-readouts strong{font-size:13px}:root[data-device="mobile"] .mc-app .card{min-width:0}:root[data-device="mobile"] .mc-chart-card,.mc-stage-card{max-width:100%;min-width:0}
 @media(max-width:480px){.mc-app{padding:16px}.mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-stage{height:330px;min-height:250px}.mc-chart{height:250px}.mc-chart-card .card-head{flex-wrap:wrap}.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{font-size:10px;padding:6px}.top-controls{justify-content:flex-start}}
 
+/* Keep quick-count and export buttons at the 36px minimum target width even when the compact controls row shrinks */
+.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{min-width:36px}
+.mc-preset-row .btn,.mc-symbol-popover button{min-width:36px}
+
 /* ============ RTL MIRRORING ============ */
 :root[dir="rtl"] .mc-controls label kbd{margin-left:0;margin-right:4px}
 :root[dir="rtl"] .mc-symbol-popover{right:auto;left:0}

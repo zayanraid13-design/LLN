@@ -284,16 +284,27 @@ body{font-size:15px;line-height:1.6}
 #panelExamples svg text[x="108"][y="146"]{letter-spacing:normal;word-spacing:normal;transform:translateX(-2px)}
 /* Welsh examples chart row labels stay inside the SVG viewBox when dyslexia spacing is on */
 :lang(cy) #panelExamples svg text.sv-anchor-end[x="114"]{letter-spacing:normal;word-spacing:normal;transform:translateX(2px)}
-/* Greek examples chart annotation stays inside the SVG viewBox when dyslexia spacing is on */
-:lang(el) #panelExamples svg text.sv-text-magenta[x="220"]{letter-spacing:normal;word-spacing:normal}
+/* Long examples annotation overflows the chart once Ubuntu CI fallback fonts (DejaVu/Liberation/Noto) replace Segoe UI; shrink those locales only */
+:is(:lang(de), :lang(el), :lang(fr), :lang(it), :lang(pl), :lang(pt)) #panelExamples svg text[x="220"][y="122"]{font-size:8.5px;letter-spacing:normal;word-spacing:normal}
 /* Arabic examples chart range label stays inside the SVG viewBox on narrow phones */
-:lang(ar) #panelExamples svg text[x="444"][y="38"]{transform:translateX(-2px)}
-/* Hindi axis tick sits 0.4 units below the learning chart viewBox with the Devanagari font stack */
-:lang(hi) #panelLearn svg text[x="280"][y="174"]{transform:translateY(-1px)}
-/* Dartboard caption sits on the bottom edge of its SVG viewBox; lift it in every language */
-#panelDart svg text[x="175"][y="188"]{transform:translateY(-3px)}
-/* Urdu log-scale axis titles sit below the chart viewBox on narrow screens; lift them in the Learn and Maths tabs */
-:lang(ur) :is(#panelLearn, #panelMaths) svg text[x="290"][y="201"]{transform:translateY(-3px)}
+:lang(ar) #panelExamples svg text[x="444"][y="38"]{letter-spacing:normal;word-spacing:normal;font-size:9px;transform:translateX(-2px)}
+/* Hindi axis tick at the bottom edge of the learning chart viewBox stays inside with every fallback font */
+:lang(hi) #panelLearn svg text[x="280"][y="174"]{dominant-baseline:text-after-edge}
+/* Dartboard caption sits on the bottom edge of its SVG viewBox; align its bottom edge to the baseline in every language */
+#panelDart svg text[x="175"][y="188"]{dominant-baseline:text-after-edge}
+/* Long log-scale axis titles in the Learn and Maths charts stay inside the viewBox with CI fallback metrics */
+:is(:lang(el), :lang(tr), :lang(ur)) :is(#panelLearn, #panelMaths) svg text[x="290"][y="201"]{font-size:9.5px;letter-spacing:normal;word-spacing:normal;dominant-baseline:text-after-edge}
+/* Long examples captions/row labels and translated SVG labels stay inside their viewBox with CI fallback metrics */
+:is(:lang(el), :lang(es), :lang(fr), :lang(it), :lang(pt)) #panelExamples svg text[x="108"][y="146"]{font-size:9px}
+:is(:lang(cy), :lang(el), :lang(es), :lang(fr), :lang(pl)) #panelExamples svg text.sv-anchor-end[x="114"][y="69"],
+:is(:lang(cy), :lang(pl)) #panelExamples svg text.sv-anchor-end[x="114"][y="37"]{font-size:8.5px;letter-spacing:normal;word-spacing:normal}
+:is(:lang(el), :lang(pl)) #panelLearn svg text[x="112"][y="34"],
+:lang(el) #panelExamples svg text[x="383"][y="37"],
+:is(:lang(el), :lang(ga)) #panelMaths svg text[x="380"][y="127"]{letter-spacing:normal;word-spacing:normal}
+:is(:lang(fr), :lang(pl)) #panelMaths svg text[x="530"][y="187"]{font-size:10px;letter-spacing:normal;word-spacing:normal}
+#panelLearn svg text[x="130"][y="12"]{font-size:10px}
+/* Hindi A/B labels were 30 units apart and overlap once fallback fonts are wider; right-anchor the first label */
+:lang(hi) #panelExamples svg text[x="156"][y="12"]{text-anchor:end}
 /* Long translated formula lines wrap inside math blocks instead of scrolling sideways */
 :is(:lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .math-block .math-line{white-space:normal;overflow-wrap:anywhere}
 

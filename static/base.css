@@ -501,3 +501,8 @@ canvas{direction:ltr}
 /* Sylheti, Chinese, Devanagari, Sinhala, Irish and Welsh brand titles need room for tall glyphs */
 :is(:lang(syl), :lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .brand .brand-title,
 :is(:lang(syl), :lang(zh), :lang(hi), :lang(si), :lang(id), :lang(ga), :lang(cy)) .brand h1{line-height:1.55}
+
+/* ============ MINIMUM INTERACTIVE TARGET SIZE ============ */
+/* Every visible button, field, select and navigation/action link keeps a 36x36 CSS px hit area at all widths and display modes. */
+:is(button, select, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), a.nav-link, a.sound-btn, a.btn, a.cta-btn, a.brand, .q-topic-btn){min-height:36px}
+:is(button, select, a.nav-link, a.sound-btn, .q-topic-btn){min-width:36px}

@@ -659,6 +659,13 @@ ui.steps.addEventListener('input',()=>{
   ui.walkValue.value=ui.steps.value;reset()
 });
 $('#mcResetBtn').addEventListener('click',reset);
+function normalizeCountInput(){
+  const total=clamp(Math.floor(+ui.count.value||1),1,1000000);
+  ui.count.value=String(total);
+  ui.count.setAttribute('aria-invalid','false');
+}
+ui.count.addEventListener('change',normalizeCountInput);
+ui.count.addEventListener('blur',normalizeCountInput);
 $('#mcRunBtn').addEventListener('click',()=>run(ui.count.value));
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>run(+b.dataset.add)));
 $('#mcStreamBtn').addEventListener('click',()=>{
