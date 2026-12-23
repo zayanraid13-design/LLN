@@ -297,7 +297,7 @@ async def no_store(request: Request, call_next):
     if new_sid:
         response.set_cookie(SESSION_COOKIE, new_sid, httponly=True, samesite="lax", secure=request.url.scheme == "https")
     path = request.url.path
-    if path in ("/", "/index.html", "/lln", "/lln.html", "/explain", "/explain.html", "/playground", "/playground.html", "/questions", "/questions.html", "/montecarlo", "/montecarlo.html", "/montecarlo-guide", "/montecarlo-guide.html", "/privacy", "/privacy.html", "/download", "/download.html") or path.startswith("/api/"):
+    if path in ("/", "/index.html", "/lln", "/lln.html", "/explain", "/explain.html", "/playground", "/playground.html", "/questions", "/questions.html", "/montecarlo", "/montecarlo.html", "/montecarlo-guide", "/montecarlo-guide.html", "/privacy", "/privacy.html", "/terms", "/terms.html", "/contact", "/contact.html", "/download", "/download.html") or path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -512,6 +512,18 @@ def montecarlo_guide() -> FileResponse:
 @app.get("/privacy.html", include_in_schema=False)
 def privacy() -> FileResponse:
     return _html_file("privacy.html")
+
+
+@app.get("/terms", include_in_schema=False)
+@app.get("/terms.html", include_in_schema=False)
+def terms() -> FileResponse:
+    return _html_file("terms.html")
+
+
+@app.get("/contact", include_in_schema=False)
+@app.get("/contact.html", include_in_schema=False)
+def contact() -> FileResponse:
+    return _html_file("contact.html")
 
 
 @app.get("/download", include_in_schema=False)
@@ -825,3 +837,4 @@ if __name__ == "__main__":
 
     uvicorn.run(app, host="127.0.0.1", port=8001)
 
+    

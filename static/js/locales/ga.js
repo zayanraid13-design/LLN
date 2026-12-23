@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "Níorbh fhéidir an seiceam a lódáil ón suíomh seo. Úsáid an nasc acmhainne eisithe thíos.",
   "download.checksum.fallback": "Mura lódáiltear an seiceam ón suíomh seo, faigh an comhad seiceam ón leathanach eisithe:",
   "download.checksum.fallbackLink": "Íoslódáil LLN-Offline.zip.sha256",
-  "download.checksum.tipTitle": "Conas hash SHA-256 a sheiceáil i dteirminéal"
+  "download.checksum.tipTitle": "Conas hash SHA-256 a sheiceáil i dteirminéal",
+  "footer.note": "Insamhlóir dóchúlachta oideachais saor in aisce, tógtha gan aon rianú ná fianáin.",
+  "nav.terms": "Téarmaí Seirbhíse",
+  "nav.contact": "Inrochtaineacht agus Teagmháil",
+  "privacy.a11yNote": "Má bhíonn bac inrochtaineachta agat, tabhair cuairt ar <a href=\"./contact.html\">leathanach Inrochtaineacht agus Teagmháil</a> chun moltaí inrochtaineachta a roinnt. Cuir aiseolas inrochtaineachta amháin san áireamh le do thoil. Scriostar gach ríomhphost go buan a luaithe a bheidh an feabhsú beo. Is féidir leat na <a href=\"./terms.html\">Téarmaí Seirbhíse</a> a léamh freisin."
 };
 export default locale;

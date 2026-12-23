@@ -959,6 +959,10 @@ const locale = {
   "download.checksum.unavailable": "Nie udało się wczytać sumy kontrolnej z tej witryny. Użyj linku do pliku wydania poniżej.",
   "download.checksum.fallback": "Jeśli suma kontrolna nie wczyta się z tej witryny, pobierz plik sumy kontrolnej ze strony wydań:",
   "download.checksum.fallbackLink": "Pobierz LLN-Offline.zip.sha256",
-  "download.checksum.tipTitle": "Jak sprawdzić skrót SHA-256 w terminalu"
+  "download.checksum.tipTitle": "Jak sprawdzić skrót SHA-256 w terminalu",
+  "footer.note": "Darmowy edukacyjny symulator prawdopodobieństwa bez śledzenia i plików cookie.",
+  "nav.terms": "Warunki korzystania",
+  "nav.contact": "Dostępność i kontakt",
+  "privacy.a11yNote": "Jeśli napotkasz barierę dostępności, odwiedź <a href=\"./contact.html\">stronę Dostępność i kontakt</a>, aby podzielić się sugestiami dotyczącymi dostępności. Prosimy o przesyłanie wyłącznie uwag dotyczących dostępności. Każda wiadomość e-mail jest trwale usuwana, gdy ulepszenie zostanie wdrożone. Możesz też przeczytać <a href=\"./terms.html\">Warunki korzystania</a>."
 };
 export default locale;

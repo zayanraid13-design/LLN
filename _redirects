@@ -2,3 +2,4 @@
 # automatically, so /<page> /<page>.html 200 rules would cause a redirect loop.
 /explain       /lln.html 200
 /explain.html  /lln.html 200
+# terms.html and contact.html follow the same host rule and are served at /terms and /contact.

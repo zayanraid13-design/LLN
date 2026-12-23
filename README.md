@@ -18,6 +18,8 @@ The public site is a set of static files. An optional local FastAPI server adds 
 | `montecarlo-guide.html` | Monte Carlo guide. |
 | `montecarlo.html` | Monte Carlo Lab with custom integrands. |
 | `privacy.html` | Privacy Policy. |
+| `terms.html` | Terms of Service. |
+| `contact.html` | Accessibility and Contact. |
 | `download.html` | Offline Download page. |
 
 `googleca8d77acc16729dc.html` is a Google Search Console verification file. It is static text, not an app page, and it is not included in the offline package.

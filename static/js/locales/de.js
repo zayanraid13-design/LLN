@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "Die Prüfsumme konnte nicht von dieser Website geladen werden. Nutze den Link zur Release-Datei unten.",
   "download.checksum.fallback": "Wenn die Prüfsumme nicht von dieser Website geladen wird, lade die Prüfsummendatei von der Release-Seite:",
   "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 herunterladen",
-  "download.checksum.tipTitle": "SHA-256-Hash im Terminal prüfen"
+  "download.checksum.tipTitle": "SHA-256-Hash im Terminal prüfen",
+  "footer.note": "Ein kostenloser Wahrscheinlichkeits-Simulator für den Unterricht, ohne Tracking und ohne Cookies.",
+  "nav.terms": "Nutzungsbedingungen",
+  "nav.contact": "Barrierefreiheit und Kontakt",
+  "privacy.a11yNote": "Wenn dir eine Barriere bei der Bedienung begegnet, besuche die <a href=\"./contact.html\">Seite Barrierefreiheit und Kontakt</a> und teile Verbesserungsvorschläge zur Barrierefreiheit mit. Bitte schreibe nur Rückmeldungen zur Barrierefreiheit. Jede E-Mail wird dauerhaft gelöscht, sobald die Verbesserung online ist. Du kannst auch die <a href=\"./terms.html\">Nutzungsbedingungen</a> lesen."
 };
 export default locale;

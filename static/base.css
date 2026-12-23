@@ -506,3 +506,10 @@ canvas{direction:ltr}
 /* Every visible button, field, select and navigation/action link keeps a 36x36 CSS px hit area at all widths and display modes. */
 :is(button, select, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), a.nav-link, a.sound-btn, a.btn, a.cta-btn, a.brand, .q-topic-btn){min-height:36px}
 :is(button, select, a.nav-link, a.sound-btn, .q-topic-btn){min-width:36px}
+
+/* ============ SITE FOOTER (shared across all pages) ============ */
+.site-footer{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.site-footer a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px;padding:0 4px;color:var(--cyan);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;border-radius:4px;transition:color .15s}
+.site-footer a:hover{color:var(--gold)}
+.site-footer a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:560px){.site-footer{font-size:12px;gap:4px 8px}}

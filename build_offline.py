@@ -27,6 +27,8 @@ HTML_PAGES = [
     "montecarlo-guide.html",
     "montecarlo.html",
     "privacy.html",
+    "terms.html",
+    "contact.html",
     "download.html",
 ]
 ROOT_FILES = HTML_PAGES + [

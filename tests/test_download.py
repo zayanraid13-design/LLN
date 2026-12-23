@@ -23,6 +23,8 @@ HTML_PAGES = (
     "montecarlo-guide.html",
     "montecarlo.html",
     "privacy.html",
+    "terms.html",
+    "contact.html",
     "download.html",
 )
 # Google Search Console verification file. It is static text, not an app page.
@@ -196,9 +198,8 @@ class TestDownloadPageAndIntegration(unittest.TestCase):
     def test_footers_keep_privacy_policy_link(self):
         privacy_hrefs = {"./privacy.html", "privacy.html", "/privacy", "/privacy.html", "./privacy", "/privacy/"}
         pages_with_footer = [name for name in HTML_PAGES if "footer" in self.pages[name].tags]
-        # Only index.html and download.html use a <footer> element; the other six pages have none.
-        self.assertIn("index.html", pages_with_footer)
-        self.assertIn("download.html", pages_with_footer)
+        # Every app page uses the shared footer with legal and accessibility links.
+        self.assertEqual(sorted(pages_with_footer), sorted(HTML_PAGES))
         for name in pages_with_footer:
             with self.subTest(page=name):
                 page = self.pages[name]

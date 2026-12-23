@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "无法从本站加载校验和。请使用下方的发布资源链接。",
   "download.checksum.fallback": "如果无法从本站加载校验和，请从发布页面获取校验和文件：",
   "download.checksum.fallbackLink": "下载 LLN-Offline.zip.sha256",
-  "download.checksum.tipTitle": "如何在终端中检查 SHA-256 哈希"
+  "download.checksum.tipTitle": "如何在终端中检查 SHA-256 哈希",
+  "footer.note": "一个免费的教育性概率模拟器，不含任何跟踪或 Cookie。",
+  "nav.terms": "服务条款",
+  "nav.contact": "无障碍与联系",
+  "privacy.a11yNote": "如果你遇到无障碍方面的障碍，请访问<a href=\"./contact.html\">无障碍与联系页面</a>分享无障碍建议。请只包含无障碍方面的反馈。改进上线后，每封邮件都会被永久删除。你也可以阅读<a href=\"./terms.html\">服务条款</a>。"
 };
 export default locale;

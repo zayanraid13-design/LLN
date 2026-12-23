@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "Nid oedd yn bosibl llwytho'r swm gwirio o'r safle hwn. Defnyddiwch y ddolen ased rhyddhau isod.",
   "download.checksum.fallback": "Os nad yw'r swm gwirio yn llwytho o'r safle hwn, ewch i'r ffeil swm gwirio ar y dudalen ryddhau:",
   "download.checksum.fallbackLink": "Lawrlwytho LLN-Offline.zip.sha256",
-  "download.checksum.tipTitle": "Sut i wirio hash SHA-256 mewn terfynell"
+  "download.checksum.tipTitle": "Sut i wirio hash SHA-256 mewn terfynell",
+  "footer.note": "Efelychydd tebygolrwydd addysgol am ddim, wedi'i adeiladu heb unrhyw dracio na cwcis.",
+  "nav.terms": "Telerau Gwasanaeth",
+  "nav.contact": "Hygyrchedd a Chysylltu",
+  "privacy.a11yNote": "Os bydd rhwystr hygyrchedd yn dy wynebu, ewch i <a href=\"./contact.html\">dudalen Hygyrchedd a Chysylltu</a> i rannu awgrymiadau hygyrchedd. Cofiwch gynnwys adborth hygyrchedd yn unig. Mae pob e-bost yn cael ei ddileu'n barhaol unwaith y bydd y gwelliant ar-lein. Gallwch hefyd ddarllen y <a href=\"./terms.html\">Telerau Gwasanaeth</a>."
 };
 export default locale;

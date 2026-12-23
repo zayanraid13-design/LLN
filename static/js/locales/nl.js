@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "De controlesom kon niet van deze site worden geladen. Gebruik de link naar het releasebestand hieronder.",
   "download.checksum.fallback": "Als de controlesom niet van deze site wordt geladen, haal je het controlesombestand van de releasepagina:",
   "download.checksum.fallbackLink": "LLN-Offline.zip.sha256 downloaden",
-  "download.checksum.tipTitle": "SHA-256-hash controleren in een terminal"
+  "download.checksum.tipTitle": "SHA-256-hash controleren in een terminal",
+  "footer.note": "Een gratis educatieve kanssimulator, gemaakt zonder tracking of cookies.",
+  "nav.terms": "Gebruiksvoorwaarden",
+  "nav.contact": "Toegankelijkheid en contact",
+  "privacy.a11yNote": "Ervaar je een toegankelijkheidsdrempel, bezoek dan de <a href=\"./contact.html\">pagina Toegankelijkheid en contact</a> om suggesties voor toegankelijkheid te delen. Neem alleen feedback over toegankelijkheid op. Elke e-mail wordt permanent verwijderd zodra de verbetering live is. Je kunt ook de <a href=\"./terms.html\">Gebruiksvoorwaarden</a> lezen."
 };
 export default locale;

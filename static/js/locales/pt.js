@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "Não foi possível carregar a soma de verificação a partir deste site. Utilize a ligação ao ficheiro do lançamento abaixo.",
   "download.checksum.fallback": "Se a soma de verificação não carregar a partir deste site, obtenha o ficheiro de verificação na página de lançamentos:",
   "download.checksum.fallbackLink": "Transferir LLN-Offline.zip.sha256",
-  "download.checksum.tipTitle": "Como verificar o hash SHA-256 no terminal"
+  "download.checksum.tipTitle": "Como verificar o hash SHA-256 no terminal",
+  "footer.note": "Um simulador de probabilidade educativo e gratuito, feito sem rastreamento nem cookies.",
+  "nav.terms": "Termos de serviço",
+  "nav.contact": "Acessibilidade e contacto",
+  "privacy.a11yNote": "Se encontrares uma barreira de acessibilidade, visita a <a href=\"./contact.html\">página Acessibilidade e contacto</a> para partilhar sugestões de acessibilidade. Inclui apenas comentários sobre acessibilidade. Cada email é eliminado permanentemente assim que a melhoria estiver disponível. Também podes ler os <a href=\"./terms.html\">Termos de serviço</a>."
 };
 export default locale;

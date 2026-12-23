@@ -4307,6 +4307,42 @@ Object.assign(TRANSLATIONS.it, {
   "download.checksum.fallbackLink": "Scarica LLN-Offline.zip.sha256",
   "download.checksum.tipTitle": "Come verificare l’hash SHA-256 nel terminale"
 });
+Object.assign(TRANSLATIONS.en, {
+  "footer.note": "A free educational probability simulator built with zero tracking or cookies.",
+  "nav.terms": "Terms of Service",
+  "nav.contact": "Accessibility and Contact",
+  "privacy.a11yNote": "If you experience an accessibility barrier, visit the <a href=\"./contact.html\">Accessibility and Contact page</a> to share accessibility suggestions. Please only include accessibility feedback. Every email is permanently deleted once the improvement is live. You can also read the <a href=\"./terms.html\">Terms of Service</a>."
+});
+Object.assign(TRANSLATIONS.es, {
+  "footer.note": "Un simulador de probabilidad educativo y gratuito, creado sin rastreo ni cookies.",
+  "nav.terms": "Términos del servicio",
+  "nav.contact": "Accesibilidad y contacto",
+  "privacy.a11yNote": "Si encuentras una barrera de accesibilidad, visita la <a href=\"./contact.html\">página de Accesibilidad y contacto</a> para compartir sugerencias de accesibilidad. Incluye solo comentarios de accesibilidad. Cada correo se elimina de forma permanente en cuanto la mejora está disponible. También puedes leer los <a href=\"./terms.html\">Términos del servicio</a>."
+});
+Object.assign(TRANSLATIONS.fr, {
+  "footer.note": "Un simulateur de probabilités éducatif et gratuit, conçu sans suivi ni cookies.",
+  "nav.terms": "Conditions d’utilisation",
+  "nav.contact": "Accessibilité et contact",
+  "privacy.a11yNote": "Si vous rencontrez un obstacle d’accessibilité, consultez la <a href=\"./contact.html\">page Accessibilité et contact</a> pour proposer des améliorations d’accessibilité. Merci de n’inclure que des retours sur l’accessibilité. Chaque e-mail est supprimé définitivement dès que l’amélioration est en ligne. Vous pouvez aussi lire les <a href=\"./terms.html\">Conditions d’utilisation</a>."
+});
+Object.assign(TRANSLATIONS.tr, {
+  "footer.note": "Sıfır izleme ve çerezle yapılmış, ücretsiz bir eğitim amaçlı olasılık simülatörü.",
+  "nav.terms": "Hizmet Şartları",
+  "nav.contact": "Erişilebilirlik ve İletişim",
+  "privacy.a11yNote": "Bir erişilebilirlik engeliyle karşılaşırsanız, erişilebilirlik önerilerinizi paylaşmak için <a href=\"./contact.html\">Erişilebilirlik ve İletişim sayfasını</a> ziyaret edin. Lütfen yalnızca erişilebilirlik geri bildirimi ekleyin. İyileştirme yayına alındığında her e-posta kalıcı olarak silinir. Ayrıca <a href=\"./terms.html\">Hizmet Şartlarını</a> okuyabilirsiniz."
+});
+Object.assign(TRANSLATIONS.el, {
+  "footer.note": "Ένας δωρεάν εκπαιδευτικός προσομοιωτής πιθανοτήτων, χωρίς παρακολούθηση και cookies.",
+  "nav.terms": "Όροι χρήσης",
+  "nav.contact": "Προσβασιμότητα και επικοινωνία",
+  "privacy.a11yNote": "Αν αντιμετωπίζετε κάποιο εμπόδιο προσβασιμότητας, επισκεφθείτε τη <a href=\"./contact.html\">σελίδα Προσβασιμότητα και επικοινωνία</a> για να μοιραστείτε προτάσεις προσβασιμότητας. Συμπεριλάβετε μόνο σχόλια για την προσβασιμότητα. Κάθε email διαγράφεται οριστικά μόλις η βελτίωση είναι διαθέσιμη. Μπορείτε επίσης να διαβάσετε τους <a href=\"./terms.html\">Όρους χρήσης</a>."
+});
+Object.assign(TRANSLATIONS.it, {
+  "footer.note": "Un simulatore di probabilità educativo e gratuito, creato senza tracciamento né cookie.",
+  "nav.terms": "Termini di servizio",
+  "nav.contact": "Accessibilità e contatti",
+  "privacy.a11yNote": "Se incontri una barriera di accessibilità, visita la <a href=\"./contact.html\">pagina Accessibilità e contatti</a> per condividere suggerimenti sull’accessibilità. Includi solo feedback sull’accessibilità. Ogni email viene eliminata definitivamente appena il miglioramento è online. Puoi anche leggere i <a href=\"./terms.html\">Termini di servizio</a>."
+});
 Object.assign(TRANSLATIONS, { de, pt, nl, zh, pl, ru, hi, ur, syl, ar, id, si, ga, cy });
 const RTL_LANGS = new Set(['ur', 'ar']);
 const storage = () => { try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch (_) { return null; } };

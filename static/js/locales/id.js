@@ -949,6 +949,10 @@ const locale = {
   "download.checksum.unavailable": "Checksum tidak dapat dimuat dari situs ini. Gunakan tautan aset rilis di bawah.",
   "download.checksum.fallback": "Jika checksum tidak dimuat dari situs ini, ambil berkas checksum dari halaman rilis:",
   "download.checksum.fallbackLink": "Unduh LLN-Offline.zip.sha256",
-  "download.checksum.tipTitle": "Cara cek hash SHA-256 di terminal"
+  "download.checksum.tipTitle": "Cara cek hash SHA-256 di terminal",
+  "footer.note": "Simulator probabilitas edukatif gratis yang dibuat tanpa pelacakan atau cookie.",
+  "nav.terms": "Ketentuan Layanan",
+  "nav.contact": "Aksesibilitas dan Kontak",
+  "privacy.a11yNote": "Jika kamu mengalami hambatan aksesibilitas, kunjungi <a href=\"./contact.html\">halaman Aksesibilitas dan Kontak</a> untuk berbagi saran aksesibilitas. Mohon hanya sertakan masukan tentang aksesibilitas. Setiap email dihapus permanen setelah peningkatan tersedia. Kamu juga dapat membaca <a href=\"./terms.html\">Ketentuan Layanan</a>."
 };
 export default locale;
