@@ -42,6 +42,10 @@ class DashboardE2ETests(unittest.TestCase):
             cls.server.should_exit = True
             cls.thread.join(timeout=5)
 
+    @staticmethod
+    def _open_advanced(page):
+        page.evaluate("document.querySelectorAll('details.advanced-panel').forEach(d => { d.open = true; })")
+
     def test_guide_playground_flows(self):
         page = self.browser.new_page()
         base = f"http://127.0.0.1:{self.port}"
@@ -134,6 +138,7 @@ class DashboardE2ETests(unittest.TestCase):
         page.goto(base + "/playground.html")
         page.locator('[data-quick="10"]').click()
         page.wait_for_function("document.querySelector('#statTotal').textContent.replaceAll(',', '') === '10'")
+        self._open_advanced(page)
         page.locator("#batchTrials").fill("2")
         page.locator("#batchSpins").fill("10")
         page.locator("#batchRun").click()
@@ -147,6 +152,7 @@ class DashboardE2ETests(unittest.TestCase):
         server_page = self.browser.new_page()
         server_page.goto(base + "/playground.html")
         server_page.locator('[data-preset="die"]').click()
+        self._open_advanced(server_page)
         server_page.locator("#seedInput").fill("parity-regression")
         server_page.locator("#seedInput").dispatch_event("change")
         server_page.locator('[data-quick="10"]').click()
@@ -157,6 +163,7 @@ class DashboardE2ETests(unittest.TestCase):
         local_page.route("**/api/**", lambda route: route.abort())
         local_page.goto(base + "/playground.html")
         local_page.locator('[data-preset="die"]').click()
+        self._open_advanced(local_page)
         local_page.locator("#seedInput").fill("parity-regression")
         local_page.locator("#seedInput").dispatch_event("change")
         local_page.locator('[data-quick="10"]').click()
@@ -171,6 +178,7 @@ class DashboardE2ETests(unittest.TestCase):
         page = self.browser.new_page()
         page.goto(base + "/playground.html")
         page.locator('[data-preset="die"]').click()
+        self._open_advanced(page)
         page.locator("#seedInput").fill("history-regression")
         page.locator("#seedInput").dispatch_event("change")
         page.locator('[data-quick="10"]').click()

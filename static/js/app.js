@@ -446,6 +446,8 @@ els.skipAllBtn.addEventListener('click', () => {
 els.customN.addEventListener('input', updateSpinLabel);
 function focusCustom(){
   if (els.customN.disabled) return;
+  const adv = els.customN.closest && els.customN.closest('details.advanced-panel');
+  if (adv) adv.open = true;
   els.customN.scrollIntoView({ block: 'nearest' });
   els.customN.focus();
   els.customN.select();

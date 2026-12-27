@@ -1,5 +1,7 @@
 # Probability Simulator (LLN)
 
+Current version: **v1.0.1**.
+
 [![Build Offline ZIP & Test](https://github.com/zayanraid13-design/LLN/actions/workflows/release.yml/badge.svg)](https://github.com/zayanraid13-design/LLN/actions/workflows/release.yml)
 
 

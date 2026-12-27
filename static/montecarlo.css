@@ -108,7 +108,7 @@
   overflow:hidden
 }
 .mc-stage{
-  height:min(62vh,640px);
+  height:min(58vh,640px);
   min-height:330px;
   padding:16px
 }
@@ -165,6 +165,11 @@
 .mc-stage-card .card-title,.mc-chart-card .card-title{
   padding:4px 0 8px
 }
+@media(max-width:1100px){
+  .mc-stage{
+    height:min(52vh,480px)
+  }
+}
 @media(max-width:1000px){
   .mc-readouts{
     grid-template-columns:repeat(3,1fr)
@@ -209,13 +214,81 @@
 }
 
 :root[data-device="mobile"] .mc-app{grid-template-columns:minmax(0,1fr);padding:16px 16px 32px;gap:16px}:root[data-device="mobile"] .mc-sidebar{position:static;max-height:none;overflow:visible}:root[data-device="mobile"] .mc-stage{height:min(58vh,480px);min-height:260px;padding:8px}:root[data-device="mobile"] .mc-chart{height:280px;padding:0 8px 10px}:root[data-device="mobile"] .mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-device="mobile"] .mc-readouts>div{padding:16px}:root[data-device="mobile"] .mc-readouts strong{font-size:13px}:root[data-device="mobile"] .mc-app .card{min-width:0}:root[data-device="mobile"] .mc-chart-card,.mc-stage-card{max-width:100%;min-width:0}
-@media(max-width:480px){.mc-app{padding:16px}.mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-stage{height:330px;min-height:250px}.mc-chart{height:250px}.mc-chart-card .card-head{flex-wrap:wrap}.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{font-size:10px;padding:6px}.top-controls{justify-content:flex-start}}
+@media(max-width:480px){.mc-app{padding:16px}.mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-stage{height:330px;min-height:250px}.mc-chart{height:250px}.mc-chart-card .card-head{flex-wrap:wrap}.mc-controls .card-head{padding-top:8px}.mc-controls .card-body{padding-top:4px;gap:4px}.mc-controls label{gap:2px}.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{font-size:10px;padding:6px}.top-controls{justify-content:flex-start}}
 
 /* Keep quick-count and export buttons at the 36px minimum target width even when the compact controls row shrinks */
 .mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{min-width:36px}
 .mc-preset-row .btn,.mc-symbol-popover button{min-width:36px}
 
+/* ============ v1.0.1 PRIMARY CTA: RUN BUTTON ============ */
+.mc-actions .btn.btn-primary-cta,#mcRunBtn.btn-primary-cta{
+  min-height:48px;
+  padding:12px 24px;
+  font-size:1.1rem;
+  font-weight:700;
+  line-height:1.2;
+  color:#1b1000;
+  background:linear-gradient(135deg,#ffb020,#ff7a3d);
+  border:2px solid currentColor;
+  border-radius:12px;
+  white-space:normal;
+  overflow-wrap:break-word;
+  max-width:100%;
+  flex:1 1 100%;
+  box-sizing:border-box
+}
+.mc-actions .btn.btn-primary-cta:hover:not(:disabled),#mcRunBtn.btn-primary-cta:hover:not(:disabled){
+  border-color:currentColor;
+  filter:brightness(1.05);
+  transform:translateY(-1px)
+}
+.mc-actions .btn.btn-primary-cta:active:not(:disabled),#mcRunBtn.btn-primary-cta:active:not(:disabled){
+  border-color:currentColor;
+  transform:translateY(0) scale(.98)
+}
+.mc-actions .btn.btn-primary-cta kbd,#mcRunBtn.btn-primary-cta kbd{
+  background:rgba(27,16,0,.14);
+  border-color:rgba(27,16,0,.45);
+  color:#1b1000
+}
+:root[data-theme="light"] .mc-actions .btn.btn-primary-cta,:root[data-theme="light"] #mcRunBtn.btn-primary-cta{
+  color:#1b1000;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);
+  border-color:currentColor
+}
+:root[data-hc="on"] .mc-actions .btn.btn-primary-cta,:root[data-hc="on"] #mcRunBtn.btn-primary-cta{
+  background:#ffdf70;
+  color:#000;
+  border-color:#fff;
+  box-shadow:none
+}
+:root[data-theme="light"][data-hc="on"] .mc-actions .btn.btn-primary-cta,:root[data-theme="light"][data-hc="on"] #mcRunBtn.btn-primary-cta{
+  background:#5b3ab5;
+  color:#fff;
+  border-color:#000;
+  box-shadow:none
+}
+:root[data-colorblind="monochrome"] .mc-actions .btn.btn-primary-cta,:root[data-colorblind="monochrome"] #mcRunBtn.btn-primary-cta{
+  background:linear-gradient(135deg,#f2f2f2,#c8c8c8);
+  color:#0a0a0a;
+  border-color:#0a0a0a
+}
+:root[data-theme="light"][data-colorblind="monochrome"] .mc-actions .btn.btn-primary-cta,:root[data-theme="light"][data-colorblind="monochrome"] #mcRunBtn.btn-primary-cta{
+  background:linear-gradient(135deg,#111111,#3a3a3a);
+  color:#fff;
+  border-color:#fff
+}
+/* Compact MC details: keep advanced controls from overflowing the sidebar */
+.mc-controls .advanced-panel{margin:4px 0}
+.mc-controls .advanced-panel > summary{font-size:13px}
+.mc-controls .advanced-panel > :not(summary){padding:10px 12px}
+.mc-controls .advanced-panel label{margin:0 0 8px}
+.mc-controls .advanced-panel label:last-child{margin-bottom:0}
+@media(max-width:480px){
+  .mc-actions .btn.btn-primary-cta,#mcRunBtn.btn-primary-cta{font-size:1.1rem;padding:12px 24px;min-height:48px}
+}
+
 /* ============ RTL MIRRORING ============ */
-:root[dir="rtl"] .mc-controls label kbd{margin-left:0;margin-right:4px}
+:root[dir="rtl"] .mc-controls label kbd{margin-left:0;margin-inline-start:4px}
 :root[dir="rtl"] .mc-symbol-popover{right:auto;left:0}
 :root[dir="rtl"] .mc-symbol-popover button{direction:ltr}

@@ -90,6 +90,7 @@ function syncCustomUI(){
   const isNewCustom=isIntegral&&ui.integrand.value==='custom';
   if(!isIntegral||!isSaved)editingSavedPreset=false;
   ui.customPanel.hidden=!(isNewCustom||isSaved);
+  if(!ui.customPanel.hidden){const adv=ui.customPanel.closest&&ui.customPanel.closest('details.advanced-panel');if(adv)adv.open=true}
   const showInputs=isNewCustom||(isSaved&&editingSavedPreset);
   ui.formulaRow.hidden=!showInputs;
   ui.nameWrap.hidden=!showInputs;
@@ -730,7 +731,7 @@ document.addEventListener('keydown',e=>{
   if(Modals.openKey())return;
   const quick= e.key>='1'&&e.key<='5' ? $(`[data-add="${[1,10,100,1000,10000][+e.key-1]}"]`) : null;
   if(quick){e.preventDefault();flashShortcut(quick);quick.click();return}
-  if(e.key==='6'){e.preventDefault();ui.count.focus();ui.count.select();flashShortcut(ui.count);return}
+  if(e.key==='6'){e.preventDefault();const adv=ui.count.closest&&ui.count.closest('details.advanced-panel');if(adv)adv.open=true;ui.count.focus();ui.count.select();flashShortcut(ui.count);return}
   const key=e.key.toLowerCase();
   const action={s:$('#mcRunBtn'),p:$('#mcStreamBtn'),k:$('#mcSkipBtn'),x:$('#mcScaleBtn')}[key];
   if(action){if(!action.disabled){e.preventDefault();flashShortcut(action);action.click()}return}

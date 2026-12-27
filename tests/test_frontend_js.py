@@ -457,6 +457,28 @@ DYS_KEYS = (
     "dys.explain.band95",
     "dys.explain.rms",
 ) + DYS_FIXED_KEYS
+# 12 UI strings added with the v1.0.1 UX simplification (step bars, Advanced
+# Options, Try It Now, Start Quiz). Every non-English locale must supply its own
+# text, so both the table value and the t() output are checked against English.
+NEW_UI_KEYS = (
+    "ui.advancedOptions",
+    "playground.step1",
+    "playground.step2",
+    "playground.step3",
+    "mc.step1",
+    "mc.step2",
+    "mc.step3",
+    "quiz.step1",
+    "quiz.step2",
+    "quiz.step3",
+    "cta.tryItNow",
+    "quiz.start",
+)
+LOCKED_NEW_UI_ENGLISH = {
+    "ui.advancedOptions": "Advanced Options",
+    "cta.tryItNow": "Try It Now",
+    "quiz.start": "Start Quiz",
+}
 PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 # Narrow, documented app-wide placeholder exceptions. Each entry records the exact
@@ -1305,6 +1327,94 @@ class TestTranslationParity(JsTestCase):
         for ref in self.dynamic_refs:
             self.assertTrue(ref["file"] and ref["line"] > 0 and ref["expr"] and ref["reason"])
             print(f"  {ref['file']}:{ref['line']}:{ref['col']} {ref['expr']} -- {ref['reason']}")
+
+
+@unittest.skipUnless(HAVE_NODE, SKIP_REASON)
+class TestNewUiStringsLocaleFallback(JsTestCase):
+    """v1.0.1 UI strings (step bars, Advanced Options, Try It Now, Start Quiz)
+    must never resolve to the English text in a non-English locale."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        script = (
+            f"const i18n = await import({json.dumps(cls.i18n_url)});"
+            f"const keys = {json.dumps(list(NEW_UI_KEYS))};"
+            "const out = {languages: i18n.LANGUAGES.map(x => x.code), tables: {}, resolved: {}};"
+            "for (const code of out.languages) {"
+            "out.tables[code] = {};"
+            "out.resolved[code] = {};"
+            "i18n.setLang(code, false);"
+            "const table = i18n.TRANSLATIONS[code] || {};"
+            "for (const key of keys) {"
+            "out.tables[code][key] = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : null;"
+            "out.resolved[code][key] = i18n.t(key);"
+            "}"
+            "}"
+            "i18n.setLang('en', false);"
+            "console.log(JSON.stringify(out));"
+        )
+        cls.out = cls.run_js(script)
+
+    def test_english_values_are_present_and_locked_labels_are_unchanged(self):
+        en = self.out["tables"].get("en") or {}
+        messages = []
+        for key in NEW_UI_KEYS:
+            value = en.get(key)
+            if not isinstance(value, str) or not value.strip():
+                messages.append(f"language 'en' (static/js/i18n.js): missing or empty key '{key}'")
+        for key, expected in LOCKED_NEW_UI_ENGLISH.items():
+            if en.get(key) != expected:
+                messages.append(
+                    f"language 'en' (static/js/i18n.js): locked key '{key}' must be "
+                    f"{expected!r}, got {en.get(key)!r}"
+                )
+        if messages:
+            self.fail("English new UI string failures" + chr(10) + chr(10).join(messages))
+
+    def test_no_non_english_locale_resolves_new_ui_keys_to_english_text(self):
+        self.assertEqual(sorted(self.out["languages"]), sorted(EXPECTED_LANGUAGES))
+        en = self.out["tables"].get("en") or {}
+        messages = []
+        for code in EXPECTED_LANGUAGES:
+            if code == "en":
+                continue
+            table = self.out["tables"].get(code) or {}
+            resolved = self.out["resolved"].get(code) or {}
+            filename = locale_source(code)
+            for key in NEW_UI_KEYS:
+                en_value = en.get(key)
+                if not isinstance(en_value, str) or not en_value.strip():
+                    continue
+                value = table.get(key)
+                if not isinstance(value, str) or not value.strip():
+                    messages.append(
+                        f"language '{code}' ({filename}): missing or empty key '{key}' (got {value!r})"
+                    )
+                elif value.strip().casefold() == en_value.strip().casefold():
+                    messages.append(
+                        f"language '{code}' ({filename}): key '{key}' uses English text {en_value!r}"
+                    )
+                elif value.strip() == key:
+                    messages.append(
+                        f"language '{code}' ({filename}): key '{key}' fell back to the raw key"
+                    )
+                runtime = resolved.get(key)
+                if not isinstance(runtime, str) or not runtime.strip():
+                    messages.append(
+                        f"language '{code}' ({filename}): t('{key}') resolved to {runtime!r}"
+                    )
+                elif runtime.strip().casefold() == en_value.strip().casefold():
+                    messages.append(
+                        f"language '{code}' ({filename}): t('{key}') resolves to English text {en_value!r}"
+                    )
+                elif isinstance(value, str) and runtime != value:
+                    messages.append(
+                        f"language '{code}' ({filename}): t('{key}') returned {runtime!r} "
+                        f"instead of locale text {value!r}"
+                    )
+        if messages:
+            self.fail("New UI string English-fallback failures" + chr(10) + chr(10).join(messages))
 
 
 class TestSeededSpinContract(unittest.TestCase):
