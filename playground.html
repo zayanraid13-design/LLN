@@ -45,6 +45,11 @@
 <noscript><div class="ns" data-i18n="pg.noscript">This simulator needs JavaScript to spin, chart and export. Please enable it.</div></noscript>
 
 <main class="app">
+  <ol class="steps-bar">
+    <li data-i18n="playground.step1">Choose a preset.</li>
+    <li data-i18n="playground.step2">Press Spin and watch results.</li>
+    <li data-i18n="playground.step3">Open Advanced Options to change weights.</li>
+  </ol>
   <div class="kaomoji-band" aria-hidden="true"><span class="kaomoji" aria-hidden="true">^_^</span><span class="kaomoji" aria-hidden="true">&gt;_&lt;!</span></div>
   <aside class="sidebar">
 
@@ -107,6 +112,8 @@
         <button type="button" class="btn ghost var-toggle" id="varToggle" aria-expanded="true" aria-controls="varList" data-i18n-title="pg.varToggleTitle" title="Hide or show the variable rows" data-i18n="settings.hide">Hide</button>
       </div>
       <div class="card-body">
+        <details class="advanced-panel">
+          <summary data-i18n="ui.advancedOptions">Advanced Options</summary>
         <div class="list-head" aria-hidden="true"><span></span><span data-i18n="pg.colName">Name</span><span data-i18n="pg.colWeight">Weight</span><span data-i18n="pg.colValue">Value</span><span data-i18n="pg.colShare">Share</span><span></span></div>
         <div class="var-list" id="varList"></div>
         <!-- 200-variable pagers (above and below #varList, in #legendHead, in the distribution panel, above the Results table and above the Batch Comparison legend) are mounted by createVarPager() in the script -->
@@ -132,6 +139,7 @@
           <p class="note gen-help" data-i18n="pg.genHelp">Creates “Var 1” to “Var K” and replaces the current variables.</p>
         </div>
         <p class="note" data-i18n="pg.resetNote">Adding, removing or re-weighting a variable resets all counts.</p>
+        </details>
       </div>
     </section>
 
@@ -142,7 +150,7 @@
         <span class="card-title" id="spinCardTitle">Spin</span>
       </div>
       <div class="card-body">
-        <button type="button" class="btn spin-btn" id="spinBtn" data-lock data-i18n-title="pg.spinBtnTitleStatic" title="Spin the custom count (press S)">
+        <button type="button" class="btn spin-btn btn-primary-cta" id="spinBtn" data-lock data-i18n-title="pg.spinBtnTitleStatic" title="Spin the custom count (press S)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#ico-spin"/></svg>
           <span class="btn-spinner" aria-hidden="true"></span>
           <span id="spinLabel">Spin ×5,000</span>
@@ -159,6 +167,8 @@
           </div>
       
         </div>
+        <details class="advanced-panel">
+          <summary data-i18n="ui.advancedOptions">Advanced Options</summary>
         <div class="custom-row">
           <input class="field num" id="customN" data-lock type="number" min="1" max="100000" step="1" value="5000" inputmode="numeric" autocomplete="off" aria-label="Custom spin count (1–100,000)" title="Custom spin count (1–100,000), press 5 to edit, S to spin">
           <button type="button" class="btn ghost quick" id="customFocus" data-lock title="Jump to the custom spin count and select it (press 5)"><span class="qv" data-i18n="pg.focusCustom">Focus custom</span><kbd>5</kbd></button>
@@ -194,6 +204,7 @@
           </button>
         </div>
         <p class="hint" id="spinHint" hidden></p>
+        </details>
       </div>
     </section>
 
@@ -327,10 +338,6 @@
 
         <span class="card-title" data-i18n="pg.batchTitle">Batch Comparison</span>
         <div class="spacer"></div>
-        <label class="chart-select-label" for="batchTrials" data-i18n="pg.batchTrialsLabel">Trials</label>
-        <input class="field num batch-num" id="batchTrials" type="number" min="1" max="50" step="1" value="5" inputmode="numeric" autocomplete="off" data-i18n-title="pg.batchTrialsTitle" title="Independent trials M (1–50)">
-        <label class="chart-select-label" id="batchSpinsLabel" for="batchSpins" data-i18n="pg.batchSpinsDefault">Spins / trial</label>
-        <input class="field num batch-num" id="batchSpins" type="number" min="1" max="100000" step="1000" value="10000" inputmode="numeric" autocomplete="off" data-i18n-title="pg.batchSpinsTitle" title="Spins per trial N (1–100000)">
         <button type="button" class="btn" id="batchRun" data-i18n-title="pg.batchRunTitle" title="Run M independent trials of N spins (press B)" data-i18n-html="pg.batchRunHtml">Run Batch <kbd>B</kbd></button>
         <button type="button" class="btn ghost" id="batchClear" disabled data-i18n-title="pg.batchClearTitle" title="Clear the batch results (press N). Session counts and history are untouched." data-i18n-html="pg.batchClearHtml">Clear <kbd>N</kbd></button>
         <button type="button" class="btn ghost var-toggle" id="batchPngBtn" disabled data-i18n-title="pg.batchPngTitle" title="Download batch comparison chart as PNG">PNG</button>
@@ -338,6 +345,15 @@
         <button type="button" class="btn ghost var-toggle" id="batchJsonBtn" disabled data-i18n-title="pg.batchJsonTitle" title="Download batch trials as JSON">JSON</button>
         <button type="button" class="btn ghost" id="batchToggle" hidden aria-expanded="true" data-i18n-title="pg.batchToggleTitle" title="Collapse or expand the comparison" data-i18n="settings.hide">Hide</button>
       </div>
+      <details class="advanced-panel">
+        <summary data-i18n="ui.advancedOptions">Advanced Options</summary>
+        <div class="batch-advanced-body">
+          <label class="chart-select-label" for="batchTrials" data-i18n="pg.batchTrialsLabel">Trials</label>
+          <input class="field num batch-num" id="batchTrials" type="number" min="1" max="50" step="1" value="5" inputmode="numeric" autocomplete="off" data-i18n-title="pg.batchTrialsTitle" title="Independent trials M (1–50)">
+          <label class="chart-select-label" id="batchSpinsLabel" for="batchSpins" data-i18n="pg.batchSpinsDefault">Spins / trial</label>
+          <input class="field num batch-num" id="batchSpins" type="number" min="1" max="100000" step="1000" value="10000" inputmode="numeric" autocomplete="off" data-i18n-title="pg.batchSpinsTitle" title="Spins per trial N (1–100000)">
+        </div>
+      </details>
       <div class="card-body" id="batchBody" hidden>
         <div class="batch-legend" id="batchLegend"></div>
         <div class="batch-stage"><canvas id="batchCanvas" role="img" data-i18n-aria="pg.batchCanvasAria" aria-label="Batch comparison chart"></canvas></div>

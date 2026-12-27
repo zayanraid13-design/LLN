@@ -47,6 +47,11 @@
       </div>
     </header>
     <main class="mc-app">
+      <ol class="steps-bar">
+        <li data-i18n="mc.step1">Pick a method.</li>
+        <li data-i18n="mc.step2">Press Run and watch the chart.</li>
+        <li data-i18n="mc.step3">Open Advanced Options to change inputs.</li>
+      </ol>
       <div class="kaomoji-band" aria-hidden="true"><span class="kaomoji" aria-hidden="true">^_^</span><span class="kaomoji" aria-hidden="true">&gt;_&lt;!</span></div>
       <aside class="mc-sidebar">
         <section class="card mc-controls">
@@ -96,25 +101,6 @@
               </select>
               <p id="mcIntegrandDesc" class="mc-integrand-desc" aria-live="polite" hidden></p>
             </label>
-            <section id="mcCustomIntegrandPanel" class="mc-custom-panel" hidden data-i18n-aria="mc.customFn" aria-label="Custom function">
-              <div id="mcFormulaRow" class="mc-formula-row">
-                <input id="mcFormulaInput" class="field mono" type="text" autocomplete="off" spellcheck="false" value="x^2 + 0.2" data-i18n-aria="mc.formulaAria" aria-label="Custom function f(x)">
-                <button id="mcSymbolBtn" class="btn" type="button" data-i18n-aria="mc.insertSymbol" aria-label="Insert math symbol" aria-expanded="false" aria-controls="mcSymbolPopover">#</button>
-                <div id="mcSymbolPopover" class="mc-symbol-popover" hidden role="group" data-i18n-aria="mc.mathSymbols" aria-label="Math symbols">
-                  <button type="button" data-insert="π">π</button><button type="button" data-insert="e">e</button><button type="button" data-insert="√()">√()</button><button type="button" data-insert="^">^</button><button type="button" data-insert="sin()">sin()</button><button type="button" data-insert="cos()">cos()</button><button type="button" data-insert="tan()">tan()</button><button type="button" data-insert="ln()">ln()</button><button type="button" data-insert="abs()">abs()</button>
-                </div>
-              </div>
-              <div class="mc-preset-row">
-                <div id="mcPresetNameWrap" class="emoji-input-wrap"><input id="mcPresetName" class="field" type="text" maxlength="32" data-i18n-placeholder="mc.presetNamePh" placeholder="Preset name" data-i18n-aria="mc.presetNameAria" aria-label="Preset name"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" title="Insert emoji" data-i18n-title="common.insertEmoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
-                <div id="mcPresetDescWrap" class="emoji-input-wrap"><input id="mcPresetDesc" class="field" type="text" maxlength="90" data-i18n-placeholder="mc.presetDescPh" placeholder="Optional description" autocomplete="off" data-i18n-aria="mc.presetDescAria" aria-label="Custom preset description"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" title="Insert emoji" data-i18n-title="common.insertEmoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
-                <button id="mcSavePresetBtn" class="btn" type="button" data-i18n="mc.savePreset">Save Preset</button>
-                <button id="mcEditPresetBtn" class="btn" type="button" hidden data-i18n="mc.editPreset">Edit Preset</button>
-                <button id="mcConfirmPresetBtn" class="btn" type="button" hidden data-i18n="mc.confirm">Confirm</button>
-                <button id="mcCancelPresetBtn" class="btn ghost" type="button" hidden data-i18n="common.cancel">Cancel</button>
-                <button id="mcDeletePresetBtn" class="btn" type="button" hidden data-i18n="mc.delete">Delete</button>
-              </div>
-              <p id="mcFormulaError" class="mc-formula-error" role="alert" aria-live="polite" hidden></p>
-            </section>
             <label id="mcMethodRow" hidden>
               <span data-i18n="mc.estimator">Estimator</span>
               <select id="mcEstimator" class="field">
@@ -133,21 +119,8 @@
               </output>
               <input id="mcWalkSteps" type="range" min="1" max="200" value="20">
             </label>
-            <label>
-              <span data-i18n="mc.seed">Seed</span>
-              <div class="mc-inline">
-                <input id="mcSeedInput" class="field" value="lln-monte-carlo" data-i18n-aria="mc.seedAria" aria-label="Random seed">
-                <button id="mcDiceBtn" class="btn" type="button" data-i18n-aria="mc.diceAria" aria-label="Generate random seed">
-                  🎲
-                </button>
-              </div>
-            </label>
-            <label>
-              <span data-i18n="mc.samplesLabel">Samples</span> <kbd>6</kbd>
-              <input id="mcCustomN" class="field" type="number" min="1" max="1000000" value="1000">
-            </label>
             <div class="mc-actions">
-              <button id="mcRunBtn" class="btn primary" type="button"><span class="mc-btn-label" data-i18n="mc.run">Run samples</span> <kbd>S</kbd></button>
+              <button id="mcRunBtn" class="btn primary btn-primary-cta" type="button"><span class="mc-btn-label" data-i18n="mc.run">Run samples</span> <kbd>S</kbd></button>
               <button id="mcStreamBtn" class="btn" type="button"><span class="mc-btn-label" data-i18n="mc.stream">▶ Live stream</span> <kbd>P</kbd></button>
               <button id="mcResetBtn" class="btn danger-ghost" type="button"><span class="mc-btn-label" data-i18n="mc.reset">Reset</span> <kbd>R</kbd></button>
             </div>
@@ -158,20 +131,57 @@
               <button class="btn" data-add="1000">+1,000 <kbd>4</kbd></button>
               <button class="btn" data-add="10000">+10,000 <kbd>5</kbd></button>
             </div>
-            <div class="mc-export">
-              <button id="mcStagePngBtn" class="btn" data-i18n="mc.stagePng">
-                Stage PNG
-              </button>
-              <button id="mcConvPngBtn" class="btn" data-i18n="mc.chartPng">
-                Chart PNG
-              </button>
-              <button id="mcCsvBtn" class="btn">
-                CSV
-              </button>
-              <button id="mcJsonBtn" class="btn">
-                JSON
-              </button>
-            </div>
+            <details class="advanced-panel">
+              <summary data-i18n="ui.advancedOptions">Advanced Options</summary>
+              <div class="card-body advanced-panel-body">
+                <label>
+                  <span data-i18n="mc.seed">Seed</span>
+                  <div class="mc-inline">
+                    <input id="mcSeedInput" class="field" value="lln-monte-carlo" data-i18n-aria="mc.seedAria" aria-label="Random seed">
+                    <button id="mcDiceBtn" class="btn" type="button" data-i18n-aria="mc.diceAria" aria-label="Generate random seed">
+                      🎲
+                    </button>
+                  </div>
+                </label>
+                <label>
+                  <span data-i18n="mc.samplesLabel">Samples</span> <kbd>6</kbd>
+                  <input id="mcCustomN" class="field" type="number" min="1" max="1000000" value="1000">
+                </label>
+                <section id="mcCustomIntegrandPanel" class="mc-custom-panel" hidden data-i18n-aria="mc.customFn" aria-label="Custom function">
+                  <div id="mcFormulaRow" class="mc-formula-row">
+                    <input id="mcFormulaInput" class="field mono" type="text" autocomplete="off" spellcheck="false" value="x^2 + 0.2" data-i18n-aria="mc.formulaAria" aria-label="Custom function f(x)">
+                    <button id="mcSymbolBtn" class="btn" type="button" data-i18n-aria="mc.insertSymbol" aria-label="Insert math symbol" aria-expanded="false" aria-controls="mcSymbolPopover">#</button>
+                    <div id="mcSymbolPopover" class="mc-symbol-popover" hidden role="group" data-i18n-aria="mc.mathSymbols" aria-label="Math symbols">
+                      <button type="button" data-insert="π">π</button><button type="button" data-insert="e">e</button><button type="button" data-insert="√()">√()</button><button type="button" data-insert="^">^</button><button type="button" data-insert="sin()">sin()</button><button type="button" data-insert="cos()">cos()</button><button type="button" data-insert="tan()">tan()</button><button type="button" data-insert="ln()">ln()</button><button type="button" data-insert="abs()">abs()</button>
+                    </div>
+                  </div>
+                  <div class="mc-preset-row">
+                    <div id="mcPresetNameWrap" class="emoji-input-wrap"><input id="mcPresetName" class="field" type="text" maxlength="32" data-i18n-placeholder="mc.presetNamePh" placeholder="Preset name" data-i18n-aria="mc.presetNameAria" aria-label="Preset name"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" title="Insert emoji" data-i18n-title="common.insertEmoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
+                    <div id="mcPresetDescWrap" class="emoji-input-wrap"><input id="mcPresetDesc" class="field" type="text" maxlength="90" data-i18n-placeholder="mc.presetDescPh" placeholder="Optional description" autocomplete="off" data-i18n-aria="mc.presetDescAria" aria-label="Custom preset description"><button type="button" class="btn ghost emoji-trigger" data-i18n-aria="common.insertEmoji" aria-label="Insert emoji" title="Insert emoji" data-i18n-title="common.insertEmoji" aria-haspopup="dialog" aria-expanded="false" aria-controls="emojiPickerPopover">😊</button></div>
+                    <button id="mcSavePresetBtn" class="btn" type="button" data-i18n="mc.savePreset">Save Preset</button>
+                    <button id="mcEditPresetBtn" class="btn" type="button" hidden data-i18n="mc.editPreset">Edit Preset</button>
+                    <button id="mcConfirmPresetBtn" class="btn" type="button" hidden data-i18n="mc.confirm">Confirm</button>
+                    <button id="mcCancelPresetBtn" class="btn ghost" type="button" hidden data-i18n="common.cancel">Cancel</button>
+                    <button id="mcDeletePresetBtn" class="btn" type="button" hidden data-i18n="mc.delete">Delete</button>
+                  </div>
+                  <p id="mcFormulaError" class="mc-formula-error" role="alert" aria-live="polite" hidden></p>
+                </section>
+                <div class="mc-export">
+                  <button id="mcStagePngBtn" class="btn" data-i18n="mc.stagePng">
+                    Stage PNG
+                  </button>
+                  <button id="mcConvPngBtn" class="btn" data-i18n="mc.chartPng">
+                    Chart PNG
+                  </button>
+                  <button id="mcCsvBtn" class="btn">
+                    CSV
+                  </button>
+                  <button id="mcJsonBtn" class="btn">
+                    JSON
+                  </button>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
       </aside>

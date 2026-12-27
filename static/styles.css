@@ -663,6 +663,54 @@ kbd{
   border-color:rgba(43,22,2,.38);
   color:#2b1602
 }
+/* v1.0.1 primary CTA: keep the 48px / 12x24 / 1.1rem action sizing on the Spin button */
+.btn.spin-btn.btn-primary-cta{
+  min-height:48px;
+  padding:12px 24px;
+  font-size:1.1rem;
+  font-weight:700;
+  line-height:1.2;
+  color:#1b1000;
+  background:linear-gradient(135deg,#ffb020,#ff7a3d);
+  border:2px solid currentColor;
+  border-radius:12px;
+  white-space:normal;
+  overflow-wrap:break-word;
+  max-width:100%;
+  box-sizing:border-box
+}
+.btn.spin-btn.btn-primary-cta:hover:not(:disabled){
+  border-color:currentColor;
+  filter:brightness(1.05);
+  transform:translateY(-1px);
+  box-shadow:0 8px 28px rgba(255,150,40,.5)
+}
+.btn.spin-btn.btn-primary-cta:active:not(:disabled){
+  border-color:currentColor;
+  transform:translateY(0) scale(.98)
+}
+.btn.spin-btn.btn-primary-cta kbd{
+  background:rgba(27,16,0,.14);
+  border-color:rgba(27,16,0,.45);
+  color:#1b1000
+}
+:root[data-theme="light"] .btn.spin-btn.btn-primary-cta{
+  color:#1b1000;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);
+  border-color:currentColor
+}
+:root[data-hc="on"] .btn.spin-btn.btn-primary-cta{
+  background:#ffdf70;
+  color:#000;
+  border-color:#fff;
+  box-shadow:none
+}
+:root[data-theme="light"][data-hc="on"] .btn.spin-btn.btn-primary-cta{
+  background:#5b3ab5;
+  color:#fff;
+  border-color:#000;
+  box-shadow:none
+}
 .btn-spinner{
   display:none;
   width:14px;
@@ -1394,40 +1442,45 @@ noscript .ns{
   .app{
     display:flex;
     flex-direction:column;
+    align-items:stretch;
     gap:16px;
     padding:16px 16px 32px
   }
   .sidebar,.main-col,.viz-row{
     display:contents
   }
+  .app .card{width:100%;max-width:100%;min-width:0}
+  .app > .site-footer{order:99}
   .sidebar{
     position:static;
     max-height:none
   }
-  #spinCard{
+  #presetsCard{
     order:1
   }
-  #wheelCard{
+  #spinCard{
     order:2
   }
-  #resultsCard{
+  #wheelCard{
     order:3
   }
-  #chartsCard{
+  #resultsCard{
     order:4
   }
-  #statsCard{
+  #chartsCard{
     order:5
   }
-  #batchCard{
+  #statsCard{
     order:6
   }
-  #variablesCard{
+  #batchCard{
     order:7
   }
-  #presetsCard{
+  #variablesCard{
     order:8
   }
+  .preset-grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .preset-grid .preset{flex:0 0 auto;width:160px;min-width:140px;max-width:160px;scroll-snap-align:start}
   .charts-grid{
     grid-template-columns:1fr
   }
@@ -1808,4 +1861,11 @@ body.spinning:not(.streaming) .spin-btn svg{
 :root[data-dyscalculia="on"] .quiz-feedback:not(:empty){
   padding-top:8px;
   border-top:1px solid var(--border);
+}
+/* v1.0.1: keep preset picker and Spin CTA above the fold on desktop */
+@media (min-width:981px){
+  .sidebar > #presetsCard{order:1}
+  .sidebar > #spinCard{order:2}
+  .sidebar > #variablesCard{order:3}
+  .sidebar > #statsCard{order:4}
 }

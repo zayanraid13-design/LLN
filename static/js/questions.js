@@ -185,7 +185,7 @@ function saveSession(){
 }
 
 function updateMakeButton(){
-  els.make.textContent = t('questions.make',{level:levelLabel(els.level.value)}) + (selectedTopics.size ? ` (${t('questions.selected',{count:selectedTopics.size})})` : '');
+  els.make.textContent = t('quiz.start') + (selectedTopics.size ? ` (${t('questions.selected',{count:selectedTopics.size})})` : '');
 }
 
 function renderProgress(){
