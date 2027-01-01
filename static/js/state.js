@@ -109,7 +109,8 @@ export const stateHooks = {
   updateConvOverlapNote: () => {},
   renderBatch: () => {},
   clearBatch: () => {},
-  setBatchBusy: () => {}
+  setBatchBusy: () => {},
+  syncPresets: () => {}
 };
 
 export const totalWeight = () => state.variables.reduce((s, v) => s + v.weight, 0);
@@ -291,7 +292,8 @@ const TICONS = {
 export function toast(msg, opts = {}){
   const { type = 'info', duration = 2800, action = null } = opts;
   const box = els.toasts;
-  while (box.children.length >= 3) box.firstChild.remove();
+  const maxToasts = (typeof window !== 'undefined' && window.innerWidth <= 560) ? 1 : 2;
+  while (box.children.length >= maxToasts) box.firstChild.remove();
   const node = document.createElement('div');
   node.className = 'toast ' + type;
   node.innerHTML = '<span class="t-icon">' + (TICONS[type] || TICONS.info) + '</span><span class="t-msg">' + esc(msg) + '</span>';
@@ -573,6 +575,7 @@ export function restore(s){
   state.mysteryActive = state.mystery && !!s.mysteryActive;
   stateHooks.resetQuiz();
   stateHooks.updateHideCardUi();
+  stateHooks.syncPresets();
   els.seedInput.value = s.seedInput;
   state.pulse = 0; state.chartPulse = 0; state.particles.length = 0;
   ensureSelected(); stateHooks.renderVariableList(); stateHooks.renderMeta(); stateHooks.renderData();

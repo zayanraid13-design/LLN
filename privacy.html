@@ -22,7 +22,7 @@
       </div>
     </a>
     <div class="spacer"></div>
-    <div class="top-controls">
+    <nav class="top-controls" aria-label="Main navigation" data-i18n-aria="mc.navAria">
       <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle"><span data-i18n="nav.home">Home</span></a>
       <div class="nav-dropdown">
         <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="llnMenu" data-i18n="nav.menuLln">LLN</button>
@@ -40,8 +40,8 @@
       </div>
       <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself" data-i18n-title="nav.test"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
       <a class="nav-link" id="offlineDownloadLink" href="./download.html" title="Download the offline package" data-i18n="nav.download" data-i18n-title="nav.downloadTitle">Offline Download</a>
-      <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
-    </div>
+      <select id="navLangSelect" class="field nav-lang-select" aria-label="Language" data-i18n-aria="settings.language"><option value="en">🇬🇧 English</option></select><button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+    </nav>
   </div>
 </header>
 
@@ -56,21 +56,12 @@
       <h3 data-i18n="privacy.s1.title">Simulations run on your device</h3>
       <p data-i18n="privacy.s1.p1">Probability simulations, Monte Carlo estimates, custom functions, presets, audio and Test Yourself checks run in your browser. Your inputs and results are not sent to the site owner. The public site has no accounts and no application database.</p>
       <p data-i18n="privacy.s1.p2">Shareable #cfg= wheel links use the URL fragment (location.hash). Browsers do not send this fragment in HTTP requests. The public static site does not use a backend.</p>
-      <ul>
-        <li data-i18n="privacy.s1.li1">Simulations, custom functions, audio and quiz checks run on your device.</li>
-        <li data-i18n="privacy.s1.li2">Shareable #cfg= links stay in location.hash and are not sent to a server.</li>
-        <li data-i18n="privacy.s1.li3">The public site has no accounts and no application database.</li>
-      </ul>
     </article>
 
     <article class="card" style="--accent:var(--cyan)">
       <h3 data-i18n="privacy.s2.title">No analytics or tracking cookies</h3>
       <p data-i18n="privacy.s2.p1">The app has no analytics, advertising or tracking scripts. The static site code does not use document.cookie. The public static site has no backend data collection.</p>
       <p data-i18n="privacy.s2.p2">The optional local server is separate from the public static site. It keeps simulation state in memory on your computer and can set one functional lln_session cookie as a session fallback.</p>
-      <ul>
-        <li data-i18n="privacy.s2.li1">No analytics, advertising or tracking scripts.</li>
-        <li data-i18n="privacy.s2.li2">No tracking cookies. The public site has no backend data collection.</li>
-      </ul>
     </article>
 
     <article class="card card-wide" style="--accent:var(--magenta)">

@@ -42,23 +42,23 @@
           <a class="sound-btn" href="./questions.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
           <a class="sound-btn" href="./download.html" data-i18n="nav.download" data-i18n-title="nav.downloadTitle" title="Download the offline package"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="nav.download">Offline Download</span></a>
           <button type="button" class="sound-btn" id="helpBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="help.button" data-i18n-title="help.buttonTitle" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (press ?)"><span class="mono">?</span><span class="s-label" data-i18n="help.keysLabel">Keys</span></button>
-          <button type="button" class="sound-btn" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle" aria-label="Settings" title="Settings (press #)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+          <select id="navLangSelect" class="field nav-lang-select" aria-label="Language" data-i18n-aria="settings.language"><option value="en">🇬🇧 English</option></select><button type="button" class="sound-btn" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle" aria-label="Settings" title="Settings (press #)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
         </nav>
       </div>
     </header>
     <main class="mc-app">
       <ol class="steps-bar">
         <li data-i18n="mc.step1">Pick a method.</li>
-        <li data-i18n="mc.step2">Press Run and watch the chart.</li>
+        <li data-i18n="mc.step2">Press Run samples and watch the chart.</li>
         <li data-i18n="mc.step3">Open Advanced Options to change inputs.</li>
       </ol>
       <div class="kaomoji-band" aria-hidden="true"><span class="kaomoji" aria-hidden="true">^_^</span><span class="kaomoji" aria-hidden="true">&gt;_&lt;!</span></div>
       <aside class="mc-sidebar">
         <section class="card mc-controls">
           <header class="card-head">
-            <span class="card-title" data-i18n="mc.setup">
+            <h2 class="card-title" data-i18n="mc.setup">
               Experiment setup
-            </span>
+            </h2>
           </header>
           <div class="card-body">
             <label>
@@ -119,6 +119,7 @@
               </output>
               <input id="mcWalkSteps" type="range" min="1" max="200" value="20">
             </label>
+            <p class="note mc-method-note" id="mcMethodNote" data-i18n="mc.buffonNote" hidden>Needle length = line spacing = 1; P(cross) = 2l/(πd); π̂ = 2n / hits.</p>
             <div class="mc-actions">
               <button id="mcRunBtn" class="btn primary btn-primary-cta" type="button"><span class="mc-btn-label" data-i18n="mc.run">Run samples</span> <kbd>S</kbd></button>
               <button id="mcStreamBtn" class="btn" type="button"><span class="mc-btn-label" data-i18n="mc.stream">▶ Live stream</span> <kbd>P</kbd></button>
@@ -132,7 +133,7 @@
               <button class="btn" data-add="10000">+10,000 <kbd>5</kbd></button>
             </div>
             <details class="advanced-panel">
-              <summary data-i18n="ui.advancedOptions">Advanced Options</summary>
+              <summary data-i18n="ui.advancedMcOpts">Advanced Options: seed, samples &amp; formula</summary>
               <div class="card-body advanced-panel-body">
                 <label>
                   <span data-i18n="mc.seed">Seed</span>
@@ -149,7 +150,7 @@
                 </label>
                 <section id="mcCustomIntegrandPanel" class="mc-custom-panel" hidden data-i18n-aria="mc.customFn" aria-label="Custom function">
                   <div id="mcFormulaRow" class="mc-formula-row">
-                    <input id="mcFormulaInput" class="field mono" type="text" autocomplete="off" spellcheck="false" value="x^2 + 0.2" data-i18n-aria="mc.formulaAria" aria-label="Custom function f(x)">
+                    <input id="mcFormulaInput" class="field mono" type="text" autocomplete="off" spellcheck="false" value="x^2 + 0.2" aria-describedby="mcIntegrandDesc mcFormulaError" aria-invalid="false" data-i18n-aria="mc.formulaAria" aria-label="Custom function f(x)">
                     <button id="mcSymbolBtn" class="btn" type="button" data-i18n-aria="mc.insertSymbol" aria-label="Insert math symbol" aria-expanded="false" aria-controls="mcSymbolPopover">#</button>
                     <div id="mcSymbolPopover" class="mc-symbol-popover" hidden role="group" data-i18n-aria="mc.mathSymbols" aria-label="Math symbols">
                       <button type="button" data-insert="π">π</button><button type="button" data-insert="e">e</button><button type="button" data-insert="√()">√()</button><button type="button" data-insert="^">^</button><button type="button" data-insert="sin()">sin()</button><button type="button" data-insert="cos()">cos()</button><button type="button" data-insert="tan()">tan()</button><button type="button" data-insert="ln()">ln()</button><button type="button" data-insert="abs()">abs()</button>
@@ -212,7 +213,7 @@
             </strong>
           </div>
           <div>
-            <span data-i18n="mc.guide">
+            <span data-i18n="mc.guide" data-i18n-title="mc.guideTitle" title="Dartboard: π ± 1.96·SE around theory. Other methods: estimate ± 1.96·SE.">
               95% guide
             </span>
             <strong id="mcBand">
@@ -228,7 +229,7 @@
             </strong>
           </div>
           <div>
-            <span data-i18n="mc.hits">
+            <span id="mcHitsLabel" data-i18n="mc.hits">
               Hits / crossings
             </span>
             <strong id="mcHits">
@@ -238,16 +239,17 @@
         </div>
         <section class="card mc-stage-card">
           <header class="card-head">
-            <span class="card-title" id="mcStageTitle" data-i18n="mc.stageDart">
+            <h2 class="card-title" id="mcStageTitle" data-i18n="mc.stageDart">
               Dartboard sample
-            </span>
+            </h2>
             <button type="button" class="btn ghost var-toggle" id="mcSkipBtn" disabled data-i18n-title="mc.skipTitle" title="Skip the current animation now"><span data-i18n="mc.skip">Skip</span> <kbd>K</kbd></button>
             <button type="button" class="btn ghost var-toggle" id="mcSkipAllBtn" aria-pressed="false" data-i18n-title="mc.skipAllTitle" title="Automatically skip all animations (On / Off)" data-i18n="mc.skipAllOff">
               Skip all: Off
             </button>
           </header>
           <div class="mc-stage" id="mcStage">
-            <canvas id="mcCanvas" data-i18n-aria="mc.canvasAria" aria-label="Monte Carlo sample visualization">
+            <canvas id="mcCanvas" role="img" data-i18n-aria="mc.canvasAria" aria-label="Monte Carlo sample visualization">
+              <span data-i18n="mc.canvasAria">Monte Carlo sample visualization</span>
             </canvas>
           </div>
           <div class="dys-callout mc-dys-callout" id="mcRmsCallout" data-dys-callout="rms" role="note" hidden>
@@ -257,17 +259,19 @@
         </section>
         <section class="card mc-chart-card">
           <header class="card-head">
-            <span class="card-title" data-i18n="mc.convergenceTitle">
+            <h2 class="card-title" data-i18n="mc.convergenceTitle">
               Convergence
-            </span>
-            <button id="mcScaleBtn" class="btn" type="button" aria-pressed="false"><span class="mc-btn-label" data-i18n="mc.logX">Log X</span> <kbd>X</kbd></button>
+            </h2>
+            <button id="mcScaleBtn" class="btn" type="button" aria-pressed="false" data-i18n-aria="help.mc.scale"><span class="mc-btn-label" data-i18n="mc.logX">Log X</span> <kbd>X</kbd></button>
           </header>
           <div class="mc-chart">
-            <canvas id="mcConvCanvas" data-i18n-aria="mc.chartAria" aria-label="Estimate convergence with 95 percent standard error band">
+            <canvas id="mcConvCanvas" role="img" data-i18n-aria="mc.chartAria" aria-label="Estimate convergence with 95 percent standard error band">
+              <span data-i18n="mc.chartAria">Estimate convergence with 95 percent standard error band</span>
             </canvas>
             <div id="mcTooltip" class="mc-tooltip" hidden>
             </div>
           </div>
+          <p class="note mc-conv-note" data-i18n="mc.convNote">Error shrinks like 1/√n. The shaded band is estimate ± 1.96·SE.</p>
           <div class="dys-callout mc-dys-callout" data-dys-callout="se" role="note">
             <span class="dys-callout-label" data-i18n="dys.explain.label"></span>
             <span data-i18n="dys.explain.se"></span>

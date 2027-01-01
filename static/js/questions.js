@@ -152,12 +152,12 @@ function renderFeedbackForState(){
   if (lastCorrect) {
     els.feedback.className = 'q-feedback good';
     els.feedback.innerHTML = t('questions.correct');
-    const next = $('#nextQuestionLink', els.feedback);
-    if (next) next.addEventListener('click', loadNewQuestion);
   } else {
     els.feedback.className = 'q-feedback bad';
-    els.feedback.textContent = t('questions.wrong', { answer: currentQuestion.displayAnswer });
+    els.feedback.innerHTML = '<span>' + esc(t('questions.wrong', { answer: currentQuestion.displayAnswer })) + '</span> <button type="button" class="q-next-link" id="nextQuestionLink">' + esc(t('questions.tryAnother')) + '</button>';
   }
+  const next = $('#nextQuestionLink', els.feedback);
+  if (next) next.addEventListener('click', loadNewQuestion);
   decorateMathDom(els.feedback);
 }
 
@@ -303,6 +303,8 @@ els.form.addEventListener('submit', (event) => {
     AudioFX.wrongBonk();
     renderWorkingSteps();
     els.working.hidden = false;
+    const next = $('#nextQuestionLink', els.feedback);
+    if (next) next.focus();
   }
   saveSession();
 });

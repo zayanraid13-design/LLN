@@ -164,8 +164,8 @@ body{
   flex-direction:column;
   gap:16px;
   position:sticky;
-  top:82px;
-  max-height:calc(100vh - 98px);
+  top:calc(var(--topbar-h, 104px) + 12px);
+  max-height:calc(100vh - var(--topbar-h, 104px) - 60px);
   overflow-y:auto;
   overflow-x:hidden;
   padding:2px 4px 8px 2px;
@@ -235,8 +235,10 @@ body.spinning .sidebar{
   height:13px
 }
 .card-title{
+  margin:0;
   font-size:12px;
   font-weight:700;
+  line-height:inherit;
   text-transform:uppercase;
   letter-spacing:.14em;
   color:var(--muted)
@@ -432,7 +434,7 @@ kbd{
 }
 .cp-row{
   display:grid;
-  grid-template-columns:11px minmax(0,1fr) 64px 26px;
+  grid-template-columns:11px minmax(0,1fr) 64px 36px;
   gap:8px;
   align-items:center
 }
@@ -461,7 +463,7 @@ kbd{
 }
 .list-head,.var-row{
   display:grid;
-  grid-template-columns:14px minmax(0,1fr) 70px 58px 42px 26px;
+  grid-template-columns:14px minmax(0,1fr) 70px 58px 42px 36px;
   gap:6px;
   align-items:center
 }
@@ -1552,7 +1554,7 @@ noscript .ns{
 @media (max-width:360px){
   .list-head{display:none}
   .var-row{
-    grid-template-columns:14px minmax(0,1fr) 58px 48px 38px 26px;
+    grid-template-columns:14px minmax(0,1fr) 58px 48px 38px 36px;
     grid-template-areas:"dot name name name name remove" "weight weight value value pct pct";
     row-gap:6px
   }
@@ -1564,10 +1566,19 @@ noscript .ns{
   .var-row>.var-pct{grid-area:pct}
   .var-row>.remove{grid-area:remove}
   body.focus-mode .var-row{
-    grid-template-columns:14px minmax(0,1fr) 58px 38px 26px;
+    grid-template-columns:14px minmax(0,1fr) 58px 38px 36px;
     grid-template-areas:"dot name name name remove" "weight weight pct pct pct"
   }
 }
+/* ============ v1.0.2 PRESET ACTIVE STATE & BATCH TABLE ============ */
+.preset.active{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
+.preset.active .p-name{color:var(--ink)}
+#batchLegend{max-width:100%;min-width:0}
+#batchLegend .pill{white-space:normal;overflow-wrap:anywhere;height:auto;max-width:100%;line-height:1.35}
+.batch-table-scroll{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.batch-table-scroll table{margin:0}
+.batch-table-scroll:focus-visible,.results-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mc-method-note,.mc-conv-note{margin:8px 0 0}
 /* The preset grid, quick-spin row, until row, insight labels and variable table headers above are
    language-agnostic on purpose: translated labels of any length wrap or shrink inside their cell instead of overflowing. */
 /* Dyscalculia band readout wraps in the two-column insights grid (all languages) */
@@ -1705,7 +1716,7 @@ body.focus-mode #statsCard,body.focus-mode #batchCard,body.focus-mode .seed-row,
   display:none
 }
 body.focus-mode .list-head,body.focus-mode .var-row{
-  grid-template-columns:14px minmax(0,1fr) 70px 42px 26px
+  grid-template-columns:14px minmax(0,1fr) 70px 42px 36px
 }
 .cp-actions{
   display:flex;
@@ -1868,4 +1879,13 @@ body.spinning:not(.streaming) .spin-btn svg{
   .sidebar > #spinCard{order:2}
   .sidebar > #variablesCard{order:3}
   .sidebar > #statsCard{order:4}
+}
+@media (max-width:480px), (pointer:coarse){
+  .cp-row{grid-template-columns:11px minmax(0,1fr) 64px 44px}
+  .list-head,.var-row{grid-template-columns:14px minmax(0,1fr) 70px 58px 42px 44px}
+  body.focus-mode .list-head,body.focus-mode .var-row{grid-template-columns:14px minmax(0,1fr) 70px 42px 44px}
+}
+@media (max-width:360px){
+  .var-row{grid-template-columns:14px minmax(0,1fr) 58px 48px 38px 44px}
+  body.focus-mode .var-row{grid-template-columns:14px minmax(0,1fr) 58px 38px 44px}
 }

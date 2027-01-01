@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -21,6 +22,30 @@ HAVE_NODE = shutil.which("node") is not None
 SKIP_REASON = "node is not installed"
 
 PRELUDE = "globalThis.matchMedia = () => ({ matches: false });\n"
+
+
+def _rmtree_temp(path):
+    """Remove a temp tree, clearing read-only bits copied from Windows source dirs."""
+    for attempt in range(3):
+        if not os.path.exists(path):
+            return
+        for root, dirs, files in os.walk(path):
+            for name in dirs + files:
+                target = os.path.join(root, name)
+                try:
+                    os.chmod(target, os.stat(target).st_mode | 0o200)
+                except OSError:
+                    pass
+        try:
+            os.chmod(path, os.stat(path).st_mode | 0o200)
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(0.2)
 
 
 @unittest.skipUnless(HAVE_NODE, SKIP_REASON)
@@ -36,7 +61,7 @@ class TestAnimationMath(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
+        _rmtree_temp(cls.tmp)
 
     def run_js(self, body):
         script = (

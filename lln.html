@@ -22,13 +22,14 @@
       </div>
     </a>
     <div class="spacer"></div>
-    <div class="top-controls">
+    <nav class="top-controls" aria-label="Main navigation" data-i18n-aria="mc.navAria">
       <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle"><span data-i18n="nav.home">Home</span></a>
       <a class="nav-link" id="topPlaygroundBtn" href="./playground.html" data-go-playground title="Open Playground (press M)" data-i18n="nav.playground" data-i18n-title="nav.playgroundTitle">LLN Playground →</a>
       <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself (press T)" data-i18n-title="pg.testTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
       <a class="nav-link" id="offlineDownloadLink" href="./download.html" title="Download the offline package" data-i18n="nav.download" data-i18n-title="nav.downloadTitle">Offline Download</a>
+      <select id="navLangSelect" class="field nav-lang-select" aria-label="Language" data-i18n-aria="settings.language"><option value="en">🇬🇧 English</option></select>
       <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -66,7 +67,7 @@
       <p>That is why a fair coin or die looks “streaky” or “unfair” at the start. Nothing is broken; there are just too few results for luck to average out.</p>
       <div class="callout">
         <span class="lbl">Try it in the playground</span>
-        Pick <a class="pg-link" href="./playground.html?preset=coin&amp;spin=1" data-go-playground><strong>Fair coin</strong> and press <strong>Quick spin ×1</strong></a> a few times. Watch the line zigzag far above and below 50%.
+        Pick <a class="pg-link" href="./playground.html?preset=coin&amp;spin=1" data-go-playground><strong>Fair coin</strong> and press <strong>Quick flip ×1</strong></a> a few times. Watch the line zigzag far above and below 50%.
       </div>
     </article>
 
@@ -76,7 +77,7 @@
       <p>The early surplus of 3 Heads was never “made up”. It was simply <strong>diluted</strong> by a flood of new, independent flips.</p>
       <div class="callout">
         <span class="lbl">Try it in the playground</span>
-        Press <a class="pg-link" href="./playground.html?stream=1&amp;scale=log" data-go-playground><strong>▶ Live stream</strong> with <strong>Log X</strong></a> (or <a class="pg-link" href="./playground.html?spin=5000&amp;scale=log" data-go-playground><strong>Spin ×5,000</strong> with <strong>Log X</strong></a>). The jagged start flattens onto the dashed theory line.
+        Press <a class="pg-link" href="./playground.html?stream=1&amp;scale=log" data-go-playground><strong>▶ Live stream</strong> with <strong>Log X</strong></a> (or <a class="pg-link" href="./playground.html?spin=5000&amp;scale=log" data-go-playground><strong>Flip ×5,000</strong> with <strong>Log X</strong></a>). The jagged start flattens onto the dashed theory line.
       </div>
     </article>
 
@@ -177,7 +178,7 @@
       </figure>
       <div class="callout">
         <span class="lbl">Try it in the playground</span>
-        Pick <a class="pg-link" href="./playground.html?preset=biased&amp;spin=10" data-go-playground><strong>Biased Coin</strong>, press <strong>Quick spin ×10</strong></a>, and compare the experimental share with the theory share. Then pick <a class="pg-link" href="./playground.html?preset=loaded" data-go-playground><strong>Loaded die</strong></a>: Face 6 has weight 5 out of 10, so its theoretical probability is 50%.
+        Pick <a class="pg-link" href="./playground.html?preset=biased&amp;spin=10" data-go-playground><strong>Biased Coin</strong>, press <strong>Quick flip ×10</strong></a>, and compare the experimental share with the theory share. Then pick <a class="pg-link" href="./playground.html?preset=loaded" data-go-playground><strong>Loaded die</strong></a>: Face 6 has weight 5 out of 10, so its theoretical probability is 50%.
       </div>
     </article>
 
@@ -238,7 +239,7 @@
       </figure>
       <div class="callout">
         <span class="lbl">Try it in the playground</span>
-        On <a class="pg-link" href="./playground.html?preset=biased&amp;spin=100" data-go-playground><strong>Biased Coin</strong>, press <strong>Quick spin ×100</strong></a>, then <strong>Reset counts</strong>, and repeat. The Heads count hovers around 80, usually within ±8.
+        On <a class="pg-link" href="./playground.html?preset=biased&amp;spin=100" data-go-playground><strong>Biased Coin</strong>, press <strong>Quick flip ×100</strong></a>, then <strong>Reset counts</strong>, and repeat. The Heads count hovers around 80, usually within ±8.
       </div>
     </article>
 
@@ -604,7 +605,7 @@
       </figure>
       <div class="callout">
         <span class="lbl">Try it in the playground</span>
-        Load the <a class="pg-link" href="./playground.html?preset=longshot" data-go-playground><strong>Long shot</strong> (1% rare event)</a> preset. <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=100" data-go-playground>Spin ×100</a> to see 0%–3% swings, then <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=10000" data-go-playground>spin ×10,000</a> to watch the Hit share settle inside 0.805%–1.195%.
+        Load the <a class="pg-link" href="./playground.html?preset=longshot" data-go-playground><strong>Long shot</strong> (1% rare event)</a> preset. <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=100" data-go-playground>Simulate ×100</a> to see 0%–3% swings, then <a class="pg-link" href="./playground.html?preset=longshot&amp;spin=10000" data-go-playground>Simulate ×10,000</a> to watch the Hit share settle inside 0.805%–1.195%.
       </div>
     </article>
 
@@ -755,7 +756,7 @@
           <li><strong>Set up the mystery coin.</strong>Load <a class="pg-link" href="./playground.html?preset=coin" data-go-playground><strong>Fair coin</strong></a> or <a class="pg-link" href="./playground.html?preset=biased" data-go-playground><strong>Biased Coin</strong></a>. To make it a blind test, press <a class="pg-link" href="./playground.html?preset=biased&amp;varhide=1" data-go-playground><strong>Hide</strong> on the Variables card</a> so pupils cannot see the weights.</li>
           <li><strong><a class="pg-link" href="./playground.html?preset=biased&amp;spin=20" data-go-playground>Flip 20 times.</a></strong>Press <kbd>5</kbd>, type 20, then press <kbd>S</kbd>. Pupils record the Heads share for each coin. Theory says about 10 Heads for the fair coin and about 16 for the biased one.</li>
           <li><strong>Discuss.</strong>A genuinely fair coin can give anywhere from about 6 to 14 Heads in 20 flips (30% to 70%). A single result in that range proves nothing, so 20 flips are too few to catch a cheat.</li>
-          <li><strong>Flip 1,000 times.</strong>Press <kbd>4</kbd> (<a class="pg-link" href="./playground.html?preset=biased&amp;spin=1000" data-go-playground>Quick spin ×1,000</a>) on each coin. The relative frequency settles near 50% for the fair coin and near 80% for the biased one, so the two are now easy to tell apart.</li>
+          <li><strong>Flip 1,000 times.</strong>Press <kbd>4</kbd> (<a class="pg-link" href="./playground.html?preset=biased&amp;spin=1000" data-go-playground>Quick flip ×1,000</a>) on each coin. The relative frequency settles near 50% for the fair coin and near 80% for the biased one, so the two are now easy to tell apart.</li>
         </ol>
         <div class="callout">
           <span class="lbl">Try it in the playground</span>
@@ -850,7 +851,7 @@
         <p>Students inspect the band, find the regime switch, and test the 1/√<var>n</var> law with the playground’s own controls.</p>
         <ol class="steps">
           <li><strong>Watch the band narrow.</strong><a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;scale=log" data-go-playground>Load <strong>Fair coin</strong>, press <strong>▶ Live stream</strong> and switch on <strong>Log X</strong></a>. Read the 95% band at <var>n</var> = 100, 400 and 1,600: each 4× step in <var>n</var> halves its width.</li>
-          <li><strong>Find the regime transition.</strong>Compare the <strong>95% Band (Exp. %)</strong> column in the Results table just below and just above <var>n</var> = 50 (use <a class="pg-link" href="./playground.html?preset=coin&amp;spin=10" data-go-playground><strong>Quick spin ×10</strong></a>). Below 50 the band is the exact binomial band; from 50 it is <var>p</var> ± 1.96 · SE.</li>
+          <li><strong>Find the regime transition.</strong>Compare the <strong>95% Band (Exp. %)</strong> column in the Results table just below and just above <var>n</var> = 50 (use <a class="pg-link" href="./playground.html?preset=coin&amp;spin=10" data-go-playground><strong>Quick flip ×10</strong></a>). Below 50 the band is the exact binomial band; from 50 it is <var>p</var> ± 1.96 · SE.</li>
           <li><strong>Measure the gap.</strong><a class="pg-link" href="./playground.html?preset=coin&amp;stream=1&amp;mode=gap" data-go-playground>Switch on <strong>Gap (pp)</strong></a> to plot the distance from theory in percentage points, which falls like 1/√<var>n</var>.</li>
           <li><strong>Simulate until all are inside.</strong><a class="pg-link" href="./playground.html?preset=die&amp;until=band" data-go-playground>On <strong>Fair die</strong>, set <strong>Simulate until</strong> to <strong>All in 95% band</strong></a> and press <kbd>U</kbd>. Repeat a few times and compare how many spins each run needs.</li>
           <li><strong>Sample Mean on a fair die.</strong><a class="pg-link" href="./playground.html?preset=die&amp;mean=1&amp;spin=1000" data-go-playground>Still on <strong>Fair die</strong>, press <strong>Sample Mean</strong></a>. The running mean <var>x̄</var><sub><var>n</var></sub> converges to <var>E</var>[<var>X</var>] = 3.5 inside the band 3.5 ± 1.96 · <var>σ</var>/√<var>n</var>, with <var>σ</var> = √(35/12) ≈ 1.71.</li>

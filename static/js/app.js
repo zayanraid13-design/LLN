@@ -51,6 +51,7 @@ function applyStructural(label, fn, opts = {}){
   clearBatch(false); /* variables changed: any batch results are stale */
   state.customWheel = !!opts.customWheel;
   state.activePreset = opts.preset ? { key: opts.preset.key, name: opts.preset.name } : null;
+  buildPresets();
   ensureSelected();
   resetCountsCore();
   renderVariableList(); renderMeta(); renderData();
@@ -157,6 +158,7 @@ const CP_KEY = 'lln-custom-presets';
 /* ================= RESIZE ================= */
 function fit(canvas, stage, storeObj){
   const r = stage.getBoundingClientRect();
+  if (r.width <= 0 || r.height <= 0){ storeObj.w = 0; storeObj.h = 0; return; }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
   canvas.width = Math.round(w * dpr);
@@ -260,6 +262,7 @@ els.equalizeBtn.addEventListener('click', () => {
   syncState.localDirty = true;
   const snap = snapshot();
   state.activePreset = null;
+  buildPresets();
   clearBatch(false);
   state.variables.forEach(v => { v.weight = 1; });
   resetCountsCore();
@@ -277,6 +280,7 @@ els.normalizeBtn.addEventListener('click', () => {
   syncState.localDirty = true;
   const snap = snapshot();
   state.activePreset = null;
+  buildPresets();
   clearBatch(false);
   state.variables.forEach(v => { v.weight = Math.max(0, Math.round((v.weight / tw * 100) * 1000) / 1000); });
   resetCountsCore();
@@ -323,7 +327,7 @@ els.varList.addEventListener('input', e => {
   if (e.target.classList.contains('name-input')){
     const prevKind = state.stage.kind;
     v.name = e.target.value;
-    if (presetContractBroken(prevKind)) state.activePreset = null;
+    if (presetContractBroken(prevKind)){ state.activePreset = null; buildPresets(); }
     if (batchState.data && Array.isArray(batchState.data.names) && batchState.data.names.length === state.variables.length){
       batchState.data.names[i] = v.name || 'Var'; /* keep batch labels in sync; counts and batch results stay intact */
       if (!els.batchBody.hidden && !batchState.busy) renderBatch(batchState.data);
@@ -351,6 +355,7 @@ els.varList.addEventListener('change', e => {
     e.target.value = v.weight;
     if (weightSnap && weightSnapId === v.id && v.weight !== weightBefore){
       state.activePreset = null;
+      buildPresets();
       clearBatch(false); /* weights changed: batch results are stale */
       countsChangedByEdit();
       updatePctLabels(); renderMeta(); renderData();
@@ -455,7 +460,25 @@ function focusCustom(){
   setTimeout(() => els.customN.classList.remove('kbd-hit'), 320);
 }
 els.customFocus.addEventListener('click', focusCustom);
-quickBtns.forEach(b => b.addEventListener('click', () => startSpin(+b.dataset.quick || customN(), b)));
+/* After a quick spin, bring off-screen results into view once the animation ends. */
+function revealResults(){
+  const card = $('#resultsCard');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  if (r.top < vh && r.bottom > 0) return; /* results already on screen */
+  const bar = document.querySelector('.topbar');
+  const off = (bar ? bar.getBoundingClientRect().height : 0) + 8;
+  window.scrollTo({ top: Math.max(0, (window.scrollY || window.pageYOffset || 0) + r.top - off), behavior: reduced ? 'auto' : 'smooth' });
+}
+function revealResultsAfterSpin(){
+  if (state.spinning || untilState.busy || state.streaming){ setTimeout(revealResultsAfterSpin, 80); return; }
+  revealResults();
+}
+quickBtns.forEach(b => b.addEventListener('click', () => {
+  startSpin(+b.dataset.quick || customN(), b);
+  if (state.spinning || state.total > 0) setTimeout(revealResultsAfterSpin, 80);
+}));
 
 els.resetBtn.addEventListener('click', () => {
   if (state.spinning) return;
@@ -740,6 +763,7 @@ let a11yListenerBound = false;
 function boot(){
   Object.assign(stateHooks, {
     applyStructural,
+    syncPresets: buildPresets,
     resetQuiz,
     updateSpinLabel,
     updateConvOverlapNote,
@@ -805,8 +829,8 @@ function boot(){
     }
   }
   if (!hydrated){
-    state.variables = PRESETS.biased.vars.map(([nm, w], i) => ({ id: uid(), name: nm, weight: w, value: inferValue(nm, i) }));
-    state.activePreset = { key: 'biased', name: PRESETS.biased.name };
+    state.variables = PRESETS.coin.vars.map(([nm, w], i) => ({ id: uid(), name: nm, weight: w, value: inferValue(nm, i) }));
+    state.activePreset = { key: 'coin', name: PRESETS.coin.name };
     state.counts = state.variables.map(() => 0);
   }
   ensureSelected();

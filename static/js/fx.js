@@ -7,7 +7,7 @@ const fxPick = a => a[Math.floor(Math.random() * a.length)];
 const fxRand = (a, b) => a + Math.random() * (b - a);
 function fxStart(){
   const cv = document.getElementById('fxCanvas');
-  if (!cv) return false;
+  if (!cv || window.innerWidth <= 0 || window.innerHeight <= 0) return false;
   cv.hidden = false;
   if (!fx.raf){ fx.last = performance.now(); fx.raf = requestAnimationFrame(fxFrame); }
   return true;
@@ -56,6 +56,7 @@ function fxFrame(now){
   if (!cv) return;
   const dt = Math.min(0.05, Math.max(0, (now - fx.last) / 1000)); fx.last = now;
   const dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+  if (W <= 0 || H <= 0){ fx.raf = requestAnimationFrame(fxFrame); return; }
   if (!fx.ctx || fx.w !== W || fx.h !== H || fx.dpr !== dpr){
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     fx.w = W; fx.h = H; fx.dpr = dpr; fx.ctx = cv.getContext('2d');

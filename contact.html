@@ -22,7 +22,7 @@
       </div>
     </a>
     <div class="spacer"></div>
-    <div class="top-controls">
+    <nav class="top-controls" aria-label="Main navigation" data-i18n-aria="mc.navAria">
       <a class="nav-link" href="./index.html" title="Back to Home" data-i18n-title="pg.homeTitle"><span data-i18n="nav.home">Home</span></a>
       <div class="nav-dropdown">
         <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="llnMenu" data-i18n="nav.menuLln">LLN</button>
@@ -40,8 +40,8 @@
       </div>
       <a class="nav-link" id="testYourselfBtn" href="./questions.html" title="Test yourself" data-i18n-title="nav.test"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span data-i18n="nav.test">Test Yourself</span></a>
       <a class="nav-link" id="offlineDownloadLink" href="./download.html" title="Download the offline package" data-i18n="nav.download" data-i18n-title="nav.downloadTitle">Offline Download</a>
-      <button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
-    </div>
+      <select id="navLangSelect" class="field nav-lang-select" aria-label="Language" data-i18n-aria="settings.language"><option value="en">🇬🇧 English</option></select><button type="button" class="nav-link" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings (press #)" data-i18n-aria="nav.settings" data-i18n-title="nav.settingsTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-settings"/></svg><span data-i18n="nav.settings">Settings</span></button>
+    </nav>
   </div>
 </header>
 

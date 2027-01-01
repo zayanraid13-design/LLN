@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -28,6 +29,30 @@ PS = (0.01, 0.2, 0.5, 0.8, 0.99)
 
 # util.js (imported by stats.js) reads matchMedia at module load, so stub it before importing.
 PRELUDE = "globalThis.matchMedia = () => ({ matches: false });\n"
+
+
+def _rmtree_temp(path):
+    """Remove a temp tree, clearing read-only bits copied from Windows source dirs."""
+    for attempt in range(3):
+        if not os.path.exists(path):
+            return
+        for root, dirs, files in os.walk(path):
+            for name in dirs + files:
+                target = os.path.join(root, name)
+                try:
+                    os.chmod(target, os.stat(target).st_mode | 0o200)
+                except OSError:
+                    pass
+        try:
+            os.chmod(path, os.stat(path).st_mode | 0o200)
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(0.2)
 
 
 def imul(a, b):
@@ -75,7 +100,7 @@ class JsTestCase(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
+        _rmtree_temp(cls.tmp)
 
     @classmethod
     def run_js(cls, body):
@@ -87,6 +112,7 @@ class JsTestCase(unittest.TestCase):
         )
         proc = subprocess.run(
             ["node", "--input-type=module", "-e", script],
+            shell=False,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -483,27 +509,12 @@ PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 # Narrow, documented app-wide placeholder exceptions. Each entry records the exact
 # en and translated token counts; the test fails if the mismatch changes or vanishes.
-PLACEHOLDER_EXCEPTIONS = {
-    ("fr", "pg.noTrials"): {
-        "en": {"noun": 1},
-        "translated": {},
-        "reason": (
-            "French uses the complete generic sentence 'Aucune simulation pour le moment' "
-            "without naming a noun. The app calls t('pg.noTrials', {noun: ...}); t() ignores "
-            "unused vars and the sentence is valid for every action, so no literal placeholder "
-            "or runtime error occurs."
-        ),
-    },
-    ("id", "pg.noFlips"): {
-        "en": {},
-        "translated": {"verb": 1},
-        "reason": (
-            "English fixes the action word as 'Flip', while Indonesian parameterises it as "
-            "{verb}. No application code calls t('pg.noFlips'), so this unused key has no "
-            "rendering path and never emits a literal placeholder."
-        ),
-    },
-}
+# No placeholder exceptions remain after LLN-6.4. Every non-English locale
+# must match the English placeholder multiset. lln.maths.card3 uses math
+# set-notation braces such as min{...}, which are not app placeholders, so
+# that key is excluded from the check.
+MATH_SET_NOTATION_KEYS = {"lln.maths.card3"}
+PLACEHOLDER_EXCEPTIONS = {}
 
 
 def locale_source(code):
@@ -1242,7 +1253,7 @@ class TestTranslationParity(JsTestCase):
                     )
         self._fail_if(messages, "Dyscalculia placeholder parity failures")
 
-    def test_all_locale_placeholders_match_english_with_documented_exceptions(self):
+    def test_all_locale_placeholders_match_english_excluding_math_set_notation(self):
         messages = []
         seen_exceptions = set()
         for code in EXPECTED_LANGUAGES:
@@ -1251,7 +1262,7 @@ class TestTranslationParity(JsTestCase):
             table = self.tables.get(code) or {}
             filename = locale_source(code)
             for key in self.en:
-                if key not in table:
+                if key not in table or key in MATH_SET_NOTATION_KEYS:
                     continue
                 en_tokens = extract_placeholders(self.en.get(key))
                 tr_tokens = extract_placeholders(table.get(key))
@@ -1437,6 +1448,89 @@ class TestSeededSpinContract(unittest.TestCase):
         self.assertIn("startSpinServer(batch, btn, { outcomes, nextRngA })", body)
         self.assertNotIn("added_counts", body)
         self.assertNotIn("winner_index", body)
+
+
+@unittest.skipUnless(HAVE_NODE, SKIP_REASON)
+class LocalePlaceholderRegressionTests(JsTestCase):
+    """LLN-6.4 regression: all 20 locales expose 961 non-empty keys and all 19
+    non-English locales keep the exact English placeholder tokens. The math
+    set-notation braces in lln.maths.card3 are not app placeholders and are
+    excluded."""
+
+    EXPECTED_KEY_COUNT = 961
+    MATH_ONLY_KEY = "lln.maths.card3"
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        locale_imports = []
+        for code in FILE_LOCALE_CODES:
+            url = (Path(cls.tmp) / "locales" / f"{code}.js").as_uri()
+            locale_imports.append(
+                f"out.fileLocales[{json.dumps(code)}] = (await import({json.dumps(url)})).default;"
+            )
+        body = (
+            f"const i18n = await import({json.dumps(cls.i18n_url)});\n"
+            "const out = {languages: i18n.LANGUAGES.map(x => x.code), tables: {}, fileLocales: {}};\n"
+            "for (const code of out.languages) out.tables[code] = i18n.TRANSLATIONS[code] || null;\n"
+            + "\n".join(locale_imports) + "\n"
+            + "for (const code of Object.keys(out.fileLocales)) out.tables[code] = out.fileLocales[code];\n"
+            "console.log(JSON.stringify(out));\n"
+        )
+        cls.data = cls.run_js(body)
+        cls.tables = cls.data["tables"]
+
+    def test_all_20_locales_have_961_keys_with_no_missing_extra_or_empty(self):
+        self.assertEqual(tuple(self.data["languages"]), EXPECTED_LANGUAGES)
+        en = self.tables.get("en")
+        self.assertIsInstance(en, dict, "en table missing")
+        self.assertEqual(len(en), self.EXPECTED_KEY_COUNT, "en key count")
+        en_keys = set(en.keys())
+        messages = []
+        for code in self.data["languages"]:
+            table = self.tables.get(code)
+            filename = locale_source(code)
+            if not isinstance(table, dict):
+                messages.append(f"language '{code}' ({filename}): table missing")
+                continue
+            keys = set(table.keys())
+            if len(table) != self.EXPECTED_KEY_COUNT:
+                messages.append(
+                    f"language '{code}' ({filename}): {len(table)} keys != {self.EXPECTED_KEY_COUNT}"
+                )
+            for key in sorted(en_keys - keys):
+                messages.append(f"language '{code}' ({filename}): missing key '{key}'")
+            for key in sorted(keys - en_keys):
+                messages.append(f"language '{code}' ({filename}): extra key '{key}'")
+            for key in sorted(keys):
+                value = table[key]
+                if not isinstance(value, str) or not value.strip():
+                    messages.append(f"language '{code}' ({filename}): empty or non-string key '{key}'")
+        if messages:
+            self.fail("Locale key count parity failures\n" + "\n".join(messages))
+
+    def test_all_19_non_english_locales_match_english_placeholders_excluding_math_set_notation(self):
+        en = self.tables.get("en") or {}
+        math_value = en.get(self.MATH_ONLY_KEY, "")
+        self.assertIn("{", math_value, "lln.maths.card3 should keep its math set braces")
+        messages = []
+        for code in self.data["languages"]:
+            if code == "en":
+                continue
+            table = self.tables.get(code) or {}
+            filename = locale_source(code)
+            for key, en_value in en.items():
+                if key == self.MATH_ONLY_KEY or key not in table:
+                    continue
+                en_tokens = extract_placeholders(en_value)
+                tr_tokens = extract_placeholders(table.get(key))
+                if en_tokens != tr_tokens:
+                    messages.append(
+                        f"language '{code}' ({filename}): key '{key}' placeholder mismatch: "
+                        f"en={_fmt_counts(en_tokens)} translated={_fmt_counts(tr_tokens)}"
+                    )
+        if messages:
+            self.fail("Locale placeholder parity failures\n" + "\n".join(messages))
 
 
 if __name__ == "__main__":

@@ -137,20 +137,27 @@ export function renderBatch(d){
   if (!window.Chart){
     els.batchCanvas.parentNode.hidden = true;
     els.batchFallback.hidden = false;
+    const caption = esc(t('pg.batchTableCaption'));
+    const wrapOpen = '<p class="chart-note" style="margin:0 0 8px;font-size:11px;color:var(--muted)">' + esc(t('pg.batchFallback')) + '</p>' +
+      '<p class="chart-note batch-scroll-hint" style="margin:0 0 8px;font-size:11px;color:var(--muted)">' + esc(t('pg.swipeHint')) + '</p>' +
+      '<div class="batch-table-scroll" role="region" tabindex="0" aria-label="' + caption + '">';
+    const wrapClose = '</div>';
+    const head = '<caption class="sr-only">' + caption + '</caption><thead><tr><th scope="col">' + esc(t('pg.batchTrial')) + '</th>' +
+      names.map(nm => '<th scope="col" class="num">' + esc(nm) + '</th>').join('') + '</tr></thead><tbody>';
     if (!dys){
-      els.batchFallback.innerHTML = '<p class="chart-note" style="margin:0 0 8px;font-size:11px;color:var(--muted)">' + esc(t('pg.batchFallback')) + '</p><table><thead><tr><th>' + esc(t('pg.batchTrial')) + '</th>' +
-        names.map(nm => '<th class="num">' + esc(nm) + '</th>').join('') + '</tr></thead><tbody>' +
-        freqs.map((f, i) => '<tr><td>#' + (i + 1) + '</td>' + f.map(x => '<td class="num mono">' + x.toFixed(2) + '%</td>').join('') + '</tr>').join('') +
-        (state.hideCard ? '' : '<tr class="active"><td><b>' + esc(t('pg.theoreticalP')) + '</b></td>' + p.map(x => '<td class="num mono">' + x.toFixed(2) + '%</td>').join('') + '</tr>') + '</tbody></table>';
+      els.batchFallback.innerHTML = wrapOpen + '<table>' + head +
+        freqs.map((f, i) => '<tr><th scope="row">#' + (i + 1) + '</th>' + f.map(x => '<td class="num mono">' + x.toFixed(2) + '%</td>').join('') + '</tr>').join('') +
+        (state.hideCard ? '' : '<tr class="active"><th scope="row"><b>' + esc(t('pg.theoreticalP')) + '</b></th>' + p.map(x => '<td class="num mono">' + x.toFixed(2) + '%</td>').join('') + '</tr>') +
+        '</tbody></table>' + wrapClose;
     } else {
       const pctCell = x => {
         const { main, nat } = splitNaturalPct(x, 2);
         return '<td class="num mono">' + numIso(esc(main)) + (nat ? '<span class="dys-nat">' + esc(nat) + '</span>' : '') + '</td>';
       };
-      els.batchFallback.innerHTML = '<p class="chart-note" style="margin:0 0 8px;font-size:11px;color:var(--muted)">' + esc(t('pg.batchFallback')) + '</p><table><thead><tr><th>' + esc(t('pg.batchTrial')) + '</th>' +
-        names.map(nm => '<th class="num">' + esc(nm) + '</th>').join('') + '</tr></thead><tbody>' +
-        freqs.map((f, i) => '<tr><td>' + numIso('#' + esc(fmtNum(i + 1))) + '</td>' + f.map(pctCell).join('') + '</tr>').join('') +
-        (state.hideCard ? '' : '<tr class="active"><td><b>' + esc(t('pg.theoreticalP')) + '</b></td>' + p.map(pctCell).join('') + '</tr>') + '</tbody></table>';
+      els.batchFallback.innerHTML = wrapOpen + '<table>' + head +
+        freqs.map((f, i) => '<tr><th scope="row">' + numIso('#' + esc(fmtNum(i + 1))) + '</th>' + f.map(pctCell).join('') + '</tr>').join('') +
+        (state.hideCard ? '' : '<tr class="active"><th scope="row"><b>' + esc(t('pg.theoreticalP')) + '</b></th>' + p.map(pctCell).join('') + '</tr>') +
+        '</tbody></table>' + wrapClose;
     }
     updateBatchClear();
     return;
@@ -232,6 +239,7 @@ export function renderBatch(d){
     data: { labels: names, datasets },
     options: {
       responsive: true, maintainAspectRatio: false,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       animation: { duration: animDur },
       plugins: {
         legend: { display: false },

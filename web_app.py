@@ -7,8 +7,10 @@ Install:  pip install fastapi uvicorn
 Run:      python web_app.py        (then open http://127.0.0.1:8001)
 """
 
+import base64
 import bisect
 from functools import wraps
+import hashlib
 import math
 import os
 import random
@@ -288,11 +290,32 @@ def get_session(request: Request) -> AppState:
 app = FastAPI(title="Probability Simulator")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
+# _html_file() injects this inline flag into served HTML. The CSP allows that exact
+# script by SHA-256 hash, so local runs keep `script-src 'self'` like _headers.
+_INLINE_FLAG_SCRIPT = "window.__LLN_BACKEND__=true;"
+BACKEND_FLAG = "<script>" + _INLINE_FLAG_SCRIPT + "</script>"
+_BACKEND_FLAG_HASH = base64.b64encode(hashlib.sha256(_INLINE_FLAG_SCRIPT.encode("utf-8")).digest()).decode("ascii")
+# Mirror the security headers in _headers so local uvicorn runs match the deployed site.
+SECURITY_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": (
+        "default-src 'self'; "
+        "script-src 'self' 'sha256-" + _BACKEND_FLAG_HASH + "'; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:;"
+    ),
+}
+
 
 @app.middleware("http")
 async def no_store(request: Request, call_next):
     """Never let the browser cache HTML views or API responses, so the UI cannot show stale state."""
     response = await call_next(request)
+    for name, value in SECURITY_HEADERS.items():
+        response.headers[name] = value
     new_sid = getattr(request.state, "new_session_id", None)
     if new_sid:
         response.set_cookie(SESSION_COOKIE, new_sid, httponly=True, samesite="lax", secure=request.url.scheme == "https")
@@ -451,9 +474,6 @@ def replace_variables(state: AppState, config: list[dict], preset: str | None = 
         state.pending = None
         state.revision += 1
         return build_state(state)
-
-
-BACKEND_FLAG = "<script>window.__LLN_BACKEND__=true;</script>"
 
 
 def _html_file(filename: str) -> HTMLResponse:

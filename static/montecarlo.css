@@ -9,8 +9,8 @@
 }
 .mc-sidebar{
   position:sticky;
-  top:78px;
-  max-height:calc(100vh - 90px);
+  top:calc(var(--topbar-h, 100px) + 12px);
+  max-height:calc(100vh - var(--topbar-h, 100px) - 24px);
   overflow:auto
 }
 .mc-controls{
@@ -208,9 +208,8 @@
 }
 .mc-tooltip{
   max-width:calc(100% - 16px);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis
+  white-space:normal;
+  overflow-wrap:anywhere
 }
 
 :root[data-device="mobile"] .mc-app{grid-template-columns:minmax(0,1fr);padding:16px 16px 32px;gap:16px}:root[data-device="mobile"] .mc-sidebar{position:static;max-height:none;overflow:visible}:root[data-device="mobile"] .mc-stage{height:min(58vh,480px);min-height:260px;padding:8px}:root[data-device="mobile"] .mc-chart{height:280px;padding:0 8px 10px}:root[data-device="mobile"] .mc-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-device="mobile"] .mc-readouts>div{padding:16px}:root[data-device="mobile"] .mc-readouts strong{font-size:13px}:root[data-device="mobile"] .mc-app .card{min-width:0}:root[data-device="mobile"] .mc-chart-card,.mc-stage-card{max-width:100%;min-width:0}

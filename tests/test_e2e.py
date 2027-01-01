@@ -42,12 +42,18 @@ class DashboardE2ETests(unittest.TestCase):
             cls.server.should_exit = True
             cls.thread.join(timeout=5)
 
+    def _new_page(self):
+        # The local server sends the same security headers as the deployed _headers,
+        # including CSP. Playwright's eval-based wait_for_function helper needs this
+        # opt-out inside tests; the app pages still run under the enforced CSP.
+        return self.browser.new_page(bypass_csp=True)
+
     @staticmethod
     def _open_advanced(page):
         page.evaluate("document.querySelectorAll('details.advanced-panel').forEach(d => { d.open = true; })")
 
     def test_guide_playground_flows(self):
-        page = self.browser.new_page()
+        page = self._new_page()
         base = f"http://127.0.0.1:{self.port}"
         page.goto(base + "/")
         self.assertTrue(page.locator("#hubLlnGuide").is_visible())
@@ -84,7 +90,7 @@ class DashboardE2ETests(unittest.TestCase):
         page.close()
 
     def test_montecarlo_home_guide_and_lab_flow(self):
-        page = self.browser.new_page()
+        page = self._new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         base = f"http://127.0.0.1:{self.port}"
@@ -118,7 +124,7 @@ class DashboardE2ETests(unittest.TestCase):
         page.close()
 
     def test_custom_preset_save_delete_and_malformed_storage(self):
-        page = self.browser.new_page()
+        page = self._new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         base = f"http://127.0.0.1:{self.port}"
@@ -133,7 +139,7 @@ class DashboardE2ETests(unittest.TestCase):
         page.close()
 
     def test_batch_preserves_server_counts_after_reload(self):
-        page = self.browser.new_page()
+        page = self._new_page()
         base = f"http://127.0.0.1:{self.port}"
         page.goto(base + "/playground.html")
         page.locator('[data-quick="10"]').click()
@@ -149,7 +155,7 @@ class DashboardE2ETests(unittest.TestCase):
 
     def test_seeded_server_and_route_blocked_local_fallback_match(self):
         base = f"http://127.0.0.1:{self.port}"
-        server_page = self.browser.new_page()
+        server_page = self._new_page()
         server_page.goto(base + "/playground.html")
         server_page.locator('[data-preset="die"]').click()
         self._open_advanced(server_page)
@@ -159,7 +165,7 @@ class DashboardE2ETests(unittest.TestCase):
         server_page.wait_for_function("document.querySelector('#statTotal').textContent.replaceAll(',', '') === '10'")
         server_counts = server_page.evaluate("Array.from(document.querySelectorAll('#resultsBody tr')).map(r => Number(r.children[1].textContent.replaceAll(',', '')))")
 
-        local_page = self.browser.new_page()
+        local_page = self._new_page()
         local_page.route("**/api/**", lambda route: route.abort())
         local_page.goto(base + "/playground.html")
         local_page.locator('[data-preset="die"]').click()
@@ -175,7 +181,7 @@ class DashboardE2ETests(unittest.TestCase):
 
     def test_seeded_spin_records_history_on_server(self):
         base = f"http://127.0.0.1:{self.port}"
-        page = self.browser.new_page()
+        page = self._new_page()
         page.goto(base + "/playground.html")
         page.locator('[data-preset="die"]').click()
         self._open_advanced(page)
@@ -206,7 +212,7 @@ class DashboardE2ETests(unittest.TestCase):
 
     def test_extreme_shared_config_and_bad_question_session_recover(self):
         base = f"http://127.0.0.1:{self.port}"
-        page = self.browser.new_page()
+        page = self._new_page()
         page.goto(base + "/playground.html")
         page.evaluate("history.replaceState(null, '', '#cfg=' + btoa(JSON.stringify({v:[['Huge A',1e308],['Huge B',1e308]]})))")
         page.reload()
@@ -215,7 +221,7 @@ class DashboardE2ETests(unittest.TestCase):
         self.assertNotIn("Huge", page.locator("#resultsBody").text_content())
         page.close()
 
-        question_page = self.browser.new_page()
+        question_page = self._new_page()
         question_page.add_init_script("sessionStorage.setItem('lln-questions-session', '{\"level\":\"toString\"}')")
         question_page.goto(base + "/questions.html")
         question_page.locator("#makeQuestionBtn").click()
@@ -225,7 +231,7 @@ class DashboardE2ETests(unittest.TestCase):
 
     def test_math_decoration_engine_grouping_exclusions_and_toggle(self):
         base = f"http://127.0.0.1:{self.port}"
-        page = self.browser.new_page()
+        page = self._new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base + "/")
@@ -311,7 +317,7 @@ class DashboardE2ETests(unittest.TestCase):
 
 
     def test_home_header_has_no_home_button(self):
-        page = self.browser.new_page()
+        page = self._new_page()
         base = f"http://127.0.0.1:{self.port}"
         page.goto(base + "/")
         self.assertEqual(page.locator(".topbar .top-controls a[href='./index.html']").count(), 0)

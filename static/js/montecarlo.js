@@ -26,15 +26,16 @@ function applyMcCopy(){
   for(const [value,key] of Object.entries(options)){const o=ui.mode.querySelector(`[value="${value}"]`);if(o)o.textContent=t(key)}
   const labels=[['#mcRunBtn','mc.run','S'],['#mcResetBtn','mc.reset','R'],['#mcStreamBtn','mc.stream','P']];
   for(const [s,key,kbd] of labels){const b=$(s);if(b){const label=b.querySelector('.mc-btn-label');if(label)label.textContent=t(key);else b.innerHTML=t(key)+' <kbd>'+kbd+'</kbd>'}}
-  const reads=[['.mc-readouts > div:nth-child(1) > span','mc.estimate'],['.mc-readouts > div:nth-child(2) > span','mc.theory'],['.mc-readouts > div:nth-child(3) > span','mc.error'],['.mc-readouts > div:nth-child(4) > span','mc.guide'],['.mc-readouts > div:nth-child(5) > span','mc.samples'],['.mc-readouts > div:nth-child(6) > span','mc.hits']];
+  const reads=[['.mc-readouts > div:nth-child(1) > span','mc.estimate'],['.mc-readouts > div:nth-child(2) > span','mc.theory'],['.mc-readouts > div:nth-child(3) > span','mc.error'],['.mc-readouts > div:nth-child(4) > span','mc.guide'],['.mc-readouts > div:nth-child(5) > span','mc.samples']];
   for(const [s,key] of reads)set(s,key);
+  if(ui.scale)ui.scale.setAttribute('aria-label', t('help.mc.scale'));
   const skipBtn=$('#mcSkipAllBtn');if(skipBtn)skipBtn.textContent=t(skipAll?'mc.skipAllOn':'mc.skipAllOff');
   const scLabel=$('#mcScaleBtn .mc-btn-label');if(scLabel)scLabel.textContent=t(scale==='log'?'mc.logX':'mc.linearX');
   const og=$('#mcSavedIntegrands');if(og)og.label=t('mc.savedPresets');
   const streamLabel=$('#mcStreamBtn .mc-btn-label');if(streamLabel)streamLabel.textContent=t(streaming?'mc.pause':'mc.stream');
 }
 const ui = {
-  mode:$('#mcMode'), integrand:$('#mcIntegrand'), integrandDesc:$('#mcIntegrandDesc'), estimator:$('#mcEstimator'), seed:$('#mcSeedInput'), count:$('#mcCustomN'), steps:$('#mcWalkSteps'), walkValue:$('#mcWalkValue'), canvas:$('#mcCanvas'), chart:$('#mcConvCanvas'), tip:$('#mcTooltip'), estimate:$('#mcEstimate'), truth:$('#mcTrueValue'), error:$('#mcError'), band:$('#mcBand'), n:$('#mcTotalN'), hits:$('#mcHits'), scale:$('#mcScaleBtn'), customPanel:$('#mcCustomIntegrandPanel'), formulaRow:$('#mcFormulaRow'), nameWrap:$('#mcPresetNameWrap'), descWrap:$('#mcPresetDescWrap'), formula:$('#mcFormulaInput'), formulaError:$('#mcFormulaError'), presets:$('#mcSavedIntegrands'), presetName:$('#mcPresetName'), presetDesc:$('#mcPresetDesc'), savePreset:$('#mcSavePresetBtn'), editPreset:$('#mcEditPresetBtn'), confirmPreset:$('#mcConfirmPresetBtn'), cancelPreset:$('#mcCancelPresetBtn'), deletePreset:$('#mcDeletePresetBtn'), symbolBtn:$('#mcSymbolBtn'), symbolPopover:$('#mcSymbolPopover'), rmsCallout:$('#mcRmsCallout')
+  mode:$('#mcMode'), integrand:$('#mcIntegrand'), integrandDesc:$('#mcIntegrandDesc'), estimator:$('#mcEstimator'), seed:$('#mcSeedInput'), count:$('#mcCustomN'), steps:$('#mcWalkSteps'), walkValue:$('#mcWalkValue'), canvas:$('#mcCanvas'), chart:$('#mcConvCanvas'), tip:$('#mcTooltip'), estimate:$('#mcEstimate'), truth:$('#mcTrueValue'), error:$('#mcError'), band:$('#mcBand'), n:$('#mcTotalN'), hits:$('#mcHits'), hitsLabel:$('#mcHitsLabel'), methodNote:$('#mcMethodNote'), scale:$('#mcScaleBtn'), customPanel:$('#mcCustomIntegrandPanel'), formulaRow:$('#mcFormulaRow'), nameWrap:$('#mcPresetNameWrap'), descWrap:$('#mcPresetDescWrap'), formula:$('#mcFormulaInput'), formulaError:$('#mcFormulaError'), presets:$('#mcSavedIntegrands'), presetName:$('#mcPresetName'), presetDesc:$('#mcPresetDesc'), savePreset:$('#mcSavePresetBtn'), editPreset:$('#mcEditPresetBtn'), confirmPreset:$('#mcConfirmPresetBtn'), cancelPreset:$('#mcCancelPresetBtn'), deletePreset:$('#mcDeletePresetBtn'), symbolBtn:$('#mcSymbolBtn'), symbolPopover:$('#mcSymbolPopover'), rmsCallout:$('#mcRmsCallout')
 };
 function compileFormula(source){
   source=String(source??'').replace(/\u2212/g,'-').trim();
@@ -81,7 +82,7 @@ function customIntegral(expr=ui.formula.value){
   return{label:t('mc.customFx'),fn:evaluate,truth,maxY};
 }
 function activeIntegrand(){if(ui.integrand.value==='custom'||selectedPreset())return customIntegral();return INTEGRANDS[ui.integrand.value]||INTEGRANDS.x2}
-function setFormulaError(message='',invalid=false){formulaInvalid=invalid&&ui.mode.value==='integral'&&(ui.integrand.value==='custom'||!!selectedPreset());ui.formulaError.textContent=message;ui.formulaError.hidden=!message;const blocked=formulaInvalid||!!animation||streaming;['#mcRunBtn','#mcStreamBtn','#mcSavePresetBtn','#mcConfirmPresetBtn',...[...document.querySelectorAll('[data-add]')]].forEach(x=>{const b=typeof x==='string'?$(x):x;if(b)b.disabled=blocked});if(formulaInvalid)drawInvalidFormula()}
+function setFormulaError(message='',invalid=false){formulaInvalid=invalid&&ui.mode.value==='integral'&&(ui.integrand.value==='custom'||!!selectedPreset());ui.formulaError.textContent=message;ui.formulaError.hidden=!message;ui.formula.setAttribute('aria-invalid',formulaInvalid?'true':'false');const blocked=formulaInvalid||!!animation||streaming;['#mcRunBtn','#mcStreamBtn','#mcSavePresetBtn','#mcConfirmPresetBtn',...[...document.querySelectorAll('[data-add]')]].forEach(x=>{const b=typeof x==='string'?$(x):x;if(b)b.disabled=blocked});if(formulaInvalid&&!ui.customPanel.contains(document.activeElement)){try{ui.formula.focus()}catch(e){}}if(formulaInvalid)drawInvalidFormula()}
 function syncIntegrandDescription(){if(ui.mode.value!=='integral'){ui.integrandDesc.textContent='';ui.integrandDesc.hidden=true;decorateMathDom(ui.integrandDesc);return}const preset=selectedPreset(),key=ui.integrand.value;const text=preset?(preset.description.trim()||t('mc.customSaved')):INTEGRANDS[key]?t('mc.desc.'+key):key==='custom'?t('mc.desc.custom'):'';ui.integrandDesc.textContent=text;ui.integrandDesc.hidden=!text;decorateMathDom(ui.integrandDesc)}
 function syncCustomUI(){
   const isIntegral=ui.mode.value==='integral';
@@ -141,7 +142,9 @@ function reset(){
   draw();
 }
 function fit(canvas){
-  const box=canvas.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1), w=Math.max(1,Math.round(box.width*dpr)), h=Math.max(1,Math.round(box.height*dpr));
+  const box=canvas.getBoundingClientRect();
+  if(!(box.width>0&&box.height>0)) return null;
+  const dpr=Math.min(2,devicePixelRatio||1), w=Math.max(1,Math.round(box.width*dpr)), h=Math.max(1,Math.round(box.height*dpr));
   if(canvas.width!==w||canvas.height!==h){
     canvas.width=w;
     canvas.height=h;
@@ -163,12 +166,19 @@ function colors(){
 function drawInvalidFormula(){
   const col=colors();
   [[ui.canvas,t('mc.invalidStage')],[ui.chart,t('mc.invalidChart')]].forEach(([canvas,message])=>{
-    const{c,w,h}=fit(canvas);c.clearRect(0,0,w,h);c.fillStyle=col.surface;c.fillRect(0,0,w,h);c.fillStyle=col.muted;c.font='12px '+MONO;c.textAlign='center';c.textBaseline='middle';c.fillText(message,w/2,h/2,Math.max(1,w-24));
+    const f=fit(canvas);if(!f) return;const{c,w,h}=f;c.clearRect(0,0,w,h);c.fillStyle=col.surface;c.fillRect(0,0,w,h);c.fillStyle=col.muted;c.font='12px '+MONO;c.textAlign='center';c.textBaseline='middle';c.fillText(message,w/2,h/2,Math.max(1,w-24));
   });
   setDomNum(ui.estimate,'—');setDomNum(ui.truth,'—');setDomNum(ui.error,'—');ui.band.textContent='—';setDomNum(ui.n,'0');setDomNum(ui.hits,'0');const stageTitleEl=$('#mcStageTitle');stageTitleEl.textContent=t('mc.fixFormula');decorateMathDom(stageTitleEl);
 }
 function update(){
   const s=sim.snapshot(), mode=ui.mode.value;
+  const showHits=mode==='dartboard'||mode==='buffon'||(mode==='integral'&&ui.estimator.value==='hitmiss');
+  const hitsCell=ui.hits.closest('div');
+  if(hitsCell)hitsCell.hidden=!showHits;
+  if(ui.hitsLabel)ui.hitsLabel.textContent=t(mode==='buffon'?'mc.crossingsOnly':'mc.hitsOnly');
+  const samplesCell=ui.n.closest('div');
+  if(samplesCell)samplesCell.style.gridColumn=showHits?'':'span 2';
+  if(ui.methodNote)ui.methodNote.hidden=mode!=='buffon';
   setDomNum(ui.estimate,s.n?fmt(s.estimate):'—');
   setDomNum(ui.truth,fmt(s.truth));
   setDomNum(ui.error,s.n?fmt(Math.abs(s.estimate-s.truth)):'—');
@@ -191,10 +201,11 @@ function update(){
   if(readouts){ if(isDyscalculia()) decorateMathDom(readouts); else if(readouts.querySelector('.math-num, .math-op')) decorateMathDom(readouts); }
 }
 function drawStage(){
+  const f=fit(ui.canvas); if(!f) return;
   const {
     c,w,h
   }
-  =fit(ui.canvas), col=colors(), s=sim.snapshot(), mode=ui.mode.value;
+  =f, col=colors(), s=sim.snapshot(), mode=ui.mode.value;
   const shapeMode=col.cbMode!=='default';
   c.clearRect(0,0,w,h);
   c.fillStyle=col.surface;
@@ -357,10 +368,11 @@ function drawStage(){
   }
 }
 function drawChart(){
+  const f=fit(ui.chart); if(!f) return;
   const {
     c,w,h
   }
-  =fit(ui.chart),col=colors(),s=sim.snapshot(),compact=w<380,pad={
+  =f,col=colors(),s=sim.snapshot(),compact=w<380,pad={
     l:compact?48:60,r:28,t:18,b:34
   },cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
   c.clearRect(0,0,w,h);
@@ -615,9 +627,9 @@ function png(canvas,name){
   a.click()
 }
 $('#mcMode').addEventListener('change',()=>{
-  $('#mcIntegrandRow').hidden=ui.mode.value!=='integral';$('#mcMethodRow').hidden=ui.mode.value!=='integral';$('#mcWalkRow').hidden=ui.mode.value!=='walk';if(syncCustomUI())reset();
+  $('#mcIntegrandRow').hidden=ui.mode.value!=='integral';$('#mcMethodRow').hidden=ui.mode.value!=='integral';$('#mcWalkRow').hidden=ui.mode.value!=='walk';if(syncCustomUI()){reset();if(ui.mode.value==='integral'&&ui.integrand.value==='custom'&&!ui.formulaRow.hidden)requestAnimationFrame(()=>{try{ui.formula.focus()}catch(e){}})}
 });
-ui.integrand.addEventListener('change',()=>{editingSavedPreset=false;const preset=selectedPreset();if(preset){ui.formula.value=preset.expr;ui.presetName.value=preset.name;ui.presetDesc.value=preset.description||''}else if(ui.integrand.value==='custom'){ui.formula.value=store.get(formulaKey)||'x^2 + 0.2';ui.presetName.value='';ui.presetDesc.value=''}else{ui.presetName.value='';ui.presetDesc.value=''}if(syncCustomUI())reset()});
+ui.integrand.addEventListener('change',()=>{editingSavedPreset=false;const preset=selectedPreset();if(preset){ui.formula.value=preset.expr;ui.presetName.value=preset.name;ui.presetDesc.value=preset.description||''}else if(ui.integrand.value==='custom'){ui.formula.value=store.get(formulaKey)||'x^2 + 0.2';ui.presetName.value='';ui.presetDesc.value=''}else{ui.presetName.value='';ui.presetDesc.value=''}if(syncCustomUI())reset();if(!ui.customPanel.hidden)requestAnimationFrame(()=>{if(!ui.formulaRow.hidden){try{ui.formula.focus()}catch(e){}}else{try{ui.customPanel.scrollIntoView({block:'nearest'})}catch(e){}}});});
 [ui.estimator,ui.seed].forEach(x=>x.addEventListener('change',reset));
 ui.formula.addEventListener('input',()=>{if(ui.integrand.value==='custom')store.set(formulaKey,ui.formula.value);if(ui.integrand.value==='custom'||selectedPreset()){try{activeIntegrand();setFormulaError('');reset()}catch(e){setFormulaError(e.message,true)}}});
 ui.symbolBtn.addEventListener('click',()=>{const open=ui.symbolPopover.hidden;ui.symbolPopover.hidden=!open;ui.symbolBtn.setAttribute('aria-expanded',String(open))});
@@ -701,7 +713,7 @@ Settings.setHooks({
     const toastEl=document.createElement('div');toastEl.className=`toast ${o.type||'info'}`;
     const message=document.createElement('span');message.className='t-msg';message.textContent=m;
     const close=document.createElement('button');close.type='button';close.className='t-close';close.setAttribute('aria-label',t('common.dismissNotification'));close.textContent='×';
-    let timer=0;const dismiss=()=>{clearTimeout(timer);toastEl.remove()};close.addEventListener('click',dismiss);toastEl._dismiss=dismiss;toastEl.append(message,close);$('#toasts').append(toastEl);timer=setTimeout(dismiss,o.duration||3000)
+    let timer=0;const dismiss=()=>{clearTimeout(timer);toastEl.remove()};close.addEventListener('click',dismiss);toastEl._dismiss=dismiss;toastEl.append(message,close);const toastBox=$('#toasts');while(toastBox.children.length>=(window.innerWidth<=560?1:2))toastBox.firstChild.remove();toastBox.append(toastEl);timer=setTimeout(dismiss,o.duration||3000)
   }
 });
 let pendingResetTimer=0;

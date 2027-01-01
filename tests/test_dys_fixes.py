@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -14,6 +15,30 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS_DIR = Path(ROOT) / "static" / "js"
 HAVE_NODE = shutil.which("node") is not None
 SKIP_REASON = "node is not installed"
+
+
+def _rmtree_temp(path):
+    """Remove a temp tree, clearing read-only bits copied from Windows source dirs."""
+    for attempt in range(3):
+        if not os.path.exists(path):
+            return
+        for root, dirs, files in os.walk(path):
+            for name in dirs + files:
+                target = os.path.join(root, name)
+                try:
+                    os.chmod(target, os.stat(target).st_mode | 0o200)
+                except OSError:
+                    pass
+        try:
+            os.chmod(path, os.stat(path).st_mode | 0o200)
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(0.2)
 
 
 SCRIPT = r"""
@@ -213,7 +238,7 @@ class TestDyscalculiaFixes(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
+        _rmtree_temp(cls.tmp)
 
     def test_d1_low_and_middle_bounds(self):
         nat = self.out["natOn"]

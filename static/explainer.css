@@ -468,6 +468,8 @@ body{font-size:15px;line-height:1.6}
 :root[dir="rtl"] .working-out-steps{padding-left:0;padding-right:20px}
 :root[dir="rtl"] .math-block .math-line{white-space:normal;overflow-wrap:anywhere}
 :root[dir="rtl"] .compare-table caption,:root[dir="rtl"] .compare-table thead th:not(.num),:root[dir="rtl"] .compare-table tbody th{text-align:right}
+:root[dir="rtl"] .pg-link::after{content:" 96"}
+:root[dir="rtl"] #goPlaygroundBtn svg,:root[dir="rtl"] #goPlaygroundBtnBottom svg{transform:scaleX(-1)}
 @media (max-width:560px){:root[dir="rtl"] .steps > li{padding:2px 38px 2px 0}}
 :is(:lang(cy), :lang(el)) #panelLearn svg text.sv-anchor-end[x="535"][y="52"] {
   font-size: 9px;

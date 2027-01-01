@@ -17,7 +17,7 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
   const fineMq = window.matchMedia ? window.matchMedia(FINE_QUERY) : null;
   const hoverFineMq = window.matchMedia ? window.matchMedia(HOVER_FINE_QUERY) : null;
 
-  const BACK_TO_TOP = { en: 'Back to top', es: 'Volver arriba', fr: 'Retour en haut', de: 'Zurück nach oben', pt: 'Voltar ao topo', nl: 'Terug naar boven', zh: '返回顶部', pl: 'Wróć na górę', ru: 'Наверх', hi: 'ऊपर जाएं', ur: 'اوپر جائیں', syl: 'উপরে যাও', ar: 'العودة للأعلى', id: 'Kembali ke atas' };
+  const BACK_TO_TOP = { en: 'Back to top', es: 'Volver arriba', fr: 'Retour en haut', de: 'Zurück nach oben', pt: 'Voltar ao topo', nl: 'Terug naar boven', zh: '返回顶部', pl: 'Wróć na górę', ru: 'Наверх', hi: 'ऊपर जाएं', ur: 'اوپر جائیں', syl: 'উপরে যাও', ar: 'العودة للأعلى', id: 'Kembali ke atas', tr: 'Başa dön', el: 'Επιστροφή στην κορυφή', it: 'Torna su', si: 'ඉහළට යන්න', ga: 'Ar ais go barr', cy: "Yn ôl i'r brig" };
 
   const isFinePointer = () => !!(fineMq && fineMq.matches);
   function motionOn() {
@@ -83,11 +83,23 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
     backToTopBtn = btn;
   }
 
+  function syncTopbarHeight() {
+    let max = 0;
+    for (const bar of topbarEls) max = Math.max(max, bar.getBoundingClientRect().height);
+    if (max > 0) root.style.setProperty('--topbar-h', Math.round(max) + 'px');
+  }
+
   function initTopbar() {
     topbarEls = Array.from(document.querySelectorAll('.topbar'));
     mountBackToTop();
     window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', syncTopbarHeight, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncTopbarHeight);
+      for (const bar of topbarEls) ro.observe(bar);
+    }
     updateScrollState();
+    syncTopbarHeight();
   }
 
   /* ================= SMOOTH IN-PAGE ANCHORS ================= */

@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -36,6 +37,30 @@ EXPECTED_LANGUAGES = [
     "en", "es", "fr", "tr", "el", "it", "de", "pt", "nl", "zh",
     "pl", "ru", "hi", "ur", "syl", "ar", "id", "si", "ga", "cy",
 ]
+
+
+def _rmtree_temp(path):
+    """Remove a temp tree, clearing read-only bits copied from Windows source dirs."""
+    for attempt in range(3):
+        if not os.path.exists(path):
+            return
+        for root, dirs, files in os.walk(path):
+            for name in dirs + files:
+                target = os.path.join(root, name)
+                try:
+                    os.chmod(target, os.stat(target).st_mode | 0o200)
+                except OSError:
+                    pass
+        try:
+            os.chmod(path, os.stat(path).st_mode | 0o200)
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(0.2)
 
 
 def extract_settings_modal_markup():
@@ -138,8 +163,9 @@ class SettingsDisclaimerMarkupTests(unittest.TestCase):
         between = self.markup[row_end:d_start]
         self.assertEqual(between.strip(), "", f"unexpected content between dyscalculia row and disclaimer: {between!r}")
 
-        # The disclaimer must stay inside the same settings-section and come
-        # before the language section.
+        # The disclaimer must stay inside the same settings-section and be the
+        # final content in that section; the language section now sits at the
+        # top of the Display panel so its search field stays above the fold.
         section_start = self.markup.rfind("<section", 0, d_start)
         section_end = self.markup.find("</section>", d_start)
         self.assertGreater(section_start, -1, "disclaimer not inside a settings-section")
@@ -150,8 +176,12 @@ class SettingsDisclaimerMarkupTests(unittest.TestCase):
         after = self.markup[d_end:section_end]
         self.assertEqual(after.strip(), "", f"unexpected content after disclaimer before section end: {after!r}")
         lang_idx = self.markup.find('data-i18n="settings.language"')
-        self.assertGreater(lang_idx, section_end, "language section must come after the disclaimer section")
-        self.assertLess(d_end, lang_idx, "disclaimer must come before the language section")
+        self.assertGreater(lang_idx, -1, "language section not found in SETTINGS_MODAL")
+        display_idx = self.markup.find('id="settingsPanelDisplay"')
+        theme_idx = self.markup.find('data-i18n="settings.theme"')
+        self.assertGreater(lang_idx, display_idx, "language section must be inside the Display panel")
+        self.assertLess(lang_idx, theme_idx, "language section must come before the theme section")
+        self.assertLess(theme_idx, section_start, "theme section must come before the disclaimer section")
 
     def test_disclaimer_hooks_into_initial_and_runtime_i18n_passes(self):
         src = SETTINGS_JS.read_text(encoding="utf-8")
@@ -234,7 +264,7 @@ console.log(JSON.stringify(out));
 
     @classmethod
     def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
+        _rmtree_temp(cls.tmp)
 
     def test_all_20_languages_are_covered(self):
         self.assertEqual(len(self.out["languages"]), 20)

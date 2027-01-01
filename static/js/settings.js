@@ -20,6 +20,7 @@ const SETTINGS_MODAL = `<div class="modal-backdrop" id="settingsModal" hidden ro
       <button type="button" id="settingsTabAudio" role="tab" aria-selected="false" aria-controls="settingsPanelAudio" tabindex="-1" data-i18n="settings.tab.audio">Audio</button>
     </div>
     <section id="settingsPanelDisplay" role="tabpanel" aria-labelledby="settingsTabDisplay" class="settings-panel">
+      <section class="settings-section"><h3 data-i18n="settings.language">Language</h3><label class="sr-only" for="settingsLanguageSearch" data-i18n="settings.language">Language</label><input class="field" id="settingsLanguageSearch" type="search" placeholder="Search languages" data-i18n-placeholder="settings.languageSearch" autocomplete="off"><div class="language-list" id="settingsLanguageList" role="listbox" aria-label="Languages" data-i18n-aria="settings.languagesAria"></div></section>
       <section class="settings-section"><h3 data-i18n="settings.theme">Theme</h3><div class="seg" role="group" aria-label="Color theme" data-i18n-aria="settings.colorThemeGroup">
         <button type="button" id="settingsThemeLight" aria-pressed="false" aria-label="Light theme" title="Light theme" data-i18n-aria="settings.light" data-i18n-title="settings.light"><span class="seg-label" data-i18n="settings.light">Light</span></button>
         <button type="button" id="settingsThemeDark" aria-pressed="true" aria-label="Dark theme" title="Dark theme" data-i18n-aria="settings.dark" data-i18n-title="settings.dark"><span class="seg-label" data-i18n="settings.dark">Dark</span></button>
@@ -33,7 +34,6 @@ const SETTINGS_MODAL = `<div class="modal-backdrop" id="settingsModal" hidden ro
         <div class="settings-row setting-choice-row"><span class="settings-label" data-i18n="settings.dyscalculia">Dyscalculia-Friendly Numbers</span><div class="seg setting-choice" role="group" aria-label="Dyscalculia-Friendly Numbers" data-i18n-aria="settings.dyscalculia" title="Aligned digits, thousand separators and clearer separation between fractions, percentages and counts." data-i18n-title="settings.dyscalculia.tip"><button data-setting-choice="dyscalculia" data-value="on" data-i18n="settings.on">On</button><button data-setting-choice="dyscalculia" data-value="off" data-i18n="settings.off">Off</button></div></div>
         <p id="a11yDisclaimer" class="note settings-a11y-note" data-i18n="settings.a11yDisclaimer">Note: Dyslexia and dyscalculia friendly modes apply general visual adjustments and may not suit every individual's reading or number processing needs.</p>
       </section>
-      <section class="settings-section"><h3 data-i18n="settings.language">Language</h3><label class="sr-only" for="settingsLanguageSearch" data-i18n="settings.language">Language</label><input class="field" id="settingsLanguageSearch" type="search" placeholder="Search languages" data-i18n-placeholder="settings.languageSearch" autocomplete="off"><div class="language-list" id="settingsLanguageList" role="listbox" aria-label="Languages" data-i18n-aria="settings.languagesAria"></div></section>
     </section>
     <section id="settingsPanelAudio" role="tabpanel" aria-labelledby="settingsTabAudio" class="settings-panel" hidden>
       <section class="settings-section"><h3 data-i18n="settings.sfx">Sound effects</h3><div class="settings-row"><span class="settings-label" data-i18n="settings.sfxShort">SFX</span><button type="button" class="btn ghost settings-toggle" id="settingsSfxBtn" aria-pressed="false" aria-label="Toggle sound effects" data-i18n-aria="settings.sfx.toggle">Off</button></div><div class="slider-row" id="sfxSliderRow" hidden><input type="range" id="sfxVol" min="0" max="100" step="1" value="70" aria-label="SFX volume" data-i18n-aria="settings.sfx.volume"><span class="mono" id="sfxVolVal">70%</span></div></section>
@@ -160,7 +160,8 @@ function toast(msg, opts = {}){
   if (typeof window.toast === 'function') return window.toast(msg, opts);
   const box = document.getElementById('toasts');
   if (!box) return;
-  while (box.children.length >= 3) box.firstElementChild.remove();
+  const cap = window.innerWidth <= 560 ? 1 : 2;
+  while (box.children.length >= cap) box.firstElementChild.remove();
   const el = document.createElement('div');
   el.className = 'toast ' + (opts.type || 'info');
   el.innerHTML = '<span class="t-msg">' + esc(msg) + '</span><button type="button" class="t-close" aria-label="Dismiss" data-i18n-aria="settings.dismiss">×</button>';
@@ -170,6 +171,7 @@ function toast(msg, opts = {}){
     el.classList.add('leaving');
     setTimeout(() => el.remove(), 220);
   };
+  el._dismiss = dismiss;
   el.querySelector('.t-close').addEventListener('click', dismiss);
   box.appendChild(el);
   timer = setTimeout(dismiss, opts.duration || 3200);
@@ -344,20 +346,24 @@ function ensureNavLangSelect(){
   const controls = $('.top-controls');
   if (!controls) return null;
   let sel = $('#navLangSelect');
-  if (sel) return sel;
-  sel = document.createElement('select');
-  sel.id = 'navLangSelect';
-  sel.className = 'field nav-lang-select';
-  sel.setAttribute('aria-label', t('settings.language'));
-  sel.setAttribute('data-i18n-aria', 'settings.language');
+  if (!sel){
+    sel = document.createElement('select');
+    sel.id = 'navLangSelect';
+    sel.className = 'field nav-lang-select';
+    sel.setAttribute('aria-label', t('settings.language'));
+    sel.setAttribute('data-i18n-aria', 'settings.language');
+    const btn = $('#settingsBtn');
+    if (btn && btn.parentNode === controls) controls.insertBefore(sel, btn);
+    else controls.appendChild(sel);
+  }
   sel.innerHTML = LANGUAGES.map(x => '<option value="' + esc(x.code) + '">' + esc(x.flag + ' ' + x.native) + '</option>').join('');
-  const btn = $('#settingsBtn');
-  if (btn && btn.parentNode === controls) controls.insertBefore(sel, btn);
-  else controls.appendChild(sel);
-  sel.addEventListener('change', () => {
-    setLang(sel.value);
-    renderLanguageList($('#settingsLanguageSearch')?.value || '');
-  });
+  if (!sel.dataset.langWired){
+    sel.dataset.langWired = '1';
+    sel.addEventListener('change', () => {
+      setLang(sel.value);
+      renderLanguageList($('#settingsLanguageSearch')?.value || '');
+    });
+  }
   syncNavLangSelect();
   return sel;
 }
@@ -437,6 +443,15 @@ function onStorage(e){
 function wire(){
   document.addEventListener('keydown', e => {
     const tab=e.target?.closest?.('[role=tab][aria-controls^="settingsPanel"]');if(tab&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?'display':e.key==='End'?'audio':tab.id==='settingsTabDisplay'?'audio':'display';switchSettingsTab(next);$('#settingsTab'+(next==='display'?'Display':'Audio'))?.focus();return;}
+    if (e.key === 'Escape' || e.key === 'Backspace'){
+      const t = e.target;
+      if (t && (t.isContentEditable || (t.closest && t.closest('input,textarea,select')))) return;
+      if (Modals.openKey()) return;
+      const live = document.querySelectorAll('#toasts .toast:not(.leaving)');
+      const top = live[live.length - 1];
+      if (top && top._dismiss){ e.preventDefault(); top._dismiss(); }
+      return;
+    }
     if (e.key !== '?') return;
     if (e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
     if (!document.getElementById('helpModal')) return;

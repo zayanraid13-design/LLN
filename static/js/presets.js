@@ -25,11 +25,13 @@ export function loadCustomPresets(){
 export function saveCustomPresets(list){ store.set(CP_KEY, JSON.stringify(list)); }
 
 export function appendCustomPresets(){
+  const activeCustom = !state.mysteryActive && state.activePreset && state.activePreset.key === 'custom' ? state.activePreset.name : null;
   const html = loadCustomPresets().map((p, i) => {
     const dots = p.vars.slice(0, 8).map((_, j) => '<span class="p-dot pd' + j + '"></span>').join('');
     const delLabel = t('pg.deletePreset', { name: p.name });
+    const isActive = activeCustom === p.name;
     return '<div class="preset-wrap">' +
-      '<button type="button" class="preset" data-custom-preset="' + i + '" data-lock title="' + esc(t('preset.loadCustom',{name:p.name})) + '"><span class="p-top"><span class="p-ico" aria-hidden="true">🔨</span><span class="p-name">' + esc(p.name) + '</span></span><span class="p-desc">' + esc(t(p.vars.length === 1 ? 'pg.presetSlicesOne' : 'pg.presetSlicesMany', { count: p.vars.length })) + '</span><span class="p-dots" aria-hidden="true">' + dots + '</span></button>' +
+      '<button type="button" class="preset' + (isActive ? ' active' : '') + '" data-custom-preset="' + i + '" data-lock aria-pressed="' + isActive + '" title="' + esc(t('preset.loadCustom',{name:p.name})) + '"><span class="p-top"><span class="p-ico" aria-hidden="true">🔨</span><span class="p-name">' + esc(p.name) + '</span></span><span class="p-desc">' + esc(t(p.vars.length === 1 ? 'pg.presetSlicesOne' : 'pg.presetSlicesMany', { count: p.vars.length })) + '</span><span class="p-dots" aria-hidden="true">' + dots + '</span></button>' +
       '<button type="button" class="preset-del" data-custom-del="' + i + '" data-lock title="' + esc(delLabel) + '" aria-label="' + esc(delLabel) + '">×</button></div>';
   }).join('');
   els.presetGrid.insertAdjacentHTML('beforeend', html +
@@ -42,14 +44,16 @@ function buildBuiltins(){
   const palette = getPalette(state.theme);
   const special = { coin: palette.coin, traffic: palette.traffic };
   const keys = { coin:'D', biased:'F', loaded:'G', die:'H', traffic:'J', longshot:'K' };
+  const activeKey = !state.mysteryActive && state.activePreset ? state.activePreset.key : null;
   els.presetGrid.innerHTML = Object.keys(PRESETS).map(key => {
     const p = PRESETS[key];
     const k = keys[key];
+    const isActive = key === activeKey;
     const sc = special[key];
     const dots = p.vars.map((_, i) => sc
       ? '<span class="p-dot" style="background:' + sc[i] + '"></span>'
       : '<span class="p-dot pd' + (i % 8) + '"></span>').join('');
-    return '<button type="button" class="preset" data-preset="' + key + '" data-lock title="' + esc(t('preset.load',{name:t('preset.'+key),key:k})) + '"><span class="p-top"><span class="p-ico" aria-hidden="true">' + p.icon + '</span><span class="p-name">' + esc(t('preset.'+key)) + '</span><div class="spacer"></div><kbd>' + k + '</kbd></span><span class="p-desc">' + esc(t('preset.'+key+'.desc')) + '</span><span class="p-dots" aria-hidden="true">' + dots + '</span></button>';
+    return '<button type="button" class="preset' + (isActive ? ' active' : '') + '" data-preset="' + key + '" data-lock aria-pressed="' + isActive + '" title="' + esc(t('preset.load',{name:t('preset.'+key),key:k})) + '"><span class="p-top"><span class="p-ico" aria-hidden="true">' + p.icon + '</span><span class="p-name">' + esc(t('preset.'+key)) + '</span><div class="spacer"></div><kbd>' + k + '</kbd></span><span class="p-desc">' + esc(t('preset.'+key+'.desc')) + '</span><span class="p-dots" aria-hidden="true">' + dots + '</span></button>';
   }).join('');
 }
 
