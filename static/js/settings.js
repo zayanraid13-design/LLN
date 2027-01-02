@@ -9,9 +9,10 @@ import { AudioFX } from './audio.js';
 import { LANGUAGES, t, setLang, getLang, applyTranslations } from './i18n.js';
 import { Modals, toggleSettingsModal, initModals } from './modals.js';
 import { decorateMathDom } from './dyscalculia-dom.js';
+import { bindCurriculumUi } from './curriculum.js';
 window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
 /* Embedded shared markup keeps HTTP, Cloudflare Pages, and file:// compatible without fetch(). */
-const SHARED_SPRITE = "<svg hidden aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><symbol id=\"ico-logo\" viewBox=\"0 0 40 40\"><g transform=\"rotate(-90 20 20)\"><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#ffb020\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\"/><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\" stroke-dashoffset=\"-20.42\"/><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#f4569d\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\" stroke-dashoffset=\"-40.84\"/><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#a3e635\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\" stroke-dashoffset=\"-61.26\"/></g><circle cx=\"20\" cy=\"20\" r=\"5.5\" style=\"fill:var(--surface)\"/><path d=\"M20 1.5 L24 8 L16 8 Z\" style=\"fill:var(--gold)\"/></symbol>\n<symbol id=\"ico-settings\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a2 2 0 0 0-1.51 1z\"/></symbol>\n<symbol id=\"ico-share\" viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></symbol>\n<symbol id=\"ico-arrow\" viewBox=\"0 0 24 24\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></symbol>\n<symbol id=\"ico-spin\" viewBox=\"0 0 24 24\"><path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/></symbol>\n<symbol id=\"ico-die\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></symbol>\n<symbol id=\"ico-wheel\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 12V3M12 12l7.8 4.5\"/></symbol><symbol id=\"ico-coin\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/></symbol>\n<symbol id=\"ico-traffic\" viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"2\" width=\"8\" height=\"20\" rx=\"3\"/><circle cx=\"12\" cy=\"7\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></symbol>\n<symbol id=\"ico-success\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"8.5 12.5 11 15 15.5 9.5\"/></symbol><symbol id=\"ico-info\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"16\"/><circle cx=\"12\" cy=\"8\" r=\"0.5\" fill=\"currentColor\"/></symbol><symbol id=\"ico-warn\" viewBox=\"0 0 24 24\"><path d=\"M12 3 22 20H2z\"/><line x1=\"12\" y1=\"9.5\" x2=\"12\" y2=\"14\"/><circle cx=\"12\" cy=\"17\" r=\"0.5\" fill=\"currentColor\"/></symbol><symbol id=\"ico-danger\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><line x1=\"9\" y1=\"9\" x2=\"15\" y2=\"15\"/><line x1=\"15\" y1=\"9\" x2=\"9\" y2=\"15\"/></symbol><symbol id=\"ico-export\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12\"/><polyline points=\"7 10 12 15 17 10\"/><path d=\"M5 21h14\"/></symbol></svg>";
+const SHARED_SPRITE = "<svg hidden aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><symbol id=\"ico-logo\" viewBox=\"0 0 40 40\"><g transform=\"rotate(-90 20 20)\"><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#de6b35\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\"/><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#6fa8dc\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\" stroke-dashoffset=\"-20.42\"/><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#c982a0\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\" stroke-dashoffset=\"-40.84\"/><circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"#9bbf6a\" stroke-width=\"7\" stroke-dasharray=\"20.42 61.26\" stroke-dashoffset=\"-61.26\"/></g><circle cx=\"20\" cy=\"20\" r=\"5.5\" class=\"sprite-hub\"/><path d=\"M20 1.5 L24 8 L16 8 Z\" class=\"sprite-arrow\"/></symbol>\n<symbol id=\"ico-settings\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a2 2 0 0 0-1.51 1z\"/></symbol>\n<symbol id=\"ico-share\" viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></symbol>\n<symbol id=\"ico-arrow\" viewBox=\"0 0 24 24\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></symbol>\n<symbol id=\"ico-spin\" viewBox=\"0 0 24 24\"><path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/></symbol>\n<symbol id=\"ico-die\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></symbol>\n<symbol id=\"ico-wheel\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 12V3M12 12l7.8 4.5\"/></symbol><symbol id=\"ico-coin\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/></symbol>\n<symbol id=\"ico-traffic\" viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"2\" width=\"8\" height=\"20\" rx=\"3\"/><circle cx=\"12\" cy=\"7\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></symbol>\n<symbol id=\"ico-success\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"8.5 12.5 11 15 15.5 9.5\"/></symbol><symbol id=\"ico-info\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"16\"/><circle cx=\"12\" cy=\"8\" r=\"0.5\" fill=\"currentColor\"/></symbol><symbol id=\"ico-warn\" viewBox=\"0 0 24 24\"><path d=\"M12 3 22 20H2z\"/><line x1=\"12\" y1=\"9.5\" x2=\"12\" y2=\"14\"/><circle cx=\"12\" cy=\"17\" r=\"0.5\" fill=\"currentColor\"/></symbol><symbol id=\"ico-danger\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><line x1=\"9\" y1=\"9\" x2=\"15\" y2=\"15\"/><line x1=\"15\" y1=\"9\" x2=\"9\" y2=\"15\"/></symbol><symbol id=\"ico-export\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12\"/><polyline points=\"7 10 12 15 17 10\"/><path d=\"M5 21h14\"/></symbol></svg>";
 const SETTINGS_MODAL = `<div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="modal-card settings-card">
     <div class="modal-head"><h2 id="settingsTitle" data-i18n="settings.title">Settings</h2><button type="button" class="modal-close" id="settingsClose" aria-label="Close settings" data-i18n-aria="settings.close">&times;</button></div>
@@ -21,6 +22,7 @@ const SETTINGS_MODAL = `<div class="modal-backdrop" id="settingsModal" hidden ro
     </div>
     <section id="settingsPanelDisplay" role="tabpanel" aria-labelledby="settingsTabDisplay" class="settings-panel">
       <section class="settings-section"><h3 data-i18n="settings.language">Language</h3><label class="sr-only" for="settingsLanguageSearch" data-i18n="settings.language">Language</label><input class="field" id="settingsLanguageSearch" type="search" placeholder="Search languages" data-i18n-placeholder="settings.languageSearch" autocomplete="off"><div class="language-list" id="settingsLanguageList" role="listbox" aria-label="Languages" data-i18n-aria="settings.languagesAria"></div></section>
+      <section class="settings-section" id="settingsCurriculumSection" lang="en" dir="ltr"><h3>Curriculum</h3><div id="curriculumPicker"></div><p class="note">Choose the level used by LLN lessons, the diagnostic test and playground hints on every page. KS3 is the default. The Central Limit Theorem is taught in A-Level Further Stats, not A-Level Maths.</p></section>
       <section class="settings-section"><h3 data-i18n="settings.theme">Theme</h3><div class="seg" role="group" aria-label="Color theme" data-i18n-aria="settings.colorThemeGroup">
         <button type="button" id="settingsThemeLight" aria-pressed="false" aria-label="Light theme" title="Light theme" data-i18n-aria="settings.light" data-i18n-title="settings.light"><span class="seg-label" data-i18n="settings.light">Light</span></button>
         <button type="button" id="settingsThemeDark" aria-pressed="true" aria-label="Dark theme" title="Dark theme" data-i18n-aria="settings.dark" data-i18n-title="settings.dark"><span class="seg-label" data-i18n="settings.dark">Dark</span></button>
@@ -66,18 +68,18 @@ const CB_DASHES = [[], [8,4], [2,3], [10,4,2,4], [6,3,2,3,2,3], [14,4], [4,4], [
 const PALETTES = {
   dark: {
     default: {
-      series: ['#ffb020','#22d3ee','#f4569d','#a3e635','#a78bfa','#fb7185','#60a5fa','#2dd4bf'],
-      coin: ['#ffb020','#9db2ce'], traffic: ['#ff4d5e','#ffb020','#34d399'], dice: null,
-      band: '#60a5fa', bandEdge: '#60a5fa', ciBand: '#f4569d', ciEdge: '#f4569d',
-      theo: '#f0ecff', pointer: '#ffb020', good: '#34d399', warn: '#fbbf24',
-      mcHit: '#22d3ee', mcMiss: '#ffb020', mcCurve: '#ffb020', mcBand: '#22d3ee'
+      series: ['#de6b35','#6fa8dc','#c982a0','#9bbf6a','#9d8cc9','#d98a8a','#6fb7b0','#b0b7c3'],
+      coin: ['#de6b35','#6fa8dc'], traffic: ['#d96570','#d9a441','#3fa97a'], dice: null,
+      band: '#5d7f9e', bandEdge: '#6f9bbd', ciBand: '#9d8cc9', ciEdge: '#9d8cc9',
+      theo: '#e8eaed', pointer: '#de6b35', good: '#3fa97a', warn: '#d9a441',
+      mcHit: '#6fa8dc', mcMiss: '#d9a441', mcCurve: '#de6b35', mcBand: '#5d7f9e'
     },
     deuteranopia: {
       series: ['#56B4E9','#E69F00','#D55E00','#009E73','#CC79A7','#0072B2','#00A6A6','#C7C7D9'],
       coin: ['#56B4E9','#E69F00'], traffic: ['#D55E00','#E69F00','#56B4E9'],
       dice: { a:'#0072B2', b:'#00406B', edge:'#00243D', rim:'#56B4E9', pip:'#FFFFFF' },
       band: '#56B4E9', bandEdge: '#56B4E9', ciBand: '#CC79A7', ciEdge: '#CC79A7',
-      theo: '#F0ECFF', pointer: '#E69F00', good: '#56B4E9', warn: '#E69F00',
+      theo: '#e8eaed', pointer: '#E69F00', good: '#56B4E9', warn: '#E69F00',
       mcHit: '#56B4E9', mcMiss: '#E69F00', mcCurve: '#CC79A7', mcBand: '#56B4E9'
     },
     tritanopia: {
@@ -85,7 +87,7 @@ const PALETTES = {
       coin: ['#FF4D6D','#00C2A8'], traffic: ['#FF4D6D','#E040FB','#00C2A8'],
       dice: { a:'#0F766E', b:'#0B4F4A', edge:'#063330', rim:'#5EEAD4', pip:'#FFFFFF' },
       band: '#00AEEF', bandEdge: '#00AEEF', ciBand: '#E040FB', ciEdge: '#E040FB',
-      theo: '#F0ECFF', pointer: '#FF4D6D', good: '#2EC4B6', warn: '#E040FB',
+      theo: '#e8eaed', pointer: '#FF4D6D', good: '#00C2A8', warn: '#E040FB',
       mcHit: '#00C2A8', mcMiss: '#FF4D6D', mcCurve: '#E040FB', mcBand: '#00AEEF'
     },
     monochrome: {
@@ -99,18 +101,18 @@ const PALETTES = {
   },
   light: {
     default: {
-      series: ['#d97706','#0e7490','#db2777','#4d7c0f','#7c3aed','#e11d48','#2563eb','#0f766e'],
-      coin: ['#d97706','#5b708c'], traffic: ['#dc2626','#d97706','#059669'], dice: null,
-      band: '#2563eb', bandEdge: '#2563eb', ciBand: '#db2777', ciEdge: '#db2777',
-      theo: '#241f45', pointer: '#d97706', good: '#059669', warn: '#b45309',
-      mcHit: '#0e7490', mcMiss: '#b45309', mcCurve: '#b45309', mcBand: '#0e7490'
+      series: ['#b84a1f','#2563a6','#b04a6a','#4d7a2f','#6b5aa8','#9a5a5a','#1f7a73','#5c6672'],
+      coin: ['#b84a1f','#5c6672'], traffic: ['#b8323c','#8a5e00','#0f7a53'], dice: null,
+      band: '#5b7fa3', bandEdge: '#5b7fa3', ciBand: '#6b5aa8', ciEdge: '#6b5aa8',
+      theo: '#1b1e22', pointer: '#b84a1f', good: '#0f7a53', warn: '#8a5e00',
+      mcHit: '#2563a6', mcMiss: '#8a5e00', mcCurve: '#b84a1f', mcBand: '#5b7fa3'
     },
     deuteranopia: {
       series: ['#0072B2','#9A5B00','#B33E00','#006B4F','#8E3F6F','#004C7A','#0A6E6A','#333333'],
       coin: ['#0072B2','#9A5B00'], traffic: ['#B33E00','#9A5B00','#0072B2'],
       dice: { a:'#0072B2', b:'#004C7A', edge:'#00334F', rim:'#004C7A', pip:'#FFFFFF' },
       band: '#0072B2', bandEdge: '#0072B2', ciBand: '#8E3F6F', ciEdge: '#8E3F6F',
-      theo: '#241F45', pointer: '#9A5B00', good: '#0072B2', warn: '#9A5B00',
+      theo: '#1b1e22', pointer: '#9A5B00', good: '#0072B2', warn: '#9A5B00',
       mcHit: '#0072B2', mcMiss: '#9A5B00', mcCurve: '#8E3F6F', mcBand: '#0072B2'
     },
     tritanopia: {
@@ -118,7 +120,7 @@ const PALETTES = {
       coin: ['#BE123C','#0F766E'], traffic: ['#BE123C','#A21CAF','#0F766E'],
       dice: { a:'#0F766E', b:'#115E59', edge:'#0B3F3B', rim:'#0F766E', pip:'#FFFFFF' },
       band: '#0E7490', bandEdge: '#0E7490', ciBand: '#A21CAF', ciEdge: '#A21CAF',
-      theo: '#241F45', pointer: '#BE123C', good: '#0F766E', warn: '#A21CAF',
+      theo: '#1b1e22', pointer: '#BE123C', good: '#0F766E', warn: '#A21CAF',
       mcHit: '#0F766E', mcMiss: '#BE123C', mcCurve: '#A21CAF', mcBand: '#0E7490'
     },
     monochrome: {
@@ -461,6 +463,8 @@ function wire(){
   document.addEventListener('click', e => {
     const t = e.target;
     if (!t || !t.closest) return;
+    const openCurr=t.closest('[data-open-curriculum]');
+    if(openCurr){ e.preventDefault(); toggleSettingsModal(true); switchSettingsTab('display'); const trig=document.getElementById('curriculumTrigger'); if(trig&&typeof trig.focus==='function') trig.focus(); return; }
     const tab=t.closest('[role=tab][aria-controls^="settingsPanel"]'); if(tab){switchSettingsTab(tab.id==='settingsTabAudio'?'audio':'display');tab.focus();return;}
     const choice=t.closest('[data-setting-choice]');if(choice){setRootSetting(choice.dataset.settingChoice,SETTING_KEYS[choice.dataset.settingChoice],choice.dataset.value);return;}
     if(t.closest('#settingsHighContrastBtn')){setRootSetting('hc','lln-hc',document.documentElement.dataset.hc==='on'?'off':'on');return;}
@@ -542,6 +546,7 @@ function wire(){
 function init(){
   initDeviceTailoring();
   initDisplayOptions();
+  bindCurriculumUi();
   switchSettingsTab('display');
   loadAmbState();
   const stored = store.get(THEME_KEY);

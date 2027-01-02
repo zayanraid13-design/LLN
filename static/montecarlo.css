@@ -288,6 +288,61 @@
 }
 
 /* ============ RTL MIRRORING ============ */
-:root[dir="rtl"] .mc-controls label kbd{margin-left:0;margin-inline-start:4px}
-:root[dir="rtl"] .mc-symbol-popover{right:auto;left:0}
+:root[dir="rtl"] .mc-controls label kbd{margin-inline-start:4px}
+:root[dir="rtl"] .mc-symbol-popover{inset-inline:0 auto}
 :root[dir="rtl"] .mc-symbol-popover button{direction:ltr}
+
+/* ============ LLN-6.5 PRECISION INSTRUMENT (MONTE CARLO) ============ */
+.mc-app{padding:24px 24px 48px;gap:24px;}
+.mc-controls label{font-size:12px;font-weight:500;color:var(--muted);gap:5px;}
+.mc-controls label kbd{margin-inline-start:4px;}
+.mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn{font-size:12px;padding:7px 9px;border-radius:4px;}
+.mc-quick .kbd-hit,.mc-actions .kbd-hit,#mcRunBtn.kbd-hit,#mcSkipBtn.kbd-hit,#mcScaleBtn.kbd-hit{box-shadow:none;border-color:var(--action);background:color-mix(in srgb,var(--action) 12%,var(--surface2));}
+.mc-readouts{gap:1px;padding:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--hairline);}
+.mc-readouts>div{padding:14px 16px;background:var(--surface);gap:4px;}
+.mc-readouts span{font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;overflow-wrap:anywhere;hyphens:auto;}
+.mc-readouts strong{font:600 15px ui-monospace,"JetBrains Mono","Cascadia Code",monospace;color:var(--ink);overflow-wrap:anywhere;}
+.mc-stage{padding:14px;}
+.mc-chart{padding:0 14px 14px;}
+.mc-tooltip{border:1px solid var(--border2);border-radius:4px;background:var(--surface);box-shadow:0 10px 26px rgba(0,0,0,.35);font:12px ui-monospace,"JetBrains Mono","Cascadia Code",monospace;color:var(--ink);}
+.mc-custom-panel{display:grid;gap:8px;padding:12px 0;border:0;border-block:1px solid var(--hairline);border-radius:0;background:transparent;min-width:0;}
+#mcSymbolBtn{color:var(--muted);border-radius:4px;}
+.mc-symbol-popover{top:calc(100% + 6px);inset-inline-end:0;right:auto;border:1px solid var(--border2);border-radius:6px;background:var(--overlay);box-shadow:0 14px 36px rgba(0,0,0,.38);padding:8px;}
+.mc-symbol-popover button{border:1px solid var(--hairline);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;font:12px ui-monospace,"JetBrains Mono","Cascadia Code",monospace;}
+.mc-symbol-popover button:hover{border-color:var(--border2);color:var(--ink);background:var(--surface2);}
+.mc-integrand-desc{font-size:12px;line-height:1.5;color:var(--muted);}
+.mc-preset-row .btn{padding:7px 8px;font-size:12px;}
+.mc-actions .btn.btn-primary-cta,#mcRunBtn.btn-primary-cta{min-height:48px;padding:12px 24px;font-size:1.05rem;font-weight:700;line-height:1.2;color:var(--action-ink);background:var(--action);border:1px solid var(--action);border-radius:6px;box-shadow:none;white-space:normal;overflow-wrap:break-word;max-width:100%;flex:1 1 100%;box-sizing:border-box;transition:background-color 160ms var(--motion),border-color 160ms var(--motion),transform 120ms var(--motion);}
+.mc-actions .btn.btn-primary-cta:hover:not(:disabled),#mcRunBtn.btn-primary-cta:hover:not(:disabled){border-color:var(--action);background:color-mix(in srgb,var(--action) 88%,var(--ink));filter:none;transform:none;box-shadow:none;}
+.mc-actions .btn.btn-primary-cta:active:not(:disabled),#mcRunBtn.btn-primary-cta:active:not(:disabled){border-color:var(--action);transform:scale(.985);}
+.mc-actions .btn.btn-primary-cta kbd,#mcRunBtn.btn-primary-cta kbd{background:rgba(0,0,0,.14);border-color:rgba(0,0,0,.3);color:inherit;}
+:root[data-theme="light"] .mc-actions .btn.btn-primary-cta,:root[data-theme="light"] #mcRunBtn.btn-primary-cta{color:var(--action-ink);background:var(--action);border-color:var(--action);}
+:root[data-hc="on"] .mc-actions .btn.btn-primary-cta,:root[data-hc="on"] #mcRunBtn.btn-primary-cta{background:#ffdf70;color:#000;border-color:#fff;box-shadow:none;}
+:root[data-theme="light"][data-hc="on"] .mc-actions .btn.btn-primary-cta,:root[data-theme="light"][data-hc="on"] #mcRunBtn.btn-primary-cta{background:#1b1e22;color:#fff;border-color:#000;box-shadow:none;}
+:root[data-colorblind="monochrome"] .mc-actions .btn.btn-primary-cta,:root[data-colorblind="monochrome"] #mcRunBtn.btn-primary-cta{background:#f2f2f2;color:#0a0a0a;border-color:#0a0a0a;box-shadow:none;}
+:root[data-theme="light"][data-colorblind="monochrome"] .mc-actions .btn.btn-primary-cta,:root[data-theme="light"][data-colorblind="monochrome"] #mcRunBtn.btn-primary-cta{background:#111;color:#fff;border-color:#fff;box-shadow:none;}
+.mc-controls .advanced-panel{margin:4px 0;}
+.mc-controls .advanced-panel > summary{font-size:12.5px;}
+.mc-controls .advanced-panel > :not(summary){padding:10px 0;}
+.mc-controls .advanced-panel label{margin:0 0 8px;}
+@media(max-width:480px){
+  .mc-app{padding:16px;}
+  .mc-actions .btn.btn-primary-cta,#mcRunBtn.btn-primary-cta{font-size:1.05rem;padding:12px 20px;min-height:48px;}
+}
+@media (max-width:480px), (pointer:coarse){
+  .mc-quick .btn,.mc-actions .btn,#mcRunBtn,.mc-export .btn,.mc-symbol-popover button,.mc-preset-row .btn{min-width:44px!important;min-height:44px!important;}
+}
+
+/* ============ LLN-6.6B CURRICULUM TAILORING + SPOTLIGHT ARRIVAL ============ */
+.mc-curr-tailor{margin:0;}
+.mc-curr-tailor .curr-tailor-row{gap:10px;}
+.mc-curr-tailor .curr-formula{margin:0;}
+.mc-tailor-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:2px;}
+.mc-tailor-run{min-height:44px;padding:9px 14px;border:1px solid var(--action);border-radius:6px;background:var(--action);color:var(--action-ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;}
+.mc-tailor-run:hover{background:color-mix(in srgb,var(--action) 88%,var(--ink));}
+.mc-tailor-run:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.mc-curr-tailor .curr-tailor-exp{margin:0;}
+.mc-arrival .mc-stage-card{box-shadow:0 0 0 2px var(--info),0 0 0 6px color-mix(in srgb,var(--info) 16%,transparent);transition:box-shadow 280ms var(--motion,ease);}
+:root[data-rm="on"] .mc-arrival .mc-stage-card{box-shadow:0 0 0 2px var(--info);transition:none;}
+@media (max-width:480px){.mc-curr-tailor{padding:12px;}.mc-tailor-run{width:100%;}}
+@media (prefers-reduced-motion:reduce){.mc-arrival .mc-stage-card{transition:none;}}

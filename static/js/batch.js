@@ -138,8 +138,8 @@ export function renderBatch(d){
     els.batchCanvas.parentNode.hidden = true;
     els.batchFallback.hidden = false;
     const caption = esc(t('pg.batchTableCaption'));
-    const wrapOpen = '<p class="chart-note" style="margin:0 0 8px;font-size:11px;color:var(--muted)">' + esc(t('pg.batchFallback')) + '</p>' +
-      '<p class="chart-note batch-scroll-hint" style="margin:0 0 8px;font-size:11px;color:var(--muted)">' + esc(t('pg.swipeHint')) + '</p>' +
+    const wrapOpen = '<p class="chart-note">' + esc(t('pg.batchFallback')) + '</p>' +
+      '<p class="chart-note batch-scroll-hint">' + esc(t('pg.swipeHint')) + '</p>' +
       '<div class="batch-table-scroll" role="region" tabindex="0" aria-label="' + caption + '">';
     const wrapClose = '</div>';
     const head = '<caption class="sr-only">' + caption + '</caption><thead><tr><th scope="col">' + esc(t('pg.batchTrial')) + '</th>' +

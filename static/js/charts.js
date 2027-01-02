@@ -165,6 +165,14 @@ export function convX(nn, padL, pw, xMax){
   if (state.convScale === 'linear') return padL + (clamp(nn, 0, xMax) / Math.max(1, xMax)) * pw;
   return padL + (Math.log10(Math.max(1, nn)) / Math.log10(Math.max(10, xMax))) * pw;
 }
+export function convPadR(){
+  if (typeof window === 'undefined' || window.innerWidth < 768) return 14;
+  if (state.convMean || state.hideCard || isDyscalculia()) return 14;
+  const K = state.variables.length;
+  if (state.convAll && K >= 2) return 14;
+  if (state.convMode === 'gap' && !state.hideCard) return 14;
+  return 132;
+}
 export function drawConvergence(){
   const sz = convSize, ctx = convCtx;
   if (sz.w < 20 || sz.h < 20) return;
@@ -173,7 +181,9 @@ export function drawConvergence(){
   const C = mysteryPalette(themeColors()), pal = getPalette(state.theme), cbMode = getColorblindMode(), w = sz.w, h = sz.h;
   const dys = isDyscalculia();
   const gridCol = dys ? rgba(C.muted, .07) : C.grid;
-  let padL = 48, padR = 14, padT = 14, padB = 28;
+  let padL = 48, padT = 14, padB = 28;
+  const padR = convPadR();
+  const desktopLabels = padR > 14;
   let pw = w - padL - padR, ph = h - padT - padB;
   if (pw < 30 || ph < 30) return;
   const si = selIdx();
@@ -368,8 +378,8 @@ export function drawConvergence(){
         const x = X(pt.n), y = Y(valOf(pt.f[si], p));
         i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       });
-      ctx.strokeStyle = col; ctx.lineWidth = (overlay ? 2.6 : 2) + (dys ? 0.75 : 0); ctx.lineJoin = 'round';
-      ctx.shadowColor = rgba(col, .55); ctx.shadowBlur = dense ? 0 : (overlay ? 8 : 6);
+      ctx.strokeStyle = col; ctx.lineWidth = (overlay ? 2.2 : 1.8) + (dys ? 0.75 : 0); ctx.lineJoin = 'round';
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
@@ -443,13 +453,36 @@ export function drawConvergence(){
   }
   if (!dys && !state.hideCard && (!overlay || siOnPage || gapMode)){
     ctx.font = '500 10px ' + MONO;
-    const tag = gapMode ? t('pg.targetZero') : t('pg.targetPct', { pct: (p * 100).toFixed(1) });
-    const tw3 = ctx.measureText(tag).width + 10;
-    const ty = clamp(Y(gapMode ? 0 : p) - 16, padT + 2, padT + ph - 16);
-    rr(ctx, w - padR - tw3 - 2, ty, tw3, 14, 4);
-    ctx.fillStyle = C.surface; ctx.fill();
-    ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(tag, w - padR - tw3 + 3, ty + 7.5);
+    if (desktopLabels && n > 0 && state.history.length){
+      const targetY = clamp(Y(p), padT + 8, padT + ph - 8);
+      const bbEnd = bandBounds(p, xMax);
+      const bandYRaw = (Y(bbEnd[0]) + Y(bbEnd[1])) / 2;
+      let bandY = clamp(bandYRaw, padT + 8, padT + ph - 8);
+      if (Math.abs(bandY - targetY) < 18) bandY = (targetY + 18 <= padT + ph - 8) ? targetY + 18 : targetY - 18;
+      bandY = clamp(bandY, padT + 8, padT + ph - 8);
+      const lx = w - padR + 8;
+      const maxW = Math.max(20, padR - 20);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineWidth = 1;
+      ctx.strokeStyle = rgba(C.theo, .8);
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(w - padR + 2, targetY); ctx.lineTo(w - padR + 7, targetY); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = C.ink;
+      ctx.fillText(t('pg.theoreticalP'), lx, targetY, maxW);
+      ctx.strokeStyle = pal.bandEdge;
+      ctx.beginPath(); ctx.moveTo(w - padR + 2, bandY); ctx.lineTo(w - padR + 7, bandY); ctx.stroke();
+      ctx.fillStyle = C.muted;
+      ctx.fillText(t('pg.insInBand'), lx, bandY, maxW);
+    } else if (!desktopLabels){
+      const tag = gapMode ? t('pg.targetZero') : t('pg.targetPct', { pct: (p * 100).toFixed(1) });
+      const tw3 = ctx.measureText(tag).width + 10;
+      const tx3 = padL + 6;
+      const ty = clamp(Y(gapMode ? 0 : p) - 16, padT + 18, padT + ph - 18);
+      rr(ctx, tx3, ty, tw3, 14, 4);
+      ctx.fillStyle = C.surface; ctx.fill();
+      ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(tag, tx3 + 5, ty + 7.5);
+    }
   }
 
   if (n > 0){

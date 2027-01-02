@@ -2,20 +2,9 @@
 import { $$, nf, esc, MAX_VARS, RENDER_CAP, rgba, mix, isDyscalculia, fmtNum, fmtDec, fmtPct, fmtPctNum, fmtCountOutOf, fmtNaturalPct, naturalPctParts, isoText, numIso } from './util.js';
 import { diceRestAngle } from './anim-math.js';
 import { bandBounds } from './stats.js';
-import { series, colorFor, LOADED_DIE_ICO, BIASED_COIN_ICO, MYSTERY_COIN_ICO, state, untilState, batchState, stateHooks, totalWeight, idxOf, selIdx, varWindow, CONV_MODE_TITLE, GAP_PILL_TITLE, currentMean, meanStats, varValue, theoShort, detectStage, STAGE_META, actionMeta, els, quickBtns, convSize, convHover, displayVarName, displayVarColor, displayVarBorder } from './state.js';
+import { series, colorFor, LOADED_DIE_ICO, BIASED_COIN_ICO, MYSTERY_COIN_ICO, state, untilState, batchState, stateHooks, totalWeight, idxOf, selIdx, varWindow, CONV_MODE_TITLE, GAP_PILL_TITLE, currentMean, meanStats, varValue, theoShort, detectStage, STAGE_META, actionMeta, els, quickBtns, convSize, convHover, displayVarName, displayVarColor, displayVarBorder, displayVarSwatch } from './state.js';
 export { displayVarName, displayVarColor };
-const swatchStyle = (v, i) => {
-  const c = displayVarColor(v, i);
-  return state.mysteryActive
-    ? 'background:' + c + ';box-shadow:0 0 0 1px ' + displayVarBorder()
-    : 'background:' + c + ';box-shadow:0 0 8px ' + rgba(c, .45);
-};
-const swatchFlat = (v, i) => {
-  const c = displayVarColor(v, i);
-  return state.mysteryActive
-    ? 'background:' + c + ';box-shadow:0 0 0 1px ' + displayVarBorder()
-    : 'background:' + c;
-};
+const swatchClass = (v, i) => displayVarSwatch(v, i);
 import { drawConvergence } from './charts.js';
 import { renderBatch } from './batch.js';
 import { cpSetOpen } from './presets.js';
@@ -111,9 +100,7 @@ export function updateStage(){
     const i = +row.dataset.i, v = state.variables[i];
     if (!v || v.id !== row.dataset.id) return; /* skip stale rows from before a variable-set swap */
     const d = row.querySelector('.dot');
-    const c = displayVarColor(v, i);
-    d.style.background = c;
-    d.style.boxShadow = state.mysteryActive ? '0 0 0 1px ' + displayVarBorder() : '0 0 8px ' + rgba(c, .45);
+    if (d) d.className = 'dot ' + swatchClass(v, i);
   });
 }
 
@@ -167,7 +154,7 @@ export function renderVariableList(){
   for (let i = from; i < to; i++){
     const v = state.variables[i];
     html += '<div class="var-row" data-id="' + v.id + '" data-i="' + i + '">' +
-      '<span class="dot" style="' + swatchStyle(v, i) + '"></span>' +
+      '<span class="dot ' + swatchClass(v, i) + '"></span>' +
       '<input class="field name-input" data-lock type="text" maxlength="28" value="' + esc(shownName(v.name, i, true)) + '" autocomplete="off" spellcheck="false" aria-label="' + esc(t('pg.ariaName', { n: i + 1 })) + '"' + (state.mysteryActive ? ' readonly' : '') + '>' +
       (state.hideCard ? '<span class="var-masked mono" aria-label="' + esc(t('pg.weightHiddenAria')) + '">•••</span>' : '<input class="field num weight-input" data-lock type="number" min="0" max="1000000" step="0.5" inputmode="decimal" value="' + v.weight + '" aria-label="' + esc(t('pg.ariaWeight', { n: i + 1 })) + '">') +
       '<input class="field num value-input" data-lock type="number" min="-1000000" max="1000000" step="any" inputmode="decimal" value="' + v.value + '" aria-label="' + esc(t('pg.ariaValue', { n: i + 1 })) + '" title="' + esc(t('pg.valueTitle')) + '">' +
@@ -248,12 +235,11 @@ export function renderMeta(){
   els.legendCount.textContent = isoCountText(K) + ' ' + t(K === 1 ? 'pg.variable' : 'pg.variables');
   els.legend.innerHTML = state.variables.slice(from, to).map((v, j) => {
     const i = from + j, c = displayVarColor(v, i);
-    return '<button type="button" class="lg-chip' + (v.id === state.selected ? ' active' : '') + '" data-id="' + v.id + '" style="--c:' + c + '" title="' + t('pg.chartVariable',{name:shownName(v.name, i, true)}) + '"><span class="dot" style="' + swatchFlat(v, i) + '"></span><span class="lg-name">' + esc(shownName(v.name, i, true)) + '</span>' + (state.hideCard ? '' : '<span class="lg-pct mono">' + theoShort(i) + '</span>') + '</button>';
-  }).join('') + (capped ? '<span class="lg-chip" style="pointer-events:none">' + esc(t('pg.moreVariables', { count: isoCountText(K - shown) })) + '</span>' : '');
+    return '<button type="button" class="lg-chip ' + swatchClass(v, i) + (v.id === state.selected ? ' active' : '') + '" data-id="' + v.id + '" title="' + esc(t('pg.chartVariable',{name:shownName(v.name, i, true)})) + '"><span class="dot ' + swatchClass(v, i) + '"></span><span class="lg-name">' + esc(shownName(v.name, i, true)) + '</span>' + (state.hideCard ? '' : '<span class="lg-pct mono">' + theoShort(i) + '</span>') + '</button>';
+  }).join('') + (capped ? '<span class="lg-chip lg-more" aria-disabled="true">' + esc(t('pg.moreVariables', { count: isoCountText(K - shown) })) + '</span>' : '');
   els.distList.innerHTML = K ? state.variables.slice(from, to).map((v, j) => {
     const i = from + j, c = displayVarColor(v, i);
-    const fillStyle = state.mysteryActive ? 'background:' + c : 'background:' + c + ';background-image:linear-gradient(90deg,' + c + ',' + mix(c, '#ffffff', .3) + ')';
-    return '<div class="dist-row" data-id="' + v.id + '" data-i="' + i + '" title="' + esc(t('pg.chartVariable',{name:shownName(v.name, i, true)})) + '"><span class="dot" style="' + swatchFlat(v, i) + '"></span><span class="dist-name">' + esc(shownName(v.name, i, true)) + '</span><div class="dist-track"><div class="dist-fill" style="width:0%;' + fillStyle + '"></div><span class="dist-target" style="left:0%"></span></div><span class="dist-val mono">—</span></div>';
+    return '<div class="dist-row" data-id="' + v.id + '" data-i="' + i + '" title="' + esc(t('pg.chartVariable',{name:shownName(v.name, i, true)})) + '"><span class="dot ' + swatchClass(v, i) + '"></span><span class="dist-name">' + esc(shownName(v.name, i, true)) + '</span><div class="dist-track"><div class="dist-fill ' + swatchClass(v, i) + '"></div><span class="dist-target"></span></div><span class="dist-val mono">—</span></div>';
   }).join('') + (capped ? '<div class="dist-empty">' + esc(t('pg.moreVarsSim', { count: isoCountText(K - shown), total: isoCountText(K) })) + '</div>' : '') : '<div class="dist-empty">' + esc(t('pg.noVariablesYet')) + '</div>';
   const stageLabel = state.activePreset ? (state.activePreset.key === 'custom' ? (state.activePreset.name || t('preset.custom')) : t('preset.' + state.activePreset.key)) : t('stage.' + state.stage.kind);
   els.wheelCanvas.setAttribute('aria-label', state.hideCard ? t('pg.stageMystery')
@@ -371,8 +357,8 @@ export function renderData(){
           : dysMode ? expCellHtml(theo, 2)
           : theo.toFixed(2) + '%';
         html += '<tr data-id="' + v.id + '" class="' + (v.id === state.selected ? 'active' : '') + '" title="' + esc(t('pg.clickToChart', { name: shownName(v.name, i, true) })) + '">' +
-          '<td><span class="name-cell"><span class="dot" style="' + swatchFlat(v, i) + '"></span><span>' + esc(shownName(v.name, i, true)) + '</span></span></td>' +
-          '<td class="num count-cell"><span class="countbar" style="width:' + barW + '%;background:' + rgba(c, state.mysteryActive ? .32 : .15) + '"></span><span class="countval mono num-pill">' + countText(cnt) + '</span></td>' +
+          '<td><span class="name-cell"><span class="dot ' + swatchClass(v, i) + '"></span><span>' + esc(shownName(v.name, i, true)) + '</span></span></td>' +
+          '<td class="num count-cell"><span class="countbar ' + swatchClass(v, i) + '" data-w="' + barW + '"></span><span class="countval mono num-pill">' + countText(cnt) + '</span></td>' +
           '<td class="num"><span class="frac mono num-pill">' + (n > 0 ? fracText(cnt, n) : '—') + '</span></td>' +
           '<td class="num"><span class="exp mono num-pill' + expCls + '">' + expCell + '</span></td>' +
           '<td class="num"><span class="theo mono num-pill">' + theoCell + '</span></td>' +
@@ -389,6 +375,7 @@ export function renderData(){
         exp: tr.querySelector('.exp'),
         band: tr.querySelector('.band')
       }));
+      for (const row of resultsRows){ if (row.bar && row.bar.dataset.w) row.bar.style.width = row.bar.dataset.w + '%'; }
       resultsCache = { K, from, to, hideCard: state.hideCard, mysteryActive: state.mysteryActive, dys: dysMode };
     }
   }
@@ -534,10 +521,9 @@ export function renderData(){
       for (let i = 0; i < state.recent.length; i++){
         const id = state.recent[i], idx = idxOf(id);
         if (idx < 0) continue;
-        const c = displayVarColor(state.variables[idx], idx), nm = shownName(state.variables[idx].name, idx, true);
+        const nm = shownName(state.variables[idx].name, idx, true);
         const selLabel = esc(t('pg.selectVar', { name: nm }));
-        const chipStyle = state.mysteryActive ? 'background:' + c + ';box-shadow:0 0 0 1px ' + displayVarBorder() : 'background:' + c;
-        rHtml += '<button type="button" class="ins-chip' + (id === state.selected ? ' active' : '') + '" data-id="' + id + '" style="' + chipStyle + '" title="' + selLabel + '" aria-label="' + selLabel + '"></button>';
+        rHtml += '<button type="button" class="ins-chip ' + swatchClass(state.variables[idx], idx) + (id === state.selected ? ' active' : '') + '" data-id="' + id + '" title="' + selLabel + '" aria-label="' + selLabel + '"></button>';
       }
       els.insRecent.innerHTML = rHtml || '<span class="ins-empty">—</span>';
     }
@@ -551,6 +537,7 @@ export function renderData(){
   els.untilTarget.disabled = K === 0 || state.spinning;
   updateUntilCopy();
   els.resetBtn.disabled = state.spinning;
+  els.resetBtn.classList.toggle('is-modified', n > 0);
   els.exportCsv.disabled = n === 0 || state.spinning;
   els.exportJson.disabled = n === 0 || state.spinning;
   els.convPngBtn.disabled = state.total === 0 || !state.variables.length;
@@ -587,10 +574,9 @@ export function showResult(){
   const lw = state.lastWinner;
   if (!lw){ updateStatusReady(); return; }
   const i = idxOf(lw.id);
-  const c = i >= 0 ? displayVarColor(state.variables[i], i) : '#ffb020';
-  const statusDot = state.mysteryActive ? 'background:' + c + ';box-shadow:0 0 0 1px ' + displayVarBorder() : 'background:' + c;
+  const dotCls = i >= 0 ? swatchClass(state.variables[i], i) : 'sw-0';
   const wonN = isDyscalculia() ? numIso(fmtNum(lw.n)) : nf.format(lw.n);
-  els.wheelStatus.innerHTML = '<span class="dot" style="' + statusDot + '"></span><span>' + t('pg.landed',{name:esc(shownName(lw.name, i))}) + '</span><span class="mono muted">· ' + actionMeta().noun + ' #' + wonN + '</span>';
+  els.wheelStatus.innerHTML = '<span class="dot ' + dotCls + '"></span><span>' + t('pg.landed',{name:esc(shownName(lw.name, i))}) + '</span><span class="mono muted">· ' + actionMeta().noun + ' #' + wonN + '</span>';
   decorateMathDom(els.wheelStatus);
 }
 
@@ -601,7 +587,7 @@ export function setBusy(b){
   els.streamBtn.disabled = !!state.anim || !state.variables.length || totalWeight() <= 0;
   document.body.classList.toggle('spinning', b);
   document.body.classList.toggle('streaming', state.streaming);
-  els.liveBadge.hidden = !b;
+  els.liveBadge.hidden = !(b && state.streaming);
   els.spinProgress.style.visibility = b ? 'visible' : 'hidden';
   if (b && !state.streaming) els.spinLabel.textContent = actionMeta().prog + '…'; else if (stateHooks.updateSpinLabel) stateHooks.updateSpinLabel();
   if (!b){

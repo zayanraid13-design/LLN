@@ -21,7 +21,7 @@ import {
 } from './state.js';
 import { drawStage, spawnParticles, updateParticles } from './stage.js';
 import {
-  convYRange, convX, drawConvergence
+  convYRange, convX, drawConvergence, convPadR
 } from './charts.js';
 import { clearBatch, renderBatch, runBatch, setBatchBusy, resizeBatchChart } from './batch.js';
 import { AudioFX, chime } from './audio.js';
@@ -630,7 +630,7 @@ els.convCanvas.addEventListener('pointermove', e => {
   if (state.total <= 0 || !hist.length || si < 0) return setConvHover(false, -1, -1);
   const rect = els.convCanvas.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  const padL = 48, padR = 14, padT = 14, padB = 28;
+  const padL = 48, padR = convPadR(), padT = 14, padB = 28;
   if (mx < padL || mx > convSize.w - padR || my < padT || my > convSize.h - padB) return setConvHover(false, -1, -1);
   const pw = convSize.w - padL - padR, ph = convSize.h - padT - padB;
   const xMax = Math.max(10, state.total);
@@ -934,7 +934,31 @@ function boot(){
     const lp = launchParams;
     const batch = lp.get('batch'), until = lp.get('until'), spin = parseInt(lp.get('spin'), 10);
     const showChartOpts = ['mean', 'mode', 'overlay', 'scale'].some(k => lp.has(k));
-    const scrollTo = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'center' }); };
+    const scrollBehavior = reduced ? 'auto' : 'smooth';
+    const scrollTo = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: scrollBehavior, block: 'center' }); };
+    const spotlightControl = (selector) => {
+      let el = null;
+      try { el = selector ? document.querySelector(selector) : null; } catch (e) {}
+      if (!el) el = els.spinBtn;
+      if (!el) return;
+      const adv = el.closest('details.advanced-panel');
+      if (adv && !adv.open) adv.open = true;
+      try { el.scrollIntoView({ behavior: scrollBehavior, block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (_) {} }
+      el.classList.remove('tryit-spotlight');
+      void el.offsetWidth;
+      el.classList.add('tryit-spotlight');
+      window.setTimeout(() => el.classList.remove('tryit-spotlight'), 680);
+    };
+    let tryitSelector = '';
+    try {
+      const raw = sessionStorage.getItem('lln:tryit-target');
+      sessionStorage.removeItem('lln:tryit-target');
+      if (raw){
+        const intent = JSON.parse(raw);
+        if (intent && typeof intent.selector === 'string' && Date.now() - Number(intent.ts || 0) < 30000) tryitSelector = intent.selector;
+      }
+    } catch (e) {}
+    if (tryitSelector) window.setTimeout(() => spotlightControl(tryitSelector), 220);
     try { if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + location.hash); } catch(e) {}
     setTimeout(() => {
       if (batch){

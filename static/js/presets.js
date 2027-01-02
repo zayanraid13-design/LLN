@@ -50,9 +50,8 @@ function buildBuiltins(){
     const k = keys[key];
     const isActive = key === activeKey;
     const sc = special[key];
-    const dots = p.vars.map((_, i) => sc
-      ? '<span class="p-dot" style="background:' + sc[i] + '"></span>'
-      : '<span class="p-dot pd' + (i % 8) + '"></span>').join('');
+    const dotCls = key === 'coin' ? 'sw-coin-' : key === 'traffic' ? 'sw-tr-' : 'pd';
+    const dots = p.vars.map((_, i) => '<span class="p-dot ' + dotCls + (dotCls === 'pd' ? i % 8 : i) + '"></span>').join('');
     return '<button type="button" class="preset' + (isActive ? ' active' : '') + '" data-preset="' + key + '" data-lock aria-pressed="' + isActive + '" title="' + esc(t('preset.load',{name:t('preset.'+key),key:k})) + '"><span class="p-top"><span class="p-ico" aria-hidden="true">' + p.icon + '</span><span class="p-name">' + esc(t('preset.'+key)) + '</span><div class="spacer"></div><kbd>' + k + '</kbd></span><span class="p-desc">' + esc(t('preset.'+key+'.desc')) + '</span><span class="p-dots" aria-hidden="true">' + dots + '</span></button>';
   }).join('');
 }

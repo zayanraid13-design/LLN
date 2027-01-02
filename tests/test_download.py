@@ -124,6 +124,8 @@ class _PageParser(HTMLParser):
             self.links.append(attrs_dict)
         if tag in RESOURCE_TAGS:
             url = attrs_dict.get("src") if tag != "link" else attrs_dict.get("href")
+            if tag == "link" and "canonical" in (attrs_dict.get("rel") or "").lower().split():
+                url = None  # rel=canonical is page metadata; browsers never fetch it as a subresource
             if url is not None:
                 self.resource_urls.append((tag, url))
 

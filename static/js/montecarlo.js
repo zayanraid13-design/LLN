@@ -177,7 +177,7 @@ function update(){
   if(hitsCell)hitsCell.hidden=!showHits;
   if(ui.hitsLabel)ui.hitsLabel.textContent=t(mode==='buffon'?'mc.crossingsOnly':'mc.hitsOnly');
   const samplesCell=ui.n.closest('div');
-  if(samplesCell)samplesCell.style.gridColumn=showHits?'':'span 2';
+  if(samplesCell)samplesCell.classList.toggle('mc-span-2',!showHits);
   if(ui.methodNote)ui.methodNote.hidden=mode!=='buffon';
   setDomNum(ui.estimate,s.n?fmt(s.estimate):'—');
   setDomNum(ui.truth,fmt(s.truth));
@@ -188,6 +188,8 @@ function update(){
   }else ui.band.textContent='—';
   setDomNum(ui.n,fmt(s.n));
   setDomNum(ui.hits,fmt(Math.round(s.hits)));
+  const mcReset=$('#mcResetBtn');if(mcReset)mcReset.classList.toggle('is-modified',s.n>0);
+  const mcStream=$('#mcStreamBtn');if(mcStream)mcStream.classList.toggle('is-streaming',streaming);
   ui.walkValue.value=isDyscalculia()?fmtNum(+ui.steps.value||0,0):ui.steps.value;
   if(ui.rmsCallout)ui.rmsCallout.hidden=mode!=='walk';
   let integralLabel=t('mc.customFx');try{integralLabel=activeIntegrand().label}catch{}
@@ -498,6 +500,7 @@ function stopStream(){
   const b=$('#mcStreamBtn');
   b.querySelector('.mc-btn-label').textContent=t('mc.stream');
   b.setAttribute('aria-pressed','false');
+  b.classList.remove('is-streaming');
   if(!animation)setLocked(false);
 }
 /* Heavy runs (samples x steps-per-walk above this many units of work) run in time slices so the page stays responsive. */
@@ -685,7 +688,7 @@ $('#mcStreamBtn').addEventListener('click',()=>{
   if(animation||bulk)return;if(streaming){
     stopStream();return
   }
-  streaming=true;$('#mcStreamBtn').querySelector('.mc-btn-label').textContent=t('mc.pause');$('#mcStreamBtn').setAttribute('aria-pressed','true');setLocked(true);streamFrame()
+  streaming=true;$('#mcStreamBtn').querySelector('.mc-btn-label').textContent=t('mc.pause');$('#mcStreamBtn').setAttribute('aria-pressed','true');$('#mcStreamBtn').classList.add('is-streaming');setLocked(true);streamFrame()
 });
 $('#mcDiceBtn').addEventListener('click',()=>{
   ui.seed.value=Math.random().toString(36).slice(2,12);reset()

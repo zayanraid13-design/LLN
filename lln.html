@@ -6,12 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="lln.documentTitle">Law of Large Numbers: Probability Simulator Guide</title>
 <meta name="description" content="Plain-English, guided-lesson, mathematical and real-life explanations of the Law of Large Numbers, 95% sampling bands and the gambler's fallacy.">
+<link rel="canonical" href="https://zayan-lln.zayanraid13.workers.dev/lln">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
 <script src="static/js/explainer-init.js"></script>
 <link rel="stylesheet" href="static/base.css">
 <link rel="stylesheet" href="static/explainer.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./index.html" aria-label="Back to Home: Probability Simulator" title="Back to Home" data-i18n-aria="pg.homeAria" data-i18n-title="pg.homeTitle">
@@ -33,7 +35,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <section class="hero">
     <h2 data-i18n="lln.hero.title">Law of Large Numbers: why sample averages converge</h2>
     <p class="lead" data-i18n-html="lln.hero.lead">
@@ -46,6 +48,8 @@
         <button type="button" class="mode-tab" id="tabMaths" role="tab" aria-selected="false" aria-controls="panelMaths" data-i18n="lln.tab.maths">Maths &amp; Theory</button>
         <button type="button" class="mode-tab" id="tabExamples" role="tab" aria-selected="false" aria-controls="panelExamples" data-i18n="lln.tab.examples">Real Life Examples</button>
         <button type="button" class="mode-tab" id="tabTeachers" role="tab" aria-selected="false" aria-controls="panelTeachers" data-i18n="lln.tab.teachers">For Teachers</button>
+        <button type="button" class="mode-tab" id="tabLessons" role="tab" aria-selected="false" aria-controls="panelLessons" lang="en" dir="ltr">Lessons</button>
+        <button type="button" class="mode-tab" id="tabTest" role="tab" aria-selected="false" aria-controls="panelTest" lang="en" dir="ltr">Diagnostic Test</button>
       </div>
       <a class="cta-btn btn-primary-cta" id="llnTryItNow" href="./playground.html" data-i18n="cta.tryItNow">Try It Now</a>
       <button type="button" class="btn" id="goPlaygroundBtn" data-go-playground>
@@ -61,7 +65,7 @@
   <section id="panelPlain" class="grid" role="tabpanel" aria-labelledby="tabPlain">
     <p class="panel-intro" data-i18n-html="lln.plain.intro"><strong>No maths needed.</strong> Six plain-English ideas explain almost everything you see in the simulator: small samples are noisy, big samples settle down, bands show normal luck, intervals work forward or backward, many bands create outliers, and the wheel never remembers its past.</p>
 
-    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.plain.card1">
+    <article class="card" data-i18n-html="lln.plain.card1">
       <h3>Why small samples jump around</h3>
       <p>After only 4 flips, <strong>every flip has huge leverage</strong>: one extra Heads moves the share by 25 percentage points. After 4,000 flips, one extra Heads moves it by 0.025 points.</p>
       <p>That is why a fair coin or die looks “streaky” or “unfair” at the start. Nothing is broken; there are just too few results for luck to average out.</p>
@@ -71,7 +75,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.plain.card2">
+    <article class="card" data-i18n-html="lln.plain.card2">
       <h3>The law dilutes luck; it does not repay it</h3>
       <p>Say your first 10 flips give 8 Heads (80%). If the next 990 flips split exactly 50/50, you finish with 503 Heads in 1,000 flips: <strong>50.3%</strong>.</p>
       <p>The early surplus of 3 Heads was never “made up”. It was simply <strong>diluted</strong> by a flood of new, independent flips.</p>
@@ -81,7 +85,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.plain.card3">
+    <article class="card" data-i18n-html="lln.plain.card3">
       <h3>What the shaded band shows</h3>
       <p>The band marks where the experimental share <span class="mono">p̂</span> should land about 95% of the time, <strong>if the wheel is fair</strong> to its weights. It is wide for small <strong>n</strong> and narrows as <strong>n</strong> grows.</p>
       <div class="compare-table-wrap">
@@ -98,11 +102,11 @@
       </div>
       <div class="callout ok">
         <span class="lbl">Green vs. amber</span>
-        In the results table a share inside its band glows <strong style="color:var(--success)">green</strong>; one outside glows <strong style="color:var(--warning)">amber</strong>. An occasional amber row is expected.
+        In the results table a share inside its band glows <strong class="tone-good">green</strong>; one outside glows <strong class="tone-warn">amber</strong>. An occasional amber row is expected.
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--violet)" data-i18n-html="lln.plain.card4">
+    <article class="card" data-i18n-html="lln.plain.card4">
       <h3>Sampling band vs. confidence interval</h3>
       <p>The simulator <strong>knows</strong> the true probability <span class="mono">P</span>, so it draws the band <em>forward</em> from <span class="mono">P</span> to predict where <span class="mono">p̂</span> should land.</p>
       <p>A <strong>confidence interval</strong> works <em>backward</em>. In real life <span class="mono">P</span> is unknown, so you build an interval around the observed <span class="mono">p̂</span> to guess where <span class="mono">P</span> might be.</p>
@@ -113,7 +117,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.plain.card5">
+    <article class="card" data-i18n-html="lln.plain.card5">
       <h3>Why the bands are not all 95% together</h3>
       <p>Each category has <strong>its own</strong> band, with up to about a 5% chance of landing outside it. That 95% does <strong>not</strong> apply to all categories at the same time.</p>
       <p>With 6 fair-die faces, treating the bands as independent gives 1 − 0.95<sup>6</sup> ≈ 26.5%, so at least one amber row in roughly 1 in 4 runs (~26%). This is an <strong>illustrative independence approximation</strong>, not an exact figure: the actual probability depends on the sample size <strong>n</strong>, how the bands are constructed, and the constraint that all 6 shares must sum to 100%. With 20 equal categories, if the bands were independent, the chance of at least one outlier would be about 1 − 0.95<sup>20</sup> ≈ <strong>64%</strong>. The exact figures differ, but the point stands.</p>
@@ -123,7 +127,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--coral)" data-i18n-html="lln.plain.card6">
+    <article class="card" data-i18n-html="lln.plain.card6">
       <h3>The Gambler’s Fallacy and other myths</h3>
       <p>Three common misconceptions mistake short-term noise for a broken wheel or a “repayment” debt:</p>
       <ul class="trap-list">
@@ -142,7 +146,7 @@
   <section id="panelLearn" class="grid" role="tabpanel" aria-labelledby="tabLearn" hidden>
     <p class="panel-intro" data-i18n-html="lln.learn.intro"><strong>Six short lessons, each with a worked example.</strong> Take them in order and run the “Try it” step in the playground as you go. The examples use the built-in presets: <strong>Fair coin</strong>, <strong>Biased Coin</strong> (weights 80 : 20), <strong>Loaded die</strong> and <strong>Long shot</strong> (weights 99 : 1).</p>
 
-    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.learn.card1">
+    <article class="card" data-i18n-html="lln.learn.card1">
       <h3>Theoretical vs. experimental</h3>
       <p><strong>Theoretical</strong> probability is what the weights say. <strong>Experimental</strong> probability is what you actually counted.</p>
       <div class="math-block">
@@ -182,7 +186,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.learn.card2">
+    <article class="card" data-i18n-html="lln.learn.card2">
       <h3>Same experiment, different results</h3>
       <p>Repeat the same experiment and the counts change. That spread is normal, not a fault.</p>
       <p>Take <strong>Long shot</strong> (weights 99 : 1, so <var>P</var>(Hit) = 1%). In 1,000 spins you <em>expect</em> 10 Hits.</p>
@@ -208,7 +212,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.learn.card3">
+    <article class="card" data-i18n-html="lln.learn.card3">
       <h3>Expected count and typical wobble</h3>
       <p>Over <var>n</var> spins, a category with probability <var>p</var> should appear about <var>n</var>·<var>p</var> times, give or take a typical wobble called the <strong>standard deviation (SD)</strong>.</p>
       <div class="math-block">
@@ -243,7 +247,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.learn.card4">
+    <article class="card" data-i18n-html="lln.learn.card4">
       <h3>Why the line settles down</h3>
       <p>The experimental share <var>p̂</var><sub>n</sub> wobbles by roughly 1/√<var>n</var>. The wobble shrinks steadily but never reaches zero, so the picture is a funnel narrowing around theory.</p>
       <figure class="svg-diagram">
@@ -280,7 +284,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--violet)" data-i18n-html="lln.learn.card5">
+    <article class="card" data-i18n-html="lln.learn.card5">
       <h3>Two rules, one band</h3>
       <ol class="steps">
         <li><strong>Compute <var>n</var> · min(<var>P</var>, 1 − <var>P</var>).</strong>For Biased Coin at <var>n</var> = 100 this is 100 × 0.2 = 20.</li>
@@ -319,7 +323,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--coral)" data-i18n-html="lln.learn.card6">
+    <article class="card" data-i18n-html="lln.learn.card6">
       <h3>The wheel has no memory</h3>
       <p>Every spin is independent, so past results never change the odds of the next one.</p>
       <div class="math-block">
@@ -340,7 +344,7 @@
   <section id="panelMaths" class="grid" role="tabpanel" aria-labelledby="tabMaths" hidden>
     <p class="panel-intro" data-i18n-html="lln.maths.intro"><strong>The formal version.</strong> Definitions, the derivation of the standard error, the exact formulas behind the simulator’s 95% band (they match <span class="mono">bandBounds()</span> in <span class="mono">stats.js</span> and <span class="mono">calculate_confidence_band()</span> in <span class="mono">engine.py</span>), and the precise statements of the Weak and Strong Laws.</p>
 
-    <article class="card card-wide" style="--accent:var(--gold)" data-i18n-html="lln.maths.card1">
+    <article class="card card-wide" data-i18n-html="lln.maths.card1">
       <h3>The model behind every spin</h3>
       <p>Category <var>i</var> has weight <var>w</var><sub><var>i</var></sub> and probability <var>p</var><sub><var>i</var></sub>. Fix one category and write <var>p</var> = <var>p</var><sub><var>i</var></sub>. On spin <var>t</var> let <var>X</var><sub><var>t</var></sub> = 1 if the spin lands on that category and 0 otherwise. The spins are independent and identically distributed, so each <var>X</var><sub><var>t</var></sub> is Bernoulli(<var>p</var>).</p>
       <div class="math-block">
@@ -352,7 +356,7 @@
       </div>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--cyan)" data-i18n-html="lln.maths.card2">
+    <article class="card card-wide" data-i18n-html="lln.maths.card2">
       <h3>Why Var(<var>p̂</var><sub>n</sub>) = <var>p</var>(1 − <var>p</var>)/<var>n</var> and SE = √(<var>p</var>(1 − <var>p</var>)/<var>n</var>)</h3>
       <ol class="steps">
         <li><strong>The mean is exactly <var>p</var> (unbiased).</strong>
@@ -372,7 +376,7 @@
       </div>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--magenta)" data-i18n-html="lln.maths.card3">
+    <article class="card card-wide" data-i18n-html="lln.maths.card3">
       <h3>Exact binomial for small counts, ±1.96·SE otherwise</h3>
       <p>For a category with known probability <var>p</var> after <var>n</var> spins, the simulator draws an interval <span class="mono">[lo, hi]</span> around <var>p</var> in which <var>p̂</var><sub><var>n</var></sub> should land about 95% of the time. Which formula it uses depends on the expected count of the rarer outcome.</p>
       <div class="math-block">
@@ -397,7 +401,7 @@
       </div>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--violet)" data-i18n-html="lln.maths.card4">
+    <article class="card card-wide" data-i18n-html="lln.maths.card4">
       <h3>Forward from <var>P</var>, or backward from <var>p̂</var></h3>
       <figure class="svg-diagram">
         <svg width="560" height="170" viewBox="0 0 560 170" role="img" aria-labelledby="m1-title m1-desc">
@@ -436,7 +440,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.maths.card5">
+    <article class="card" data-i18n-html="lln.maths.card5">
       <h3>Why 95% is not simultaneous</h3>
       <p>Let <var>A</var><sub><var>i</var></sub> be the event that <var>p̂</var><sub><var>i</var></sub> falls outside its own band, so P(<var>A</var><sub><var>i</var></sub>) &lt; 0.05 in the exact binomial regime and P(<var>A</var><sub><var>i</var></sub>) ≈ 0.05 in the normal approximation, for each of <var>K</var> categories.</p>
       <div class="math-block">
@@ -457,7 +461,7 @@
       <p>The shares sum to 1, so they are negatively dependent and the exact figures differ. A genuinely simultaneous 95% guarantee needs wider bands, for example <strong>Bonferroni</strong> at level 0.05/<var>K</var> per band (for <var>K</var> = 20 that replaces 1.96 with about 3.02). The simulator draws only the marginal bands.</p>
     </article>
 
-    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.maths.card6">
+    <article class="card" data-i18n-html="lln.maths.card6">
       <h3>Two precise statements</h3>
       <p><strong>Assumptions:</strong> <var>X</var><sub>1</sub>, <var>X</var><sub>2</sub>, … independent, identically distributed, with mean <var>p</var> and finite variance <var>p</var>(1 − <var>p</var>). The simulator draws from one fixed weighted wheel, so this holds.</p>
       <div class="math-block">
@@ -473,7 +477,7 @@
       </div>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--coral)" data-i18n-html="lln.maths.card7">
+    <article class="card card-wide" data-i18n-html="lln.maths.card7">
       <h3>Ratio convergence is not count convergence</h3>
       <div class="math-block">
         <span class="math-line"><span class="math-label">Independence</span>P(<var>X</var><sub><var>n</var>+1</sub> = 1 | <var>X</var><sub>1</sub>, …, <var>X</var><sub><var>n</var></sub>) = P(<var>X</var><sub><var>n</var>+1</sub> = 1) = <var>p</var></span>
@@ -533,7 +537,7 @@
   <section id="panelExamples" class="grid" role="tabpanel" aria-labelledby="tabExamples" hidden>
     <p class="panel-intro" data-i18n-html="lln.examples.intro"><strong>Where the Law of Large Numbers powers real decisions.</strong> Portfolios, insurance pools, Monte Carlo risk engines, and online A/B tests all rely on averaging many independent trials, and break down in predictable ways when sample sizes are too small or outcomes become correlated.</p>
 
-    <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.examples.card1">
+    <article class="card" data-i18n-html="lln.examples.card1">
       <h3>Why diversifying shrinks idiosyncratic risk</h3>
       <p>Averaging across <var>n</var> independent equal-volatility bets or trades keeps the expected return <var>μ</var> intact while cutting asset-specific (idiosyncratic) volatility by 1/√<var>n</var>.</p>
       <div class="formula">SD(<var>R̄</var><sub><var>n</var></sub>) = <var>σ</var> / √<var>n</var> &nbsp;(for <var>n</var> independent assets, each with volatility <var>σ</var>)</div>
@@ -574,7 +578,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.examples.card2">
+    <article class="card" data-i18n-html="lln.examples.card2">
       <h3>Risk pooling across thousands of policies</h3>
       <p>One driver faces an all-or-nothing crash, but an insurer pools <var>n</var> independent policies, pricing premiums from the expected claim E[<var>L</var>] = <var>p</var> · <var>C</var> while uncertainty per policy shrinks as <var>σ</var> / √<var>n</var>.</p>
       <div class="formula">E[<var>L̄</var><sub><var>n</var></sub>] = <var>p</var> · <var>C</var>, &nbsp;SD(<var>L̄</var><sub><var>n</var></sub>) = √(<var>p</var>(1 − <var>p</var>)) · <var>C</var> / √<var>n</var></div>
@@ -609,7 +613,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.examples.card3">
+    <article class="card" data-i18n-html="lln.examples.card3">
       <h3>Why 10× accuracy requires 100× simulations</h3>
       <p>To estimate a rare tail probability <var>p</var> (such as a 1% Value-at-Risk breach or system outage), Monte Carlo engines run <var>n</var> independent scenarios and count how often the tail event happens. A “1% Value-at-Risk breach” is a <strong>breach-probability</strong> problem: each scenario either breaches a given threshold or not (a Bernoulli event), so the breach share estimates <var>p</var>. Estimating the VaR threshold itself is a different, quantile-estimation problem.</p>
       <div class="formula">SE(<var>p̂</var><sub><var>n</var></sub>) = √(<var>p</var>(1 − <var>p</var>) / <var>n</var>) &nbsp;⇒&nbsp; 10× precision needs 100× <var>n</var></div>
@@ -641,7 +645,7 @@
       </div>
     </article>
 
-    <article class="card" style="--accent:var(--lime)" data-i18n-html="lln.examples.card4">
+    <article class="card" data-i18n-html="lln.examples.card4">
       <h3>Early peeking traps vs. high-volume convergence</h3>
       <p>Checking an A/B test after <var>n</var> = 50 visitors invites false winners: around a true 10% conversion rate (<var>n</var>·<var>p</var> = 5 &lt; 25), the 95% sampling band spans <strong>2.0% to 18.0%</strong>. Stopping whenever a noisy line looks ahead turns ordinary luck into fake lifts: repeated peeking inflates false positives under a fixed-horizon test (valid sequential-testing methods do exist for early stopping).</p>
       <div class="formula">High-volume event rate: <var>p̂</var><sub><var>n</var></sub> → <var>p</var>, &nbsp;SE(<var>p̂</var><sub><var>n</var></sub>) ∝ 1/√<var>n</var></div>
@@ -680,7 +684,7 @@
       </div>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--violet)" data-i18n-html="lln.examples.card5">
+    <article class="card card-wide" data-i18n-html="lln.examples.card5">
       <h3>When the Law of Large Numbers holds, and when it breaks</h3>
       <div class="compare-table-wrap">
         <table class="compare-table">
@@ -741,7 +745,7 @@
     <div id="subpanelKs3" class="grid sub-panel" role="tabpanel" aria-labelledby="subtabKs3">
       <p class="panel-intro" data-i18n-html="lln.teachers.ks3.intro"><strong>Key Stage 3 (Years 7–9).</strong> A hands-on lesson on why a few flips can mislead, and why many flips tell the truth.</p>
 
-      <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.ks3.card1">
+      <article class="card" data-i18n-html="lln.teachers.ks3.card1">
         <h3>Experimental vs. theoretical probability</h3>
         <p><strong>Theoretical</strong> probability comes from counting equally likely outcomes. <strong>Experimental</strong> probability comes from what actually happened in a set of trials.</p>
         <div class="formula">Theoretical: <var>P</var>(Heads) = 1 ÷ 2 = 0.5</div>
@@ -749,7 +753,7 @@
         <p>The big idea for pupils: an experiment gives a noisy estimate of the theory, and the estimate improves as the number of trials grows.</p>
       </article>
 
-      <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.ks3.card2">
+      <article class="card" data-i18n-html="lln.teachers.ks3.card2">
         <h3>The “Unfair Coin” Detective</h3>
         <p>Can pupils tell a rigged coin from a fair one? Compare <strong>Fair coin</strong> with <strong>Biased Coin</strong> (weights 80 : 20) at two very different sample sizes.</p>
         <ol class="steps">
@@ -775,7 +779,7 @@
 
       <div id="gcsePanelFoundation" class="grid sub-panel" role="tabpanel" aria-labelledby="gcseTabFoundation">
         <p class="panel-intro" data-i18n-html="lln.teachers.gcseFoundation.intro"><strong>GCSE Foundation (Years 10–11).</strong> Relative frequency as an estimate of probability, expected outcomes, combining batches, and predicting counts in a new trial set.</p>
-        <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.gcseFoundation.card1">
+        <article class="card" data-i18n-html="lln.teachers.gcseFoundation.card1">
           <h3>Relative frequency, expected counts &amp; combined batches</h3>
           <p>Use relative frequency to estimate probability, calculate expected counts, and combine results from two batches.</p>
           <div class="formula">Relative frequency = frequency ÷ total trials = <var>p̂</var></div>
@@ -783,7 +787,7 @@
           <div class="formula">Example: 6 Heads in 10 flips and 14 Heads in 20 flips combine to (6 + 14) ÷ (10 + 20) = 20 ÷ 30 ≈ 0.667</div>
           <div class="formula">If <var>p</var> = 0.4, expect 100 × 0.4 = 40 successes; if <var>p̂</var> = 0.6, predict 50 × 0.6 = 30 in a new batch of 50</div>
         </article>
-        <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.gcseFoundation.card2">
+        <article class="card" data-i18n-html="lln.teachers.gcseFoundation.card2">
           <h3>10-Classmate Batch Comparison</h3>
           <p>Let each of 10 trials stand for one classmate running the same experiment, then compare small and large samples side by side.</p>
           <ol class="steps">
@@ -799,7 +803,7 @@
 
       <div id="gcsePanelHigher" class="grid sub-panel" role="tabpanel" aria-labelledby="gcseTabHigher" hidden>
         <p class="panel-intro" data-i18n-html="lln.teachers.gcseHigher.intro"><strong>GCSE Higher (Years 10–11).</strong> Weighted (non-uniform) probabilities, why larger samples reduce random variation, count gaps vs. relative-frequency gaps, and independent streaks.</p>
-        <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.gcseHigher.card1">
+        <article class="card" data-i18n-html="lln.teachers.gcseHigher.card1">
           <h3>Weighted probability, sample reliability &amp; independence</h3>
           <p>Use weights to find probabilities, predict counts, compare sample gaps, and reason about independent outcomes.</p>
           <div class="formula">P(A) = w<sub>A</sub> ÷ total weight; expected count = <var>n</var> × P(A)</div>
@@ -808,7 +812,7 @@
           <div class="formula">P(next A | streak of A) = P(A), while P(k in a row) = P(A)<sup>k</sup></div>
           <p>For a fair coin, the next Heads probability after a streak remains ½; five Heads in a row has probability (½)<sup>5</sup> = 1/32.</p>
         </article>
-        <article class="card" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.gcseHigher.card2">
+        <article class="card" data-i18n-html="lln.teachers.gcseHigher.card2">
           <h3>Loaded Die, Gap Mode &amp; Streak Detective</h3>
           <ol class="steps">
             <li><strong><a class="pg-link" href="./playground.html?preset=loaded&amp;spin=100" data-go-playground>Load the weighted die for 100 spins.</a></strong>Compare observed outcomes with their probabilities from the weights.</li>
@@ -824,7 +828,7 @@
     <div id="subpanelAlevel" class="grid sub-panel" role="tabpanel" aria-labelledby="subtabAlevel" hidden>
       <p class="panel-intro" data-i18n-html="lln.teachers.alevel.intro"><strong>A-Level (Years 12–13).</strong> The binomial model behind the sampling band, the 1/√<var>n</var> law, and a link to hypothesis testing.</p>
 
-      <article class="card" style="--accent:var(--gold)" data-i18n-html="lln.teachers.alevel.card1">
+      <article class="card" data-i18n-html="lln.teachers.alevel.card1">
         <h3>Binomial sampling bands &amp; 1/√<var>n</var> convergence</h3>
         <p>The count of Heads is Binomial(<var>n</var>, <var>p</var>), so the share <var>p̂</var> has a standard error that shrinks like 1/√<var>n</var>. The simulator picks its band by a regime test.</p>
         <div class="math-block">
@@ -835,7 +839,7 @@
         <p>Four times the spins halves the band width. For a fair coin the switch from exact to normal happens at <var>n</var> = 50, because 50 × 0.5 = 25.</p>
       </article>
 
-      <article class="card" style="--accent:var(--magenta)" data-i18n-html="lln.teachers.alevel.card2">
+      <article class="card" data-i18n-html="lln.teachers.alevel.card2">
         <h3>The band as a decision rule</h3>
         <p>Test <var>H</var><sub>0</sub>: <var>p</var> = 0.5 for a coin that gave 15 Heads in 20 flips, using the exact binomial distribution.</p>
         <div class="formula">P(<var>X</var> ≥ 15) ≈ 0.021, two-tailed <var>p</var>-value ≈ 0.041 &lt; 0.05</div>
@@ -846,7 +850,7 @@
         </div>
       </article>
 
-      <article class="card card-wide" style="--accent:var(--cyan)" data-i18n-html="lln.teachers.alevel.card3">
+      <article class="card card-wide" data-i18n-html="lln.teachers.alevel.card3">
         <h3>95% Sampling Band &amp; Regime Transition</h3>
         <p>Students inspect the band, find the regime switch, and test the 1/√<var>n</var> law with the playground’s own controls.</p>
         <ol class="steps">
@@ -863,6 +867,13 @@
         <button type="button" class="btn" data-go-playground>Launch the playground →</button>
       </article>
     </div>
+  </section>
+
+  <section id="panelLessons" class="panel-lz" role="tabpanel" aria-labelledby="tabLessons" lang="en" dir="ltr" hidden>
+    <div id="llnLessonsMount"></div>
+  </section>
+  <section id="panelTest" class="panel-lz" role="tabpanel" aria-labelledby="tabTest" lang="en" dir="ltr" hidden>
+    <div id="llnQuizMount"></div>
   </section>
 
   <div class="kaomoji-band" aria-hidden="true"><span class="kaomoji" aria-hidden="true">&gt;_&lt;!</span><span class="kaomoji" aria-hidden="true">^_^</span></div>

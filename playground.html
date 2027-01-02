@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="pg.documentTitle">Probability Simulator: Law of Large Numbers Dashboard</title>
 <meta name="description" content="Spin a weighted probability wheel and watch experimental frequencies converge to theory: the law of large numbers, live.">
+<link rel="canonical" href="https://zayan-lln.zayanraid13.workers.dev/playground">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
 <script src="static/js/theme-init.js"></script>
 
@@ -16,6 +17,7 @@
 <link rel="stylesheet" href="static/styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 
 
@@ -32,8 +34,8 @@
     <div class="spacer"></div>
     <nav class="top-controls" aria-label="Main navigation" data-i18n-aria="mc.navAria">
       <a class="sound-btn" href="./index.html" data-i18n-title="pg.homeTitle" title="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg><span class="s-label" data-i18n="nav.home">Home</span></a>
-      <a class="sound-btn" id="guideLink" href="./lln.html" data-i18n-title="pg.guideTitle" title="Open the Law of Large Numbers guide (press I)" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="s-label" data-i18n="pg.guide">LLN Guide</span></a>
-      <a class="sound-btn" id="testYourselfBtn" href="./questions.html" data-i18n-title="pg.testTitle" title="Test yourself (press T)" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span class="s-label" data-i18n="nav.test">Test Yourself</span></a>
+      <a class="sound-btn" id="guideLink" href="./lln.html" data-i18n-title="pg.guideTitle" title="Open the Law of Large Numbers guide (press I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="s-label" data-i18n="pg.guide">LLN Guide</span></a>
+      <a class="sound-btn" id="testYourselfBtn" href="./questions.html" data-i18n-title="pg.testTitle" title="Test yourself (press T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-die"/></svg><span class="s-label" data-i18n="nav.test">Test Yourself</span></a>
       <a class="sound-btn" id="offlineDownloadLink" href="./download.html" data-i18n-title="nav.downloadTitle" title="Download the offline package"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="s-label" data-i18n="nav.download">Offline Download</span></a>
       <button type="button" class="sound-btn" id="helpBtn" aria-haspopup="dialog" aria-expanded="false" data-i18n-aria="help.button" data-i18n-title="help.buttonTitle" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (press ?)"><span class="mono">?</span><span class="s-label" data-i18n="help.keysLabel">Keys</span></button>
       <select id="navLangSelect" class="field nav-lang-select" aria-label="Language" data-i18n-aria="settings.language"><option value="en">🇬🇧 English</option></select>
@@ -45,17 +47,18 @@
 
 <noscript><div class="ns" data-i18n="pg.noscript">This simulator needs JavaScript to spin, chart and export. Please enable it.</div></noscript>
 
-<main class="app">
+<main class="app" id="main" tabindex="-1">
   <ol class="steps-bar">
     <li data-i18n="playground.step1">Choose a preset.</li>
     <li data-i18n="playground.step2">Press the big button and watch the results.</li>
     <li data-i18n="playground.step3">Open Advanced Options to change weights.</li>
   </ol>
+  <section class="curr-tailor" id="pgCurriculumTailor" lang="en" dir="ltr"></section>
   <div class="kaomoji-band" aria-hidden="true"><span class="kaomoji" aria-hidden="true">^_^</span><span class="kaomoji" aria-hidden="true">&gt;_&lt;!</span></div>
   <aside class="sidebar">
 
     <!-- PRESETS -->
-    <section class="card" id="presetsCard" style="--accent:var(--gold);--d:.05s">
+    <section class="card" id="presetsCard">
       <div class="card-head">
 
         <h2 class="card-title" data-i18n="pg.presets">Presets</h2>
@@ -105,7 +108,7 @@
     </section>
 
     <!-- VARIABLES -->
-    <section class="card" id="variablesCard" style="--accent:var(--cyan);--d:.12s">
+    <section class="card" id="variablesCard">
       <div class="card-head">
 
         <h2 class="card-title" data-i18n="pg.variables">Variables</h2>
@@ -146,7 +149,7 @@
     </section>
 
     <!-- SPIN -->
-    <section class="card" id="spinCard" style="--accent:var(--magenta);--d:.08s">
+    <section class="card" id="spinCard">
       <div class="card-head">
 
         <h2 class="card-title" id="spinCardTitle">Spin</h2>
@@ -189,7 +192,7 @@
             <select class="field" id="untilMode" data-lock data-i18n-aria="pg.stopCondition" aria-label="Stop condition"><option value="hits" data-i18n="pg.untilModeHits">Selected hits ×</option><option value="band" data-i18n="pg.untilModeBand">All in 95% band</option></select>
             <input class="field num" id="untilHits" data-lock type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" data-i18n-aria="pg.targetHits" aria-label="Target hits">
           </div>
-          <div class="until-row" style="margin-top:8px">
+          <div class="until-row until-row-gap">
             <select class="field" id="untilTarget" data-lock data-i18n-aria="pg.targetVariable" aria-label="Target variable"></select>
             <button type="button" class="btn" id="untilBtn" data-lock title="Simulate until condition is met (max 100,000), press U"><span id="untilBtnLabel">Simulate until</span> <kbd>U</kbd></button>
           </div>
@@ -211,7 +214,7 @@
     </section>
 
     <!-- INSIGHTS -->
-    <section class="card" id="statsCard" style="--accent:var(--teal);--d:.25s">
+    <section class="card" id="statsCard">
       <div class="card-head">
 
         <h2 class="card-title" data-i18n="pg.insightsTitle">Insights</h2>
@@ -250,7 +253,7 @@
     <div class="viz-row">
 
       <!-- STAGE -->
-      <section class="card" id="wheelCard" style="--accent:var(--gold);--d:.1s">
+      <section class="card" id="wheelCard">
         <div class="card-head">
           <span class="card-ico" id="stageIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12V3M12 12l7.8 4.5"/></svg></span>
           <h2 class="card-title" id="stageTitle" data-i18n="stage.wheel">Wheel</h2>
@@ -276,7 +279,7 @@
       </section>
 
       <!-- RESULTS -->
-      <section class="card" id="resultsCard" style="--accent:var(--blue);--d:.17s">
+      <section class="card" id="resultsCard">
         <div class="card-head">
 
           <h2 class="card-title" data-i18n="pg.results">Results</h2>
@@ -308,7 +311,7 @@
     </div>
 
     <!-- CHARTS -->
-    <section class="card" id="chartsCard" style="--accent:var(--lime);--d:.24s">
+    <section class="card" id="chartsCard">
       <div class="card-head">
 
         <h2 class="card-title" data-i18n="pg.charts">Charts</h2>
@@ -319,10 +322,11 @@
       </div>
       <div class="card-body">
         <div class="charts-grid">
-          <div style="min-width:0">
+          <div class="minw-0">
             <div class="subhead"><span class="conv-dot" id="convDot"></span><span id="convTitle" data-i18n="pg.convergenceTitle">Convergence</span><div class="spacer"></div><button type="button" class="btn ghost var-toggle" id="convModeBtn" aria-pressed="false" data-i18n-title="pg.convModeTitle" title="Switch between experimental share (%) and absolute gap from theory (pp)" data-i18n="pg.gapPp">Gap (pp)</button><button type="button" class="btn ghost var-toggle" id="convCiBtn" aria-pressed="false" data-i18n="pg.convCi" data-i18n-title="pg.ciTitle" title="Overlay the 95% Wald confidence interval around the observed share p̂">95% CI</button><button type="button" class="btn ghost var-toggle" id="convMeanBtn" aria-pressed="false" data-i18n="pg.convMean" data-i18n-title="pg.meanBtnTitle" title="Plot the running sample mean x̄ₙ against E[X] using each variable's numeric Value">Sample Mean</button><button type="button" class="btn ghost var-toggle" id="convScaleBtn" aria-pressed="false" data-i18n-title="pg.scaleBtnTitle" title="Toggle X-axis between log and linear scale" data-i18n="mc.logX">Log X</button><button type="button" class="btn ghost var-toggle" id="convAllBtn" aria-pressed="false" data-i18n="pg.convAll" data-i18n-title="pg.allNeedTwoTitle" title="Overlay all outcomes (2+ variables)">Overlay all</button><button type="button" class="btn ghost var-toggle" id="convPngBtn" disabled data-i18n-title="pg.convPngTitle" title="Download convergence chart as PNG">PNG</button></div>
             <p class="note conv-note" id="convOverlapNote" hidden data-i18n="pg.overlapNote">Note: Outcomes with identical percentage-point gaps share the same path and overlap (always exact for 2 outcomes).</p>
             <p class="note conv-note" id="convMeanNote" hidden></p>
+            <div class="conv-legend" aria-hidden="true"><span class="cl-item"><span class="cl-swatch cl-theory"></span><span data-i18n="pg.theoreticalP">Theoretical (P)</span></span><span class="cl-item"><span class="cl-swatch cl-band"></span><span data-i18n="pg.insInBand">In 95% band</span></span><span class="cl-item"><span class="cl-swatch cl-exp"></span><span data-i18n="pg.colExpPct">Experimental %</span></span></div>
             <div class="conv-stage" id="convStage">
               <canvas id="convCanvas" role="img" data-i18n-aria="pg.convCanvasAria" aria-label="Convergence chart: experimental share versus theoretical probability"><span data-i18n="pg.convCanvasAria">Convergence chart: experimental share versus theoretical probability</span></canvas>
             </div>
@@ -336,7 +340,7 @@
     </section>
 
     <!-- BATCH COMPARISON -->
-    <section class="card" id="batchCard" style="--accent:var(--violet);--d:.3s">
+    <section class="card" id="batchCard">
       <div class="card-head">
 
         <h2 class="card-title" data-i18n="pg.batchTitle">Batch Comparison</h2>

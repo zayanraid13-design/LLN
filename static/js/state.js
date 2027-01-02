@@ -15,13 +15,13 @@ export function themeColors(){
   const pal = getPalette(state.theme, mode);
   const def = mode === 'default';
   return {
-    ink:     dark ? '#f4f7fb' : '#241f45',
-    muted:   dark ? '#c4cde0' : '#5f5789',
-    faint:   dark ? '#a0adc8' : '#7a72a8',
-    grid:    dark ? 'rgba(160,173,200,.16)' : 'rgba(124,58,237,.13)',
-    surface: dark ? '#121824' : '#ffffff',
-    hub:     dark ? '#192131' : '#f3f0fc',
-    ring:    dark ? '#3c4b66' : '#e6e0f6',
+    ink:     dark ? '#e8eaed' : '#1b1e22',
+    muted:   dark ? '#b4bbc4' : '#4b535c',
+    faint:   dark ? '#8b939d' : '#5f6873',
+    grid:    dark ? 'rgba(232,234,237,.08)' : 'rgba(27,30,34,.08)',
+    surface: dark ? '#171a1e' : '#ffffff',
+    hub:     dark ? '#1d2126' : '#f7f8f9',
+    ring:    dark ? '#3a414a' : '#d8dce0',
     band:    rgba(pal.band, def ? (dark ? .14 : .10) : (dark ? .20 : .16)),
     bandEdge:rgba(pal.bandEdge, def ? (dark ? .34 : .30) : (dark ? .55 : .45)),
     ciBand:  rgba(pal.ciBand, def ? (dark ? .22 : .18) : (dark ? .26 : .22)),
@@ -50,6 +50,14 @@ export function displayVarColor(v, index = 0){
 export function displayVarBorder(){
   if (state.mysteryActive !== true) return '';
   return state.theme === 'dark' ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.30)';
+}
+/* Token-linked swatch classes replace per-element inline colours; see base.css .sw-* rules. */
+export function displayVarSwatch(v, index = 0){
+  if (state.mysteryActive === true) return 'sw-mystery';
+  const st = state.stage;
+  if (st.kind === 'traffic') return 'sw-tr-' + (st.lamp[index] || 0);
+  if (st.kind === 'coin') return 'sw-coin-' + (st.coin[index] || 0);
+  return 'sw-' + (((index % 8) + 8) % 8);
 }
 
 /* ================= PRESETS ================= */

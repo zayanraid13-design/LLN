@@ -1,5 +1,9 @@
 (function(){
   try {
+    document.documentElement.classList.add('lln-i18n-pending');
+    setTimeout(function(){ document.documentElement.classList.remove('lln-i18n-pending'); }, 2500);
+  } catch (e) {}
+  try {
     var t = localStorage.getItem('lln-theme');
     if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;

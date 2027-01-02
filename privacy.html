@@ -6,12 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="privacy.documentTitle">Privacy Policy: Probability Simulator</title>
 <meta name="description" content="How Probability Simulator handles local processing, browser storage, hosting infrastructure, external assets, and the offline package.">
+<link rel="canonical" href="https://zayan-lln.zayanraid13.workers.dev/privacy">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23181336'/%3E%3Cpath d='M20 20 L20 2 A18 18 0 0 1 38 20 Z' fill='%23ffb020'/%3E%3Cpath d='M20 20 L38 20 A18 18 0 0 1 20 38 Z' fill='%2322d3ee'/%3E%3Cpath d='M20 20 L20 38 A18 18 0 0 1 2 20 Z' fill='%23f4569d'/%3E%3Cpath d='M20 20 L2 20 A18 18 0 0 1 20 2 Z' fill='%23a3e635'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23181336'/%3E%3C/svg%3E">
 <script src="static/js/explainer-init.js"></script>
 <link rel="stylesheet" href="static/base.css">
 <link rel="stylesheet" href="static/explainer.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./index.html" aria-label="Back to Home: Probability Simulator" title="Back to Home" data-i18n-aria="pg.homeAria" data-i18n-title="pg.homeTitle">
@@ -45,26 +47,26 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <section class="hero">
     <h2 data-i18n="privacy.title">How this site handles your data</h2>
     <p class="lead" data-i18n="privacy.lead">This site is a static web app. Simulations, settings and quiz progress run on your device. This page explains what stays local, what the browser stores, how hosting works, and how the offline package works.</p>
   </section>
 
   <section class="grid" aria-label="Privacy Policy details" data-i18n-aria="privacy.gridAria">
-    <article class="card" style="--accent:var(--gold)">
+    <article class="card">
       <h3 data-i18n="privacy.s1.title">Simulations run on your device</h3>
       <p data-i18n="privacy.s1.p1">Probability simulations, Monte Carlo estimates, custom functions, presets, audio and Test Yourself checks run in your browser. Your inputs and results are not sent to the site owner. The public site has no accounts and no application database.</p>
       <p data-i18n="privacy.s1.p2">Shareable #cfg= wheel links use the URL fragment (location.hash). Browsers do not send this fragment in HTTP requests. The public static site does not use a backend.</p>
     </article>
 
-    <article class="card" style="--accent:var(--cyan)">
+    <article class="card">
       <h3 data-i18n="privacy.s2.title">No analytics or tracking cookies</h3>
       <p data-i18n="privacy.s2.p1">The app has no analytics, advertising or tracking scripts. The static site code does not use document.cookie. The public static site has no backend data collection.</p>
       <p data-i18n="privacy.s2.p2">The optional local server is separate from the public static site. It keeps simulation state in memory on your computer and can set one functional lln_session cookie as a session fallback.</p>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--magenta)">
+    <article class="card card-wide">
       <h3 data-i18n="privacy.s3.title">Browser storage and clear data</h3>
       <p data-i18n="privacy.s3.p1">The app uses browser storage for settings, presets and quiz state. This data stays on your device. It is not sent to the site owner.</p>
 
@@ -104,7 +106,7 @@
       </div>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--violet)">
+    <article class="card card-wide">
       <h3 data-i18n="privacy.s4.title">Hosting, infrastructure and external assets</h3>
       <p data-i18n="privacy.s4.p1">The project is set up for Cloudflare Workers / Pages. There is no GitHub Pages configuration. The public site is served as static files.</p>
       <p data-i18n="privacy.s4.p2">Hosting providers may process standard infrastructure data. This can include IP addresses, request details and timestamps. They use this data for security and content delivery. This is separate from app-level data collection.</p>
@@ -115,7 +117,7 @@
       </ul>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--cyan)">
+    <article class="card card-wide">
       <h3 data-i18n="privacy.s5.title">Offline package</h3>
       <p data-i18n="privacy.s5.p1">LLN-Offline.zip is a standalone offline package. It contains the app files and runs on your own computer.</p>
       <p data-i18n="privacy.s5.p2">The package uses a local loopback HTTP server on 127.0.0.1. A loopback server only accepts connections from your own device. It serves the app files locally. The app does not need an internet connection for simulations.</p>
@@ -126,7 +128,63 @@
       </ul>
     </article>
 
-    <article class="card card-wide" style="--accent:var(--cyan)">
+    <article class="card card-wide" id="privacy-local-facts" lang="en" dir="ltr">
+      <h3>Local-only learning: plain-English facts</h3>
+      <p>This site is a private, on-device learning tool. It has no accounts and asks for no names, email addresses or other personal details. It has no analytics, no advertising and no tracking cookies. Your answers, scores and quiz progress are marked inside your browser and are never sent to this site or any other server. The site works fully offline, so it is safe for KS3, GCSE and A-Level learners to use in school or at home.</p>
+      <p>If browser storage is blocked (for example, in private browsing mode), the app keeps working for the current page with an in-memory fallback. In that case, settings, quiz progress and lesson ticks last only until you close the tab.</p>
+      <h4 class="privacy-subhead">Full list of browser storage keys</h4>
+      <p>This table lists every key the app can read or write. No other browser storage is used. The public static site sets no cookies. The optional local server (not the public site and not the offline package) can set one functional <code>lln_session</code> cookie as a session fallback.</p>
+      <div class="privacy-key-scroll">
+        <table class="compare-table" id="privacy-ls-keys">
+          <caption>localStorage keys (24)</caption>
+          <thead><tr><th>Key</th><th>What it stores</th><th>How long it stays</th></tr></thead>
+          <tbody>
+          <tr><td><code>lln-theme</code></td><td>Dark or light theme</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-view-mode</code></td><td>Focus mode (focus or standard)</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-hc</code></td><td>High Contrast on or off</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-cb</code></td><td>Legacy colour-blind flag (migrated to lln-colorblind)</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-colorblind</code></td><td>Colour vision mode (default, deuteranopia, tritanopia, monochrome)</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-rm</code></td><td>Reduced Motion setting (auto, on, off)</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-kbd</code></td><td>Keyboard shortcut hints (auto, show, hide)</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-cursor</code></td><td>Custom cursor on or off</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-dyslexia</code></td><td>Dyslexia-friendly typography on or off</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-dyscalculia</code></td><td>Dyscalculia-friendly numbers on or off</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln_lang</code></td><td>Selected language code</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-lang</code></td><td>Legacy copy of the selected language code</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-sfx-on</code></td><td>Sound effects on or off</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-sfx-vol</code></td><td>Sound effects volume</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-amb-state</code></td><td>Ambience channels and volumes</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-amb-presets</code></td><td>Saved ambience mixes</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-custom-presets</code></td><td>Custom LLN wheels</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-mc-custom-formula</code></td><td>Custom Monte Carlo integrand</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-mc-custom-presets</code></td><td>Custom Monte Carlo integrands</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-seen-intro</code></td><td>Guide-visited flag</td><td>Until you click Clear saved browser data or clear browser site data</td></tr>
+          <tr><td><code>lln-curriculum</code></td><td>Curriculum level (ks3, gcse-f, gcse-h, alevel-maths, further-stats)</td><td>Until you click Clear saved browser data or clear browser site data; Clear local progress keeps it</td></tr>
+          <tr><td><code>lln-quiz-history</code></td><td>Seen quiz question signatures for LLN and Monte Carlo</td><td>Until you click Clear local progress, click Clear saved browser data, or clear browser site data</td></tr>
+          <tr><td><code>lln-quiz-progress</code></td><td>Recent marked test attempts (up to 20)</td><td>Until you click Clear local progress, click Clear saved browser data, or clear browser site data</td></tr>
+          <tr><td><code>lln-lessons-progress</code></td><td>Visited lessons and lesson check-in results</td><td>Until you click Clear local progress, click Clear saved browser data, or clear browser site data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="privacy-key-scroll">
+        <table class="compare-table" id="privacy-ss-keys">
+          <caption>sessionStorage keys (3)</caption>
+          <thead><tr><th>Key</th><th>What it stores</th><th>How long it stays</th></tr></thead>
+          <tbody>
+          <tr><td><code>lln-questions-session</code></td><td>Test Yourself level, topics and current question for this tab</td><td>Until this tab closes, or you click Clear saved browser data</td></tr>
+          <tr><td><code>lln-session-id</code></td><td>Local server session ID (optional local server mode only; never set on the public static site)</td><td>Until this tab closes</td></tr>
+          <tr><td><code>lln:tryit-target</code></td><td>One-shot Try it hand-off to the Playground</td><td>Until you load the Playground once, or this tab closes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <strong>Clear local progress</strong> button removes quiz history, saved test attempts and lesson ticks only (<code>lln-quiz-history</code>, <code>lln-quiz-progress</code>, <code>lln-lessons-progress</code>). It keeps your settings and your curriculum level. The <strong>Clear saved browser data</strong> button above removes every localStorage and sessionStorage key for this site, including settings and the curriculum level. You can also clear site data in your browser settings at any time.</p>
+      <div class="privacy-clear">
+        <button type="button" class="btn danger-ghost" id="clearLocalProgressBtn">Clear local progress</button>
+        <p class="note" id="clearLocalProgressStatus" role="status" aria-live="polite" hidden></p>
+      </div>
+    </article>
+
+    <article class="card card-wide">
       <p data-i18n-html="privacy.a11yNote">If you experience an accessibility barrier, visit the <a href="./contact.html">Accessibility and Contact page</a> to share accessibility suggestions. Please only include accessibility feedback. Every email is permanently deleted once the improvement is live. You can also read the <a href="./terms.html">Terms of Service</a>.</p>
     </article>
   </section>

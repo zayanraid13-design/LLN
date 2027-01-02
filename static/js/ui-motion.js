@@ -1,45 +1,30 @@
 window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
 
-/* ui-motion.js - zero-dependency micro-interactions for the Probability Simulator suite. */
+/* ui-motion.js - precision-instrument DOM enhancer and lightweight navigation helpers.
+   No decorative motion: dropdowns, topbar state, back-to-top, editorial split rows,
+   Tufte 95% band range bars, i18n inline-style sanitising, numeric input ergonomics. */
 (() => {
   'use strict';
 
   const root = document.documentElement;
   const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
-  const FINE_QUERY = '(pointer: fine)';
   const HOVER_FINE_QUERY = '(hover: hover) and (pointer: fine)';
-  const INTERACTIVE_SELECTOR = 'a, button, input, select, textarea, [role="tab"], [role="button"], .lg-chip, .dist-row, #resultsBody tr[data-id]';
-  const MAGNETIC_SELECTOR = '.cta-btn, #spinBtn, #mcRunBtn, #makeQuestionBtn';
-  const TILT_SELECTOR = '.wrap > .grid > .card, .wrap > .footer-cta, .wrap > .privacy-card';
-  const REVEAL_SELECTOR = '.wrap > .grid > .card, .wrap > .footer-cta, .wrap > .privacy-card';
-
   const reduceMq = window.matchMedia ? window.matchMedia(REDUCE_QUERY) : null;
-  const fineMq = window.matchMedia ? window.matchMedia(FINE_QUERY) : null;
   const hoverFineMq = window.matchMedia ? window.matchMedia(HOVER_FINE_QUERY) : null;
 
   const BACK_TO_TOP = { en: 'Back to top', es: 'Volver arriba', fr: 'Retour en haut', de: 'Zurück nach oben', pt: 'Voltar ao topo', nl: 'Terug naar boven', zh: '返回顶部', pl: 'Wróć na górę', ru: 'Наверх', hi: 'ऊपर जाएं', ur: 'اوپر جائیں', syl: 'উপরে যাও', ar: 'العودة للأعلى', id: 'Kembali ke atas', tr: 'Başa dön', el: 'Επιστροφή στην κορυφή', it: 'Torna su', si: 'ඉහළට යන්න', ga: 'Ar ais go barr', cy: "Yn ôl i'r brig" };
 
-  const isFinePointer = () => !!(fineMq && fineMq.matches);
   function motionOn() {
     const rm = root.dataset.rm;
     if (rm === 'on') return false;
     if (rm === 'off') return true;
     return !(reduceMq && reduceMq.matches);
   }
-  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
-  let magneticButtons = [];
-  let tiltCards = [];
-  let spotlightCards = [];
-  let cursorEl = null;
-  let cursorRaf = 0;
-  let cursorX = 0;
-  let cursorY = 0;
-  let revealObserver = null;
-  let revealEls = [];
   let backToTopBtn = null;
   let topbarEls = [];
   const dropdownControllers = [];
+  const observedI18n = new WeakSet();
 
   /* ================= STICKY TOPBAR + BACK TO TOP ================= */
   function updateScrollState() {
@@ -75,7 +60,7 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
     btn.setAttribute('data-i18n-aria', 'common.backToTop');
     btn.setAttribute('title', fallback);
     btn.setAttribute('data-i18n-title', 'common.backToTop');
-    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span data-i18n="common.backToTop">' + fallback + '</span>';
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span data-i18n="common.backToTop">' + fallback + '</span>';
     btn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: motionOn() ? 'smooth' : 'auto' });
     });
@@ -168,7 +153,7 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
       trigger.addEventListener('click', (e) => {
         e.preventDefault();
         if (isOpen()) {
-          if (hoverOpened) { hoverOpened = false; return; } /* first click pins a hover-opened menu */
+          if (hoverOpened) { hoverOpened = false; return; }
           close(false);
         } else {
           hoverOpened = false;
@@ -202,7 +187,7 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
         const idx = list.indexOf(document.activeElement);
         let next = -1;
         if (e.key === 'ArrowDown') next = idx < 0 ? 0 : (idx + 1) % list.length;
-        else if (e.key === 'ArrowUp') next = idx < 0 ? list.length - 1 : (idx - 1 + list.length) % list.length;
+        else if (e.key === 'ArrowUp') next = idx < 0 ? list.length - 1 : (idx - 1) % list.length;
         else if (e.key === 'Home') next = 0;
         else if (e.key === 'End') next = list.length - 1;
         if (next >= 0) { e.preventDefault(); list[next].focus(); }
@@ -243,222 +228,172 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
     });
   }
 
-  /* ================= MAGNETIC PRIMARY BUTTONS ================= */
-  function resetMagnetic(btn, smooth) {
-    if (!btn) return;
-    btn.style.setProperty('--mag-x', '0px');
-    btn.style.setProperty('--mag-y', '0px');
-    if (smooth && motionOn() && isFinePointer()) {
-      btn.classList.add('is-mag-reset');
-      window.setTimeout(() => btn.classList.remove('is-mag-reset'), 320);
+  /* ================= EDITORIAL SPLIT ROWS + BAND RANGE BARS ================= */
+  const COMPANION_SELECTOR = '.compare-table-wrap, .compare-table, table, .math-block, .formula, .svg-diagram, figure, .callout, .steps, .math-cases, .mc-custom-panel, pre, .dys-callout, .hub-actions, .chart-note, .mc-integrand-desc';
+  const HEADING_SELECTOR = 'h2, h3, h4';
+  const BANDS = [[20, 80], [40.2, 59.8], [46.9, 53.1], [49.0, 51.0]];
+
+  function sanitizeI18nStyles(scope) {
+    const hosts = [];
+    if (scope instanceof Element && scope.matches('[data-i18n-html]')) hosts.push(scope);
+    if (scope && scope.querySelectorAll) hosts.push(...scope.querySelectorAll('[data-i18n-html]'));
+    for (const host of hosts) {
+      const styled = [];
+      if (host.hasAttribute('style')) styled.push(host);
+      host.querySelectorAll('[style]').forEach((el) => styled.push(el));
+      for (const el of styled) {
+        const css = (el.getAttribute('style') || '').toLowerCase();
+        if (css.includes('--success') || css.includes('success') || css.includes('#16a34a')) el.classList.add('tone-good');
+        if (css.includes('--warning') || css.includes('warning') || css.includes('#d97706')) el.classList.add('tone-warn');
+        el.removeAttribute('style');
+      }
+    }
+  }
+
+  function enhanceBandTable(table) {
+    if (!table || table.dataset.bandBars === '1') return;
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    if (rows.length !== 4) return;
+    const headRow = table.querySelector('thead tr');
+    if (headRow && !headRow.querySelector('.band-col')) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.className = 'band-col';
+      th.setAttribute('aria-hidden', 'true');
+      headRow.appendChild(th);
+    }
+    rows.forEach((tr, i) => {
+      if (tr.querySelector('.band-col')) return;
+      const bandCell = tr.children[1];
+      if (bandCell) bandCell.classList.add('band-text');
+      tr.classList.add('band-r' + (i + 1));
+      const td = document.createElement('td');
+      td.className = 'band-col band-cell';
+      td.setAttribute('aria-hidden', 'true');
+      td.dataset.lo = String(BANDS[i][0]);
+      td.dataset.hi = String(BANDS[i][1]);
+      td.innerHTML = '<span class="band-track"><span class="band-fill"></span><span class="band-tick"></span></span>';
+      tr.appendChild(td);
+    });
+    table.dataset.bandBars = '1';
+  }
+
+  function unwrapSplit(card) {
+    const wrappers = Array.from(card.children).filter((el) => el.matches('.split-copy, .split-companion'));
+    for (const wrap of wrappers) {
+      while (wrap.firstChild) card.insertBefore(wrap.firstChild, wrap);
+      wrap.remove();
+    }
+    card.classList.remove('editorial-split', 'split-single', 'split-heading-only');
+  }
+
+  function enhanceCard(card) {
+    const nodes = Array.from(card.children);
+    if (!nodes.length) return;
+    const copyWrap = nodes.length === 1 && nodes[0].matches('.split-copy') ? nodes[0] : null;
+    const compWrap = nodes.length === 2 && nodes[1].matches('.split-companion') ? nodes[1] : null;
+    const already = card.classList.contains('editorial-split') && (
+      (copyWrap && nodes.length === 1 && card.classList.contains('split-single')) ||
+      (copyWrap && compWrap && nodes.length === 2)
+    );
+    if (already) return;
+    if (nodes.some((el) => el.matches('.split-copy, .split-companion'))) unwrapSplit(card);
+    const source = Array.from(card.children);
+    if (!source.length) return;
+    const copyNodes = [];
+    const compNodes = [];
+    for (const el of source) {
+      if (el.matches(COMPANION_SELECTOR)) compNodes.push(el);
+      else copyNodes.push(el);
+    }
+    if (!copyNodes.length) { compNodes.forEach((el) => copyNodes.push(el)); compNodes.length = 0; }
+    const copy = document.createElement('div');
+    copy.className = 'split-copy';
+    for (const el of copyNodes) copy.appendChild(el);
+    card.appendChild(copy);
+    card.classList.add('editorial-split');
+    if (compNodes.length) {
+      const comp = document.createElement('div');
+      comp.className = 'split-companion';
+      for (const el of compNodes) comp.appendChild(el);
+      card.appendChild(comp);
+      const proseCount = copyNodes.filter((el) => !el.matches(HEADING_SELECTOR)).length;
+      if (proseCount === 0) card.classList.add('split-heading-only');
     } else {
-      btn.classList.remove('is-mag-reset');
+      card.classList.add('split-single');
     }
   }
 
-  function initMagnetic() {
-    if (!isFinePointer()) return;
-    magneticButtons = Array.from(document.querySelectorAll(MAGNETIC_SELECTOR));
-    magneticButtons.forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || !isFinePointer() || !motionOn()) return;
-        if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') { resetMagnetic(btn, false); return; }
-        const rect = btn.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dx = e.clientX - (rect.left + rect.width / 2);
-        const dy = e.clientY - (rect.top + rect.height / 2);
-        const mx = clamp((dx / (rect.width / 2)) * 3.5, -3.5, 3.5);
-        const my = clamp((dy / (rect.height / 2)) * 3.5, -3.5, 3.5);
-        btn.classList.remove('is-mag-reset');
-        btn.style.setProperty('--mag-x', mx.toFixed(2) + 'px');
-        btn.style.setProperty('--mag-y', my.toFixed(2) + 'px');
-      }, { passive: true });
-      const leave = () => resetMagnetic(btn, true);
-      btn.addEventListener('pointerleave', leave);
-      btn.addEventListener('pointercancel', leave);
-    });
-  }
-
-  /* ================= 3D TILT CARDS (HUB + GUIDES ONLY) ================= */
-  function resetTilt(card) {
-    if (!card) return;
-    card.classList.remove('is-tilting');
-    card.style.setProperty('--tilt-x', '0deg');
-    card.style.setProperty('--tilt-y', '0deg');
-  }
-
-  function initTilt() {
-    if (!isFinePointer() || root.dataset.motion !== 'hub') return;
-    tiltCards = Array.from(document.querySelectorAll(TILT_SELECTOR)).filter((card) => !card.querySelector('canvas, input, select, textarea, form'));
-    tiltCards.forEach((card) => {
-      card.classList.add('tilt-card');
-      card.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || !isFinePointer() || !motionOn()) return;
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        card.classList.add('is-tilting');
-        card.style.setProperty('--tilt-x', clamp(-py * 6, -3, 3).toFixed(2) + 'deg');
-        card.style.setProperty('--tilt-y', clamp(px * 6, -3, 3).toFixed(2) + 'deg');
-      }, { passive: true });
-      const leave = () => resetTilt(card);
-      card.addEventListener('pointerleave', leave);
-      card.addEventListener('pointercancel', leave);
-    });
-  }
-
-  /* ================= CARD SPOTLIGHT (NON-CANVAS CARDS) ================= */
-  function initSpotlight() {
-    if (!isFinePointer()) return;
-    spotlightCards = Array.from(document.querySelectorAll('.card')).filter((card) => !card.querySelector('canvas'));
-    spotlightCards.forEach((card) => {
-      card.classList.add('spotlight-card');
-      card.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || !isFinePointer() || !motionOn()) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
-      }, { passive: true });
-      const leave = () => {
-        card.style.removeProperty('--mx');
-        card.style.removeProperty('--my');
-      };
-      card.addEventListener('pointerleave', leave);
-      card.addEventListener('pointercancel', leave);
-    });
-  }
-
-  /* ================= CUSTOM CURSOR ================= */
-  function hideCursor() {
-    if (cursorRaf) { window.cancelAnimationFrame(cursorRaf); cursorRaf = 0; }
-    if (!cursorEl) return;
-    cursorEl.classList.add('is-hidden');
-    cursorEl.classList.remove('is-visible', 'is-interactive');
-  }
-
-  function cursorEnabled() {
-    return root.dataset.cursor !== 'off';
-  }
-
-  function initCursor() {
-    if (!isFinePointer()) return;
-    const el = document.createElement('div');
-    el.className = 'custom-cursor';
-    el.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(el);
-    cursorEl = el;
-
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch' || !isFinePointer() || !motionOn() || !cursorEnabled()) { hideCursor(); return; }
-      cursorX = e.clientX;
-      cursorY = e.clientY;
-      if (!cursorRaf) {
-        cursorRaf = window.requestAnimationFrame(() => {
-          cursorRaf = 0;
-          if (!cursorEl) return;
-          cursorEl.style.setProperty('--cx', cursorX + 'px');
-          cursorEl.style.setProperty('--cy', cursorY + 'px');
-        });
+  function enhanceAll(scope = document) {
+    sanitizeI18nStyles(scope);
+    const grids = [];
+    if (scope instanceof Element && scope.matches('.grid')) grids.push(scope);
+    if (scope && scope.querySelectorAll) grids.push(...scope.querySelectorAll('.grid'));
+    for (const grid of grids) {
+      for (const card of Array.from(grid.children)) {
+        if (card.matches('.card')) enhanceCard(card);
       }
-      const target = e.target instanceof Element ? e.target : null;
-      if (target && target.closest('canvas')) {
-        cursorEl.classList.add('is-hidden');
-        cursorEl.classList.remove('is-visible', 'is-interactive');
-        return;
-      }
-      cursorEl.classList.remove('is-hidden');
-      cursorEl.classList.add('is-visible');
-      cursorEl.classList.toggle('is-interactive', !!(target && target.closest(INTERACTIVE_SELECTOR)));
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', hideCursor);
-    document.documentElement.addEventListener('mouseleave', hideCursor);
-    window.addEventListener('blur', hideCursor);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) hideCursor(); });
+    }
+    document.querySelectorAll('[data-i18n-html="lln.plain.card3"] table.compare-table').forEach(enhanceBandTable);
   }
 
-  /* ================= SCROLL REVEAL ================= */
-  function applyReveal() {
-    if (!revealEls.length) return;
-    if (!motionOn()) {
-      if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
-      revealEls.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-    if (!('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver((entries, obs) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-revealed');
-          obs.unobserve(entry.target);
-        }
-      }, { rootMargin: '0px 0px -24px 0px', threshold: 0.08 });
-    }
-    for (const el of revealEls) {
-      if (el.classList.contains('is-revealed')) continue;
-      el.classList.add('scroll-reveal');
-      revealObserver.observe(el);
-    }
+  let enhanceRaf = 0;
+  function scheduleEnhance() {
+    if (enhanceRaf) return;
+    enhanceRaf = requestAnimationFrame(() => {
+      enhanceRaf = 0;
+      enhanceAll(document);
+    });
   }
 
-  function initReveal() {
-    if (root.dataset.motion !== 'hub' && root.dataset.motion !== 'doc') return;
-    const nodes = document.querySelectorAll(REVEAL_SELECTOR);
-    revealEls = Array.from(new Set(nodes)).filter((el) => !el.closest('.hero'));
-    applyReveal();
-  }
-
-  /* ================= REDUCED MOTION SYNC ================= */
-  function syncMotionState() {
-    if (!motionOn()) {
-      magneticButtons.forEach((btn) => resetMagnetic(btn, false));
-      tiltCards.forEach((card) => resetTilt(card));
-      spotlightCards.forEach((card) => {
-        card.style.removeProperty('--mx');
-        card.style.removeProperty('--my');
-      });
-      hideCursor();
-      if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
-      revealEls.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-    applyReveal();
-  }
-
-  function watchPreferences() {
-    const onChange = () => syncMotionState();
-    if (reduceMq) {
-      if (reduceMq.addEventListener) reduceMq.addEventListener('change', onChange);
-      else if (reduceMq.addListener) reduceMq.addListener(onChange);
-    }
+  function initEnhance() {
+    enhanceAll(document);
     if (typeof MutationObserver !== 'undefined') {
-      new MutationObserver((records) => {
-        if (records.some((r) => r.attributeName === 'data-rm')) syncMotionState();
-        if (records.some((r) => r.attributeName === 'data-cursor') && !cursorEnabled()) hideCursor();
-      }).observe(root, { attributes: true, attributeFilter: ['data-rm', 'data-cursor'] });
+      const observer = new MutationObserver(scheduleEnhance);
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        if (observedI18n.has(el)) return;
+        observedI18n.add(el);
+        observer.observe(el, { childList: true });
+      });
     }
-    window.addEventListener('lln:langchange', syncBackToTopLabel);
+    window.addEventListener('lln:langchange', () => {
+      syncBackToTopLabel();
+      scheduleEnhance();
+      window.setTimeout(scheduleEnhance, 0);
+    });
+  }
+
+  /* ================= NUMERIC INPUT + RESET ERGONOMICS ================= */
+  function initInputErgonomics() {
+    document.addEventListener('focusin', (e) => {
+      const el = e.target;
+      if (!(el instanceof HTMLInputElement)) return;
+      if (!el.matches('input[type="number"], input[inputmode="numeric"], input[inputmode="decimal"]')) return;
+      if (el.disabled || el.readOnly) return;
+      el.dataset.selectAt = String(window.performance ? Math.round(window.performance.now()) : Date.now());
+      try { el.select(); } catch (_) {}
+    });
+    document.addEventListener('mouseup', (e) => {
+      const el = e.target;
+      if (!(el instanceof HTMLInputElement) || !el.dataset.selectAt) return;
+      const now = window.performance ? window.performance.now() : Date.now();
+      if (now - Number(el.dataset.selectAt) < 180) e.preventDefault();
+      delete el.dataset.selectAt;
+    });
+    document.addEventListener('click', (e) => {
+      const el = e.target instanceof Element ? e.target.closest('#resetBtn, #mcResetBtn') : null;
+      if (el) el.classList.remove('is-modified');
+    });
   }
 
   function init() {
     initDropdowns();
     initTopbar();
     initAnchors();
-    if (isFinePointer()) {
-      initMagnetic();
-      initTilt();
-      initSpotlight();
-      initCursor();
-    }
-    initReveal();
-    watchPreferences();
+    initEnhance();
+    initInputErgonomics();
     syncBackToTopLabel();
-    syncMotionState();
+    root.classList.remove('lln-i18n-pending');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

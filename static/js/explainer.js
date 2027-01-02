@@ -2,6 +2,8 @@ window.__llnBootedCount = (window.__llnBootedCount || 0) + 1;
 
 import { applyTranslations, t } from './i18n.js';
 import { renderFormulaCallouts, decorateMathDom } from './dyscalculia-dom.js';
+import { initLessonsPanel } from './lln-lessons.js';
+import { initQuizPanel } from './quiz-bank-lln.js';
 
 /* ============================================================================
    explainer.js - LLN Explain page
@@ -33,7 +35,9 @@ import { renderFormulaCallouts, decorateMathDom } from './dyscalculia-dom.js';
     ['tabLearn', 'panelLearn'],
     ['tabMaths', 'panelMaths'],
     ['tabExamples', 'panelExamples'],
-    ['tabTeachers', 'panelTeachers']
+    ['tabTeachers', 'panelTeachers'],
+    ['tabLessons', 'panelLessons'],
+    ['tabTest', 'panelTest']
   ];
   const SUBTABS = [
     ['subtabKs3', 'subpanelKs3'],
@@ -87,8 +91,40 @@ import { renderFormulaCallouts, decorateMathDom } from './dyscalculia-dom.js';
   function initSubTabs(){ wireTabs(SUBTABS); }
   function initGcseTabs(){ wireTabs(GCSE_TABS); }
 
-  function goToPlayground(targetUrl){
+  function spotlightTargetForLink(el, href){
+    let params = null;
+    try { params = new URL(href || '', location.href).searchParams; } catch (e) {}
+    if (!params) return '#spinBtn';
+    const text = (el && el.textContent ? el.textContent : '').toLowerCase();
+    if (params.has('batch')) return '#batchRun';
+    if (params.has('until')) return '#untilBtn';
+    if (params.get('stream') === '1'){
+      if (params.has('scale') && text.includes('log')) return '#convScaleBtn';
+      return '#streamBtn';
+    }
+    if (params.has('spin')){
+      if (params.has('scale') && text.includes('log')) return '#convScaleBtn';
+      const n = parseInt(params.get('spin'), 10);
+      if ([1, 10, 100, 1000].includes(n)) return '[data-quick="' + n + '"]';
+      return '#spinBtn';
+    }
+    if (params.get('overlay') === '1') return '#convAllBtn';
+    if (params.get('mode') === 'gap') return '#convModeBtn';
+    if (params.has('mean')) return '#convMeanBtn';
+    if (params.has('scale')) return '#convScaleBtn';
+    if (params.has('varhide')) return '#varToggle';
+    if (params.has('preset')){
+      const pk = params.get('preset');
+      if (pk && /^[a-z]+$/.test(pk)) return '#presetGrid [data-preset="' + pk + '"]';
+      return '#presetsCard';
+    }
+    return '#spinBtn';
+  }
+  function goToPlayground(targetUrl, targetSelector){
     try { localStorage.setItem('lln-seen-intro', '1'); } catch (e) {}
+    if (targetSelector){
+      try { sessionStorage.setItem('lln:tryit-target', JSON.stringify({ selector: targetSelector, ts: Date.now() })); } catch (e) {}
+    }
     location.href = (typeof targetUrl === 'string' && targetUrl) ? targetUrl : './playground.html';
   }
   function initButtons(){
@@ -97,7 +133,7 @@ import { renderFormulaCallouts, decorateMathDom } from './dyscalculia-dom.js';
       if (!el) return;
       e.preventDefault();
       const href = el.tagName === 'A' ? el.getAttribute('href') : null;
-      goToPlayground(href || undefined);
+      goToPlayground(href || undefined, spotlightTargetForLink(el, href));
     });
   }
 
@@ -134,6 +170,8 @@ import { renderFormulaCallouts, decorateMathDom } from './dyscalculia-dom.js';
     initSubTabs();
     initGcseTabs();
     initButtons();
+    initLessonsPanel();
+    initQuizPanel();
     handleLanguageChange();
     window.addEventListener('lln:langchange', handleLanguageChange);
     window.addEventListener('lln:a11ychange', handleA11yChange);

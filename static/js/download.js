@@ -1,5 +1,6 @@
-/* download.js: loads the same-origin SHA-256 checksum for LLN-Offline.zip and
-   shows a fallback link to the GitHub release asset when it cannot load.
+/* download.js: loads the same-origin SHA-256 checksum for LLN-Offline.zip on the hosted HTTPS
+   site and shows a fallback link to the GitHub release asset when it cannot load (including
+   local HTTP previews and the extracted offline bundle, which does not contain the checksum).
    Safe to import in Node: browser globals are only touched inside guards. */
 import { t, applyTranslations } from './i18n.js';
 
@@ -41,7 +42,12 @@ export async function initChecksum(doc = document, fetchImpl = globalThis.fetch)
   const fallbackLink = byId('checksumFallbackLink');
   const statusEl = byId('checksumStatus');
 
-  const result = await loadChecksum(fetchImpl);
+  // The checksum file ships with the hosted HTTPS site only (never inside the ZIP).
+  // HTTP previews and the extracted offline bundle use the GitHub fallback link, so they make zero failing requests.
+  const loc = doc && doc.defaultView && doc.defaultView.location;
+  const result = (loc && loc.protocol && loc.protocol !== 'https:')
+    ? { ok: false, reason: 'offline' }
+    : await loadChecksum(fetchImpl);
   lastResult = result;
   if (result.ok) {
     if (valueEl) {
